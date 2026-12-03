@@ -3,7 +3,7 @@
 
 import argparse
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 import re
 import subprocess
@@ -102,11 +102,13 @@ def main():
             pending.sort(key=lambda j: max(e["rows"] * e["columns"] for e in j["entries"]))
             print(f"Source binding passed. Running {len(pending)} compiled Lean jobs.", flush=True)
             with ThreadPoolExecutor(max_workers=args.workers) as pool:
-                for start in range(0, len(pending), args.workers):
-                    batch = pending[start:start + args.workers]
-                    futures = [(j, pool.submit(run_job, exe, state, j, job_signature(fingerprint, j)))
-                               for j in batch]
-                    for job, future in futures:
+                futures = {
+                    pool.submit(run_job, exe, state, job, job_signature(fingerprint, job)): job
+                    for job in pending
+                }
+                try:
+                    for future in as_completed(futures):
+                        job = futures[future]
                         try:
                             result = future.result()
                             store_result(db, result, job, job_signature(fingerprint, job))
@@ -114,6 +116,9 @@ def main():
                         except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as err:
                             print(f"{job['id']} FAILED ({err}). See "
                                   f"{state / 'jobs' / job['id'] / 'lean.log'}", flush=True)
+                finally:
+                    for future in futures:
+                        future.cancel()
         records = coverage(db, jobs, fingerprint, bindings, state, digest)
         if args.command == "run":
             return 0 if all(e["id"] in records for j in selected for e in j["entries"]) else 2
