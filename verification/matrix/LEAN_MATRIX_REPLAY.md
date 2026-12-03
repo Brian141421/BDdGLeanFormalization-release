@@ -17,6 +17,7 @@ From the repository root, with the pinned Lean toolchain and Python 3.10 or late
 
 ```text
 lake --wfail build leanMatrixReplay
+lake env lean tools/LeanMatrixReplayRegression.lean
 python verification/matrix/run_lean.py list
 python verification/matrix/run_lean.py run
 ```
