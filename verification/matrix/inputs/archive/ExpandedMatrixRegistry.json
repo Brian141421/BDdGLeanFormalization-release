@@ -1,0 +1,3005 @@
+{
+  "status": "fixed source coordinates and prefix boundaries checked; ranks not recomputed; Lean matrix definitions not yet implemented",
+  "entries": [
+    {
+      "key": [
+        4,
+        6,
+        8
+      ],
+      "kind": "cyclic",
+      "p": 11,
+      "ambient_rows": 210,
+      "full_tangent_columns": 200,
+      "rank_target": 200,
+      "literal": "numerical_sources/cyclic_gr4_10.json",
+      "sha256": "3a2d1ba6be884ba4097bb87521467c76a05ab7fb209ff8c7a6fa70e887224a43",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        6,
+        9
+      ],
+      "kind": "cyclic",
+      "p": 11,
+      "ambient_rows": 210,
+      "full_tangent_columns": 225,
+      "rank_target": 210,
+      "literal": "numerical_sources/cyclic_gr4_10.json",
+      "sha256": "3a2d1ba6be884ba4097bb87521467c76a05ab7fb209ff8c7a6fa70e887224a43",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        7,
+        11
+      ],
+      "kind": "cyclic",
+      "p": 23,
+      "ambient_rows": 330,
+      "full_tangent_columns": 319,
+      "rank_target": 319,
+      "literal": "numerical_sources/cyclic_gr4_11.json",
+      "sha256": "782b4bc4d557cc368d3bd4c35e5de3f31375b1c96578e57af22f9512a454e6b3",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        7,
+        12
+      ],
+      "kind": "cyclic",
+      "p": 23,
+      "ambient_rows": 330,
+      "full_tangent_columns": 348,
+      "rank_target": 330,
+      "literal": "numerical_sources/cyclic_gr4_11.json",
+      "sha256": "782b4bc4d557cc368d3bd4c35e5de3f31375b1c96578e57af22f9512a454e6b3",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        8,
+        15
+      ],
+      "kind": "cyclic",
+      "p": 13,
+      "ambient_rows": 495,
+      "full_tangent_columns": 495,
+      "rank_target": 495,
+      "literal": "numerical_sources/cyclic_gr4_12.json",
+      "sha256": "d27071de527ec2b86c1333bc0333c761c1338c6dfd6421374175af4b526fd8c6",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        9,
+        19
+      ],
+      "kind": "cyclic",
+      "p": 53,
+      "ambient_rows": 715,
+      "full_tangent_columns": 703,
+      "rank_target": 703,
+      "literal": "numerical_sources/cyclic_gr4_13.json",
+      "sha256": "7f2b0fe199ce220255d0d33b6d125e4b80bafd26dd55435f852ffdd0a737b92c",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        9,
+        20
+      ],
+      "kind": "cyclic",
+      "p": 53,
+      "ambient_rows": 715,
+      "full_tangent_columns": 740,
+      "rank_target": 715,
+      "literal": "numerical_sources/cyclic_gr4_13.json",
+      "sha256": "7f2b0fe199ce220255d0d33b6d125e4b80bafd26dd55435f852ffdd0a737b92c",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        10,
+        24
+      ],
+      "kind": "cyclic",
+      "p": 29,
+      "ambient_rows": 1001,
+      "full_tangent_columns": 984,
+      "rank_target": 984,
+      "literal": "numerical_sources/cyclic_gr4_14.json",
+      "sha256": "5ecedab781f95a7802e0e65260f351d06beed3c5e0060da6ee491bb48dbe5ac0",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        10,
+        25
+      ],
+      "kind": "cyclic",
+      "p": 29,
+      "ambient_rows": 1001,
+      "full_tangent_columns": 1025,
+      "rank_target": 1001,
+      "literal": "numerical_sources/cyclic_gr4_14.json",
+      "sha256": "5ecedab781f95a7802e0e65260f351d06beed3c5e0060da6ee491bb48dbe5ac0",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        11,
+        30
+      ],
+      "kind": "cyclic",
+      "p": 31,
+      "ambient_rows": 1365,
+      "full_tangent_columns": 1350,
+      "rank_target": 1350,
+      "literal": "numerical_sources/cyclic_gr4_15.json",
+      "sha256": "847fe31fba578689f0b1543766920568d630a56d34e7bb2b5044cbff394a2f3d",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        11,
+        31
+      ],
+      "kind": "cyclic",
+      "p": 31,
+      "ambient_rows": 1365,
+      "full_tangent_columns": 1395,
+      "rank_target": 1365,
+      "literal": "numerical_sources/cyclic_gr4_15.json",
+      "sha256": "847fe31fba578689f0b1543766920568d630a56d34e7bb2b5044cbff394a2f3d",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        12,
+        37
+      ],
+      "kind": "cyclic",
+      "p": 17,
+      "ambient_rows": 1820,
+      "full_tangent_columns": 1813,
+      "rank_target": 1813,
+      "literal": "numerical_sources/cyclic_gr4_16.json",
+      "sha256": "3cb6912a71ae12f8348c472424d2e1b2c0549b4a8d0f11a438f2ec35abf44382",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        12,
+        38
+      ],
+      "kind": "cyclic",
+      "p": 17,
+      "ambient_rows": 1820,
+      "full_tangent_columns": 1862,
+      "rank_target": 1820,
+      "literal": "numerical_sources/cyclic_gr4_16.json",
+      "sha256": "3cb6912a71ae12f8348c472424d2e1b2c0549b4a8d0f11a438f2ec35abf44382",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        13,
+        44
+      ],
+      "kind": "cyclic",
+      "p": 103,
+      "ambient_rows": 2380,
+      "full_tangent_columns": 2332,
+      "rank_target": 2332,
+      "literal": "numerical_sources/cyclic_gr4_17.json",
+      "sha256": "a441fd24f2fc3979808e1c5bcb09ca569273a030b439c1b01637c04745d486e6",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        13,
+        45
+      ],
+      "kind": "cyclic",
+      "p": 103,
+      "ambient_rows": 2380,
+      "full_tangent_columns": 2385,
+      "rank_target": 2380,
+      "literal": "numerical_sources/cyclic_gr4_17.json",
+      "sha256": "a441fd24f2fc3979808e1c5bcb09ca569273a030b439c1b01637c04745d486e6",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        14,
+        53
+      ],
+      "kind": "cyclic",
+      "p": 19,
+      "ambient_rows": 3060,
+      "full_tangent_columns": 3021,
+      "rank_target": 3021,
+      "literal": "numerical_sources/cyclic_gr4_18.json",
+      "sha256": "4d5837c2b259d52fb4808678560c6526109fa28578e2d8d9268e4aec13f9c7f7",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        14,
+        54
+      ],
+      "kind": "cyclic",
+      "p": 19,
+      "ambient_rows": 3060,
+      "full_tangent_columns": 3078,
+      "rank_target": 3060,
+      "literal": "numerical_sources/cyclic_gr4_18.json",
+      "sha256": "4d5837c2b259d52fb4808678560c6526109fa28578e2d8d9268e4aec13f9c7f7",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        15,
+        63
+      ],
+      "kind": "cyclic",
+      "p": 191,
+      "ambient_rows": 3876,
+      "full_tangent_columns": 3843,
+      "rank_target": 3843,
+      "literal": "numerical_sources/cyclic_gr4_19.json",
+      "sha256": "b5c22eaa03c3539d93f738e08de64d521efc8d1704136f25ba34c26c54b6fe8d",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        15,
+        64
+      ],
+      "kind": "cyclic",
+      "p": 191,
+      "ambient_rows": 3876,
+      "full_tangent_columns": 3904,
+      "rank_target": 3876,
+      "literal": "numerical_sources/cyclic_gr4_19.json",
+      "sha256": "b5c22eaa03c3539d93f738e08de64d521efc8d1704136f25ba34c26c54b6fe8d",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        16,
+        74
+      ],
+      "kind": "cyclic",
+      "p": 41,
+      "ambient_rows": 4845,
+      "full_tangent_columns": 4810,
+      "rank_target": 4810,
+      "literal": "numerical_sources/cyclic_gr4_20.json",
+      "sha256": "7642d4df6f0c94f3f7cfcf0fa7120d98403ec0165d75314bb9cb4d344807e196",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        16,
+        75
+      ],
+      "kind": "cyclic",
+      "p": 41,
+      "ambient_rows": 4845,
+      "full_tangent_columns": 4875,
+      "rank_target": 4845,
+      "literal": "numerical_sources/cyclic_gr4_20.json",
+      "sha256": "7642d4df6f0c94f3f7cfcf0fa7120d98403ec0165d75314bb9cb4d344807e196",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        17,
+        86
+      ],
+      "kind": "cyclic",
+      "p": 43,
+      "ambient_rows": 5985,
+      "full_tangent_columns": 5934,
+      "rank_target": 5934,
+      "literal": "numerical_sources/cyclic_gr4_21.json",
+      "sha256": "7bbce46ac9ebad62a2cd09eb184628e96772aededa4f33292fe0ba84acd26c75",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        17,
+        87
+      ],
+      "kind": "cyclic",
+      "p": 43,
+      "ambient_rows": 5985,
+      "full_tangent_columns": 6003,
+      "rank_target": 5985,
+      "literal": "numerical_sources/cyclic_gr4_21.json",
+      "sha256": "7bbce46ac9ebad62a2cd09eb184628e96772aededa4f33292fe0ba84acd26c75",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        18,
+        100
+      ],
+      "kind": "cyclic",
+      "p": 23,
+      "ambient_rows": 7315,
+      "full_tangent_columns": 7300,
+      "rank_target": 7300,
+      "literal": "numerical_sources/cyclic_gr4_22.json",
+      "sha256": "c545b8f2492ec84d7d35bcb5e029c58a3932d0eb7dded93bb7295812988cbb7c",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        18,
+        101
+      ],
+      "kind": "cyclic",
+      "p": 23,
+      "ambient_rows": 7315,
+      "full_tangent_columns": 7373,
+      "rank_target": 7315,
+      "literal": "numerical_sources/cyclic_gr4_22.json",
+      "sha256": "c545b8f2492ec84d7d35bcb5e029c58a3932d0eb7dded93bb7295812988cbb7c",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        19,
+        115
+      ],
+      "kind": "cyclic",
+      "p": 47,
+      "ambient_rows": 8855,
+      "full_tangent_columns": 8855,
+      "rank_target": 8855,
+      "literal": "numerical_sources/cyclic_gr4_23.json",
+      "sha256": "76aa6f491a0cfd7fc3473e4d293e2a44c9dc40e612d343352f17c9d6a52810a0",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        20,
+        131
+      ],
+      "kind": "cyclic",
+      "p": 73,
+      "ambient_rows": 10626,
+      "full_tangent_columns": 10611,
+      "rank_target": 10611,
+      "literal": "numerical_sources/cyclic_gr4_24.json",
+      "sha256": "e5da5844802597b3928197a7db1d718ec86aacfa506fa4bc4d9a3bd44a5fe160",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        20,
+        132
+      ],
+      "kind": "cyclic",
+      "p": 73,
+      "ambient_rows": 10626,
+      "full_tangent_columns": 10692,
+      "rank_target": 10626,
+      "literal": "numerical_sources/cyclic_gr4_24.json",
+      "sha256": "e5da5844802597b3928197a7db1d718ec86aacfa506fa4bc4d9a3bd44a5fe160",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        21,
+        148
+      ],
+      "kind": "cyclic",
+      "p": 101,
+      "ambient_rows": 12650,
+      "full_tangent_columns": 12580,
+      "rank_target": 12580,
+      "literal": "numerical_sources/cyclic_gr4_25.json",
+      "sha256": "c86933ffa69c46022acd3e302d995f5b0e7780e83cdc4bbeeddd90a59ac61955",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        21,
+        149
+      ],
+      "kind": "cyclic",
+      "p": 101,
+      "ambient_rows": 12650,
+      "full_tangent_columns": 12665,
+      "rank_target": 12650,
+      "literal": "numerical_sources/cyclic_gr4_25.json",
+      "sha256": "c86933ffa69c46022acd3e302d995f5b0e7780e83cdc4bbeeddd90a59ac61955",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        22,
+        167
+      ],
+      "kind": "cyclic",
+      "p": 53,
+      "ambient_rows": 14950,
+      "full_tangent_columns": 14863,
+      "rank_target": 14863,
+      "literal": "numerical_sources/cyclic_gr4_26.json",
+      "sha256": "a2aadf3332c804a4156e4c996c281669b72a400ea1ecc4fb7361ab291bc38e89",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        22,
+        168
+      ],
+      "kind": "cyclic",
+      "p": 53,
+      "ambient_rows": 14950,
+      "full_tangent_columns": 14952,
+      "rank_target": 14950,
+      "literal": "numerical_sources/cyclic_gr4_26.json",
+      "sha256": "a2aadf3332c804a4156e4c996c281669b72a400ea1ecc4fb7361ab291bc38e89",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        23,
+        188
+      ],
+      "kind": "cyclic",
+      "p": 109,
+      "ambient_rows": 17550,
+      "full_tangent_columns": 17484,
+      "rank_target": 17484,
+      "literal": "numerical_sources/cyclic_gr4_27.json",
+      "sha256": "27078ada9dbb80267adc614987b8d260c118e16965d076f8d2d4ea1bc172b3db",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        23,
+        189
+      ],
+      "kind": "cyclic",
+      "p": 109,
+      "ambient_rows": 17550,
+      "full_tangent_columns": 17577,
+      "rank_target": 17550,
+      "literal": "numerical_sources/cyclic_gr4_27.json",
+      "sha256": "27078ada9dbb80267adc614987b8d260c118e16965d076f8d2d4ea1bc172b3db",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        24,
+        211
+      ],
+      "kind": "cyclic",
+      "p": 29,
+      "ambient_rows": 20475,
+      "full_tangent_columns": 20467,
+      "rank_target": 20467,
+      "literal": "numerical_sources/cyclic_gr4_28.json",
+      "sha256": "e9e70ebd81414d40f467583ee12dc7c9e14ae353361c344b87c17caef4c8966e",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        24,
+        212
+      ],
+      "kind": "cyclic",
+      "p": 29,
+      "ambient_rows": 20475,
+      "full_tangent_columns": 20564,
+      "rank_target": 20475,
+      "literal": "numerical_sources/cyclic_gr4_28.json",
+      "sha256": "e9e70ebd81414d40f467583ee12dc7c9e14ae353361c344b87c17caef4c8966e",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        25,
+        235
+      ],
+      "kind": "cyclic",
+      "p": 59,
+      "ambient_rows": 23751,
+      "full_tangent_columns": 23735,
+      "rank_target": 23735,
+      "literal": "numerical_sources/cyclic_gr4_29.json",
+      "sha256": "d1143ad5502a2ca0474427d6e4b2315edd011416ad2383ede84b782298f650c1",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        25,
+        236
+      ],
+      "kind": "cyclic",
+      "p": 59,
+      "ambient_rows": 23751,
+      "full_tangent_columns": 23836,
+      "rank_target": 23751,
+      "literal": "numerical_sources/cyclic_gr4_29.json",
+      "sha256": "d1143ad5502a2ca0474427d6e4b2315edd011416ad2383ede84b782298f650c1",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        26,
+        261
+      ],
+      "kind": "cyclic",
+      "p": 31,
+      "ambient_rows": 27405,
+      "full_tangent_columns": 27405,
+      "rank_target": 27405,
+      "literal": "numerical_sources/cyclic_gr4_30.json",
+      "sha256": "ba65d6ddf3a55111e82bf20514d7fc16a3c2ce6641000e5e7c9923669ffcecb1",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        27,
+        288
+      ],
+      "kind": "cyclic",
+      "p": 311,
+      "ambient_rows": 31465,
+      "full_tangent_columns": 31392,
+      "rank_target": 31392,
+      "literal": "numerical_sources/cyclic_gr4_31.json",
+      "sha256": "699deebd249aaf9ed784cebc22e2deebe115f6f1594768b1372a5a1348da9581",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        27,
+        289
+      ],
+      "kind": "cyclic",
+      "p": 311,
+      "ambient_rows": 31465,
+      "full_tangent_columns": 31501,
+      "rank_target": 31465,
+      "literal": "numerical_sources/cyclic_gr4_31.json",
+      "sha256": "699deebd249aaf9ed784cebc22e2deebe115f6f1594768b1372a5a1348da9581",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        28,
+        318
+      ],
+      "kind": "cyclic",
+      "p": 97,
+      "ambient_rows": 35960,
+      "full_tangent_columns": 35934,
+      "rank_target": 35934,
+      "literal": "numerical_sources/cyclic_gr4_32.json",
+      "sha256": "6934be5fbc16aa8889318a34852ac353b803cc03955aa5084ed9c672fb35ba66",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        28,
+        319
+      ],
+      "kind": "cyclic",
+      "p": 97,
+      "ambient_rows": 35960,
+      "full_tangent_columns": 36047,
+      "rank_target": 35960,
+      "literal": "numerical_sources/cyclic_gr4_32.json",
+      "sha256": "6934be5fbc16aa8889318a34852ac353b803cc03955aa5084ed9c672fb35ba66",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        29,
+        349
+      ],
+      "kind": "cyclic",
+      "p": 67,
+      "ambient_rows": 40920,
+      "full_tangent_columns": 40833,
+      "rank_target": 40833,
+      "literal": "numerical_sources/cyclic_gr4_33.json",
+      "sha256": "239086cb4b002bbd5c4b8c8782ec7ec699ae2d01c19b0061dad1df77565c1044",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        29,
+        350
+      ],
+      "kind": "cyclic",
+      "p": 67,
+      "ambient_rows": 40920,
+      "full_tangent_columns": 40950,
+      "rank_target": 40920,
+      "literal": "numerical_sources/cyclic_gr4_33.json",
+      "sha256": "239086cb4b002bbd5c4b8c8782ec7ec699ae2d01c19b0061dad1df77565c1044",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        30,
+        383
+      ],
+      "kind": "cyclic",
+      "p": 103,
+      "ambient_rows": 46376,
+      "full_tangent_columns": 46343,
+      "rank_target": 46343,
+      "literal": "numerical_sources/cyclic_gr4_34.json",
+      "sha256": "2419571186794c780f8f0f2228d178acd2d325a6143a55a1ac0410b9bfca20e2",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        30,
+        384
+      ],
+      "kind": "cyclic",
+      "p": 103,
+      "ambient_rows": 46376,
+      "full_tangent_columns": 46464,
+      "rank_target": 46376,
+      "literal": "numerical_sources/cyclic_gr4_34.json",
+      "sha256": "2419571186794c780f8f0f2228d178acd2d325a6143a55a1ac0410b9bfca20e2",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        31,
+        418
+      ],
+      "kind": "cyclic",
+      "p": 71,
+      "ambient_rows": 52360,
+      "full_tangent_columns": 52250,
+      "rank_target": 52250,
+      "literal": "numerical_sources/cyclic_gr4_35.json",
+      "sha256": "7f597b2a6b8ded02cd9b0c7eeaace313b8a060d80b40949c6cfe9facb185d047",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        31,
+        419
+      ],
+      "kind": "cyclic",
+      "p": 71,
+      "ambient_rows": 52360,
+      "full_tangent_columns": 52375,
+      "rank_target": 52360,
+      "literal": "numerical_sources/cyclic_gr4_35.json",
+      "sha256": "7f597b2a6b8ded02cd9b0c7eeaace313b8a060d80b40949c6cfe9facb185d047",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        32,
+        456
+      ],
+      "kind": "cyclic",
+      "p": 37,
+      "ambient_rows": 58905,
+      "full_tangent_columns": 58824,
+      "rank_target": 58824,
+      "literal": "numerical_sources/cyclic_gr4_36.json",
+      "sha256": "c9cbdd08c56f458d3418a2746893ea70957b96e9154ddf5bb013800fe4d80f6f",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        32,
+        457
+      ],
+      "kind": "cyclic",
+      "p": 37,
+      "ambient_rows": 58905,
+      "full_tangent_columns": 58953,
+      "rank_target": 58905,
+      "literal": "numerical_sources/cyclic_gr4_36.json",
+      "sha256": "c9cbdd08c56f458d3418a2746893ea70957b96e9154ddf5bb013800fe4d80f6f",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        33,
+        496
+      ],
+      "kind": "cyclic",
+      "p": 149,
+      "ambient_rows": 66045,
+      "full_tangent_columns": 65968,
+      "rank_target": 65968,
+      "literal": "numerical_sources/cyclic_gr4_37.json",
+      "sha256": "2b741d79a7fb28d0f553433d2c17746837109f2453d3ed3986461497d0b98e94",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        33,
+        497
+      ],
+      "kind": "cyclic",
+      "p": 149,
+      "ambient_rows": 66045,
+      "full_tangent_columns": 66101,
+      "rank_target": 66045,
+      "literal": "numerical_sources/cyclic_gr4_37.json",
+      "sha256": "2b741d79a7fb28d0f553433d2c17746837109f2453d3ed3986461497d0b98e94",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        34,
+        538
+      ],
+      "kind": "cyclic",
+      "p": 191,
+      "ambient_rows": 73815,
+      "full_tangent_columns": 73706,
+      "rank_target": 73706,
+      "literal": "numerical_sources/cyclic_gr4_38.json",
+      "sha256": "232f6059f8fd8d8a26c5314eed0daedbadc36b7ecd935016591219f29f383cd5",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        34,
+        539
+      ],
+      "kind": "cyclic",
+      "p": 191,
+      "ambient_rows": 73815,
+      "full_tangent_columns": 73843,
+      "rank_target": 73815,
+      "literal": "numerical_sources/cyclic_gr4_38.json",
+      "sha256": "232f6059f8fd8d8a26c5314eed0daedbadc36b7ecd935016591219f29f383cd5",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        35,
+        583
+      ],
+      "kind": "cyclic",
+      "p": 79,
+      "ambient_rows": 82251,
+      "full_tangent_columns": 82203,
+      "rank_target": 82203,
+      "literal": "numerical_sources/cyclic_gr4_39.json",
+      "sha256": "a3cace723e6eaa2150bd69282ef43b3b694f562d2f0b4c18906a51cd80dfb994",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        35,
+        584
+      ],
+      "kind": "cyclic",
+      "p": 79,
+      "ambient_rows": 82251,
+      "full_tangent_columns": 82344,
+      "rank_target": 82251,
+      "literal": "numerical_sources/cyclic_gr4_39.json",
+      "sha256": "a3cace723e6eaa2150bd69282ef43b3b694f562d2f0b4c18906a51cd80dfb994",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        37,
+        679
+      ],
+      "kind": "cyclic",
+      "p": 83,
+      "ambient_rows": 101270,
+      "full_tangent_columns": 101171,
+      "rank_target": 101171,
+      "literal": "numerical_sources/cyclic_gr4_41.json",
+      "sha256": "d7ad2bfb4710347273b05c11ecb28eea82378e51737720d675368f8cb979e07d",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        4,
+        37,
+        680
+      ],
+      "kind": "cyclic",
+      "p": 83,
+      "ambient_rows": 101270,
+      "full_tangent_columns": 101320,
+      "rank_target": 101270,
+      "literal": "numerical_sources/cyclic_gr4_41.json",
+      "sha256": "d7ad2bfb4710347273b05c11ecb28eea82378e51737720d675368f8cb979e07d",
+      "expansion_recipe": "literal_orbits_then_general_first_r"
+    },
+    {
+      "key": [
+        5,
+        6,
+        14
+      ],
+      "kind": "direct",
+      "p": 2,
+      "ambient_rows": 462,
+      "full_tangent_columns": 434,
+      "rank_target": 434,
+      "literal": "numerical_sources/direct_gr5_11.json",
+      "sha256": "cefba4164801e7f98649fe2f852755f2c4fac65eefc2ea84c59734b5fc56d27a",
+      "expansion_recipe": "bit_rows_first_r"
+    },
+    {
+      "key": [
+        5,
+        6,
+        15
+      ],
+      "kind": "direct",
+      "p": 2,
+      "ambient_rows": 462,
+      "full_tangent_columns": 465,
+      "rank_target": 462,
+      "literal": "numerical_sources/direct_gr5_11.json",
+      "sha256": "cefba4164801e7f98649fe2f852755f2c4fac65eefc2ea84c59734b5fc56d27a",
+      "expansion_recipe": "bit_rows_first_r"
+    },
+    {
+      "key": [
+        5,
+        7,
+        22
+      ],
+      "kind": "direct",
+      "p": 2,
+      "ambient_rows": 792,
+      "full_tangent_columns": 792,
+      "rank_target": 792,
+      "literal": "numerical_sources/direct_gr5_12.json",
+      "sha256": "3ef450ad64ee83a5ff6d403309aba3525e340e1a3e47f10e0a6d7c43a5848b4e",
+      "expansion_recipe": "bit_rows_first_r"
+    },
+    {
+      "key": [
+        5,
+        8,
+        31
+      ],
+      "kind": "direct",
+      "p": 2,
+      "ambient_rows": 1287,
+      "full_tangent_columns": 1271,
+      "rank_target": 1271,
+      "literal": "numerical_sources/direct_gr5_13.json",
+      "sha256": "3c1b03170eee234317922bb77b3d16771b184e2e72599d58d41e4b97ea612d78",
+      "expansion_recipe": "bit_rows_first_r"
+    },
+    {
+      "key": [
+        5,
+        8,
+        32
+      ],
+      "kind": "direct",
+      "p": 2,
+      "ambient_rows": 1287,
+      "full_tangent_columns": 1312,
+      "rank_target": 1287,
+      "literal": "numerical_sources/direct_gr5_13.json",
+      "sha256": "3c1b03170eee234317922bb77b3d16771b184e2e72599d58d41e4b97ea612d78",
+      "expansion_recipe": "bit_rows_first_r"
+    },
+    {
+      "key": [
+        5,
+        9,
+        43
+      ],
+      "kind": "direct",
+      "p": 2,
+      "ambient_rows": 2002,
+      "full_tangent_columns": 1978,
+      "rank_target": 1978,
+      "literal": "numerical_sources/direct_gr5_14.json",
+      "sha256": "b4bb8d17f4f8ef1e056a8b5458cbc8aa09d2936853fa178cc751f52de1a3a2e6",
+      "expansion_recipe": "bit_rows_first_r"
+    },
+    {
+      "key": [
+        5,
+        9,
+        44
+      ],
+      "kind": "direct",
+      "p": 2,
+      "ambient_rows": 2002,
+      "full_tangent_columns": 2024,
+      "rank_target": 2002,
+      "literal": "numerical_sources/direct_gr5_14.json",
+      "sha256": "b4bb8d17f4f8ef1e056a8b5458cbc8aa09d2936853fa178cc751f52de1a3a2e6",
+      "expansion_recipe": "bit_rows_first_r"
+    },
+    {
+      "key": [
+        5,
+        10,
+        58
+      ],
+      "kind": "direct",
+      "p": 2,
+      "ambient_rows": 3003,
+      "full_tangent_columns": 2958,
+      "rank_target": 2958,
+      "literal": "numerical_sources/direct_gr5_15.json",
+      "sha256": "5407156b71a58f3c16aa428c873e9bebc86410e7a5b59eea6d4668030728bd83",
+      "expansion_recipe": "bit_rows_first_r"
+    },
+    {
+      "key": [
+        5,
+        10,
+        59
+      ],
+      "kind": "direct",
+      "p": 2,
+      "ambient_rows": 3003,
+      "full_tangent_columns": 3009,
+      "rank_target": 3003,
+      "literal": "numerical_sources/direct_gr5_15.json",
+      "sha256": "5407156b71a58f3c16aa428c873e9bebc86410e7a5b59eea6d4668030728bd83",
+      "expansion_recipe": "bit_rows_first_r"
+    },
+    {
+      "key": [
+        5,
+        11,
+        78
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 4368,
+      "full_tangent_columns": 4368,
+      "rank_target": 4368,
+      "literal": "numerical_sources/nested_gr5_16.json",
+      "sha256": "d9f2387fffa5d55e24e0ffaa4c9345c73a7e9a32115a1e9b2a3d7ca2b22e3c23",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        12,
+        101
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 6188,
+      "full_tangent_columns": 6161,
+      "rank_target": 6161,
+      "literal": "numerical_sources/nested_gr5_17.json",
+      "sha256": "cfbe2dc02ec989e4d040d0315861e91c985238f472ced3882ce06c71f28f3b1e",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        12,
+        102
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 6188,
+      "full_tangent_columns": 6222,
+      "rank_target": 6188,
+      "literal": "numerical_sources/nested_gr5_17.json",
+      "sha256": "cfbe2dc02ec989e4d040d0315861e91c985238f472ced3882ce06c71f28f3b1e",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        13,
+        129
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 8568,
+      "full_tangent_columns": 8514,
+      "rank_target": 8514,
+      "literal": "numerical_sources/nested_gr5_18.json",
+      "sha256": "09ffac5d1c53b2a7dcdb6c8700f1d859561e70826d877844192643f1addd0967",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        13,
+        130
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 8568,
+      "full_tangent_columns": 8580,
+      "rank_target": 8568,
+      "literal": "numerical_sources/nested_gr5_18.json",
+      "sha256": "09ffac5d1c53b2a7dcdb6c8700f1d859561e70826d877844192643f1addd0967",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        14,
+        163
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 11628,
+      "full_tangent_columns": 11573,
+      "rank_target": 11573,
+      "literal": "numerical_sources/nested_gr5_19.json",
+      "sha256": "71209561e33bbfcab0253be7c5ceed98a66be31e56a819ec0fa3eef66bd23906",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        14,
+        164
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 11628,
+      "full_tangent_columns": 11644,
+      "rank_target": 11628,
+      "literal": "numerical_sources/nested_gr5_19.json",
+      "sha256": "71209561e33bbfcab0253be7c5ceed98a66be31e56a819ec0fa3eef66bd23906",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        15,
+        204
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 15504,
+      "full_tangent_columns": 15504,
+      "rank_target": 15504,
+      "literal": "numerical_sources/nested_gr5_20.json",
+      "sha256": "ce2d8e6c7a9907f2b2d634a91b85cf8e48287d9a6589a7358639dca858c0bc90",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        16,
+        251
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 20349,
+      "full_tangent_columns": 20331,
+      "rank_target": 20331,
+      "literal": "numerical_sources/nested_gr5_21.json",
+      "sha256": "c61fa7beb4581c4fd9d899387f8cbf33b89432e0f96ca2be45d7bbdd65df9929",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        16,
+        252
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 20349,
+      "full_tangent_columns": 20412,
+      "rank_target": 20349,
+      "literal": "numerical_sources/nested_gr5_21.json",
+      "sha256": "c61fa7beb4581c4fd9d899387f8cbf33b89432e0f96ca2be45d7bbdd65df9929",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        17,
+        306
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 26334,
+      "full_tangent_columns": 26316,
+      "rank_target": 26316,
+      "literal": "numerical_sources/nested_gr5_22.json",
+      "sha256": "748e4f578c4d37bbbc9a31a5994accbe8b6e05b4d29ad2fd0c5767afc39daa6e",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        17,
+        307
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 26334,
+      "full_tangent_columns": 26402,
+      "rank_target": 26334,
+      "literal": "numerical_sources/nested_gr5_22.json",
+      "sha256": "748e4f578c4d37bbbc9a31a5994accbe8b6e05b4d29ad2fd0c5767afc39daa6e",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        18,
+        369
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 33649,
+      "full_tangent_columns": 33579,
+      "rank_target": 33579,
+      "literal": "numerical_sources/nested_gr5_23.json",
+      "sha256": "c39f4e164a95ee9346d253d2ef091913765944b728d28a3fba47093208cb2a0f",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        18,
+        370
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 33649,
+      "full_tangent_columns": 33670,
+      "rank_target": 33649,
+      "literal": "numerical_sources/nested_gr5_23.json",
+      "sha256": "c39f4e164a95ee9346d253d2ef091913765944b728d28a3fba47093208cb2a0f",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        19,
+        442
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 42504,
+      "full_tangent_columns": 42432,
+      "rank_target": 42432,
+      "literal": "numerical_sources/nested_gr5_24.json",
+      "sha256": "0eb381185b16867accb0e127eda16a7c9274364ade5ea9058e303fe31ea609cc",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        19,
+        443
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 42504,
+      "full_tangent_columns": 42528,
+      "rank_target": 42504,
+      "literal": "numerical_sources/nested_gr5_24.json",
+      "sha256": "0eb381185b16867accb0e127eda16a7c9274364ade5ea9058e303fe31ea609cc",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        20,
+        526
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 53130,
+      "full_tangent_columns": 53126,
+      "rank_target": 53126,
+      "literal": "numerical_sources/nested_gr5_25.json",
+      "sha256": "cebbf20937214cc57687b9815f5cb1762a63ca340052b6fdcdcc74f34a5f98e7",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        20,
+        527
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 53130,
+      "full_tangent_columns": 53227,
+      "rank_target": 53130,
+      "literal": "numerical_sources/nested_gr5_25.json",
+      "sha256": "cebbf20937214cc57687b9815f5cb1762a63ca340052b6fdcdcc74f34a5f98e7",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        21,
+        620
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 65780,
+      "full_tangent_columns": 65720,
+      "rank_target": 65720,
+      "literal": "numerical_sources/nested_gr5_26.json",
+      "sha256": "924bbe56e69be84abe69f8dc2cafb9b539c72984eb2ac368fe8a372071eb7420",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        21,
+        621
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 65780,
+      "full_tangent_columns": 65826,
+      "rank_target": 65780,
+      "literal": "numerical_sources/nested_gr5_26.json",
+      "sha256": "924bbe56e69be84abe69f8dc2cafb9b539c72984eb2ac368fe8a372071eb7420",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        22,
+        727
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 80730,
+      "full_tangent_columns": 80697,
+      "rank_target": 80697,
+      "literal": "numerical_sources/nested_gr5_27.json",
+      "sha256": "00983238422e3dd50926ec1bd212e9d9cdbd937eb925fbf2da889cace3be7f9d",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        22,
+        728
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 80730,
+      "full_tangent_columns": 80808,
+      "rank_target": 80730,
+      "literal": "numerical_sources/nested_gr5_27.json",
+      "sha256": "00983238422e3dd50926ec1bd212e9d9cdbd937eb925fbf2da889cace3be7f9d",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        23,
+        847
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 98280,
+      "full_tangent_columns": 98252,
+      "rank_target": 98252,
+      "literal": "numerical_sources/nested_gr5_28.json",
+      "sha256": "566084b5acefb7373bdeaa5a03a5bd4fe05cf3b04be6c21b4458bbd5c479c4c8",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        23,
+        848
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 98280,
+      "full_tangent_columns": 98368,
+      "rank_target": 98280,
+      "literal": "numerical_sources/nested_gr5_28.json",
+      "sha256": "566084b5acefb7373bdeaa5a03a5bd4fe05cf3b04be6c21b4458bbd5c479c4c8",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        24,
+        981
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 118755,
+      "full_tangent_columns": 118701,
+      "rank_target": 118701,
+      "literal": "numerical_sources/nested_gr5_29.json",
+      "sha256": "dff9cc85dd24fab76287a26ecfabc0f60354b0d57368b876403184679cf35bb6",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        24,
+        982
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 118755,
+      "full_tangent_columns": 118822,
+      "rank_target": 118755,
+      "literal": "numerical_sources/nested_gr5_29.json",
+      "sha256": "dff9cc85dd24fab76287a26ecfabc0f60354b0d57368b876403184679cf35bb6",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        25,
+        1131
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 142506,
+      "full_tangent_columns": 142506,
+      "rank_target": 142506,
+      "literal": "numerical_sources/nested_gr5_30.json",
+      "sha256": "d994336c574ea7d45e6678bb0b094aa1e643e8adedc4189beb96e8237e194431",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        26,
+        1297
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 169911,
+      "full_tangent_columns": 169907,
+      "rank_target": 169907,
+      "literal": "numerical_sources/nested_gr5_31.json",
+      "sha256": "8f3f3a3ad5d2c0a65ea963cfe6c82a7d43bd7b3b669686546b6f94bf80a68512",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        26,
+        1298
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 169911,
+      "full_tangent_columns": 170038,
+      "rank_target": 169911,
+      "literal": "numerical_sources/nested_gr5_31.json",
+      "sha256": "8f3f3a3ad5d2c0a65ea963cfe6c82a7d43bd7b3b669686546b6f94bf80a68512",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        27,
+        1480
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 201376,
+      "full_tangent_columns": 201280,
+      "rank_target": 201280,
+      "literal": "numerical_sources/nested_gr5_32.json",
+      "sha256": "8774b93ad7abdccc164d44aed99744c5921f5a9f1fb872b5646baab2cc6fb451",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        27,
+        1481
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 201376,
+      "full_tangent_columns": 201416,
+      "rank_target": 201376,
+      "literal": "numerical_sources/nested_gr5_32.json",
+      "sha256": "8774b93ad7abdccc164d44aed99744c5921f5a9f1fb872b5646baab2cc6fb451",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        28,
+        1683
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 237336,
+      "full_tangent_columns": 237303,
+      "rank_target": 237303,
+      "literal": "numerical_sources/nested_gr5_33.json",
+      "sha256": "939f29b8880b25665f5f63f54f24d07d1d07da53ca61012265714728a90e4a15",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        28,
+        1684
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 237336,
+      "full_tangent_columns": 237444,
+      "rank_target": 237336,
+      "literal": "numerical_sources/nested_gr5_33.json",
+      "sha256": "939f29b8880b25665f5f63f54f24d07d1d07da53ca61012265714728a90e4a15",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        29,
+        1905
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 278256,
+      "full_tangent_columns": 278130,
+      "rank_target": 278130,
+      "literal": "numerical_sources/nested_gr5_34.json",
+      "sha256": "eb0383da8ec623b5ad140e3f7b1cbfa880a82938001cc52847e3f584b3c5f1de",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        29,
+        1906
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 278256,
+      "full_tangent_columns": 278276,
+      "rank_target": 278256,
+      "literal": "numerical_sources/nested_gr5_34.json",
+      "sha256": "eb0383da8ec623b5ad140e3f7b1cbfa880a82938001cc52847e3f584b3c5f1de",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        30,
+        2149
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 324632,
+      "full_tangent_columns": 324499,
+      "rank_target": 324499,
+      "literal": "numerical_sources/nested_gr5_35.json",
+      "sha256": "b0f9503b1465082ebd63a1dd8d4c5ff04f0a65ebf59a6ef7f33d985bda72fba2",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        30,
+        2150
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 324632,
+      "full_tangent_columns": 324650,
+      "rank_target": 324632,
+      "literal": "numerical_sources/nested_gr5_35.json",
+      "sha256": "b0f9503b1465082ebd63a1dd8d4c5ff04f0a65ebf59a6ef7f33d985bda72fba2",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        31,
+        2416
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 376992,
+      "full_tangent_columns": 376896,
+      "rank_target": 376896,
+      "literal": "numerical_sources/nested_gr5_36.json",
+      "sha256": "b334b24d5df0cec6875f71f67349ffaa8007c11db7dbb79db45cf550a8d7e396",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        31,
+        2417
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 376992,
+      "full_tangent_columns": 377052,
+      "rank_target": 376992,
+      "literal": "numerical_sources/nested_gr5_36.json",
+      "sha256": "b334b24d5df0cec6875f71f67349ffaa8007c11db7dbb79db45cf550a8d7e396",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        32,
+        2707
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 435897,
+      "full_tangent_columns": 435827,
+      "rank_target": 435827,
+      "literal": "numerical_sources/nested_gr5_37.json",
+      "sha256": "04a577f3918db89074154c4106fb331960aa8f0b7ffb21917acfbe242c2a087b",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        32,
+        2708
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 435897,
+      "full_tangent_columns": 435988,
+      "rank_target": 435897,
+      "literal": "numerical_sources/nested_gr5_37.json",
+      "sha256": "04a577f3918db89074154c4106fb331960aa8f0b7ffb21917acfbe242c2a087b",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        33,
+        3023
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 501942,
+      "full_tangent_columns": 501818,
+      "rank_target": 501818,
+      "literal": "numerical_sources/nested_gr5_38.json",
+      "sha256": "8ad87dab955060c7b0c87e86a77cc463fb5d2137ae3c8d3af05377a5a28c3949",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        33,
+        3024
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 501942,
+      "full_tangent_columns": 501984,
+      "rank_target": 501942,
+      "literal": "numerical_sources/nested_gr5_38.json",
+      "sha256": "8ad87dab955060c7b0c87e86a77cc463fb5d2137ae3c8d3af05377a5a28c3949",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        34,
+        3367
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 575757,
+      "full_tangent_columns": 575757,
+      "rank_target": 575757,
+      "literal": "numerical_sources/nested_gr5_39.json",
+      "sha256": "56bc9ec25b629cae60f258853ffaadcb867f78f92ee488cfbc4611559b3b1a05",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        35,
+        3738
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 658008,
+      "full_tangent_columns": 657888,
+      "rank_target": 657888,
+      "literal": "numerical_sources/nested_gr5_40.json",
+      "sha256": "747c86725c28f690d0df60564ddd3d15191756321826806ea9a512b1885957e3",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        35,
+        3739
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 658008,
+      "full_tangent_columns": 658064,
+      "rank_target": 658008,
+      "literal": "numerical_sources/nested_gr5_40.json",
+      "sha256": "747c86725c28f690d0df60564ddd3d15191756321826806ea9a512b1885957e3",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        36,
+        4140
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 749398,
+      "full_tangent_columns": 749340,
+      "rank_target": 749340,
+      "literal": "numerical_sources/nested_gr5_41.json",
+      "sha256": "3b3da2f760ac5f723571d878f99546881731ff7cd7d0a131f7e38113213bd5c6",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        36,
+        4141
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 749398,
+      "full_tangent_columns": 749521,
+      "rank_target": 749398,
+      "literal": "numerical_sources/nested_gr5_41.json",
+      "sha256": "3b3da2f760ac5f723571d878f99546881731ff7cd7d0a131f7e38113213bd5c6",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        37,
+        4573
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 850668,
+      "full_tangent_columns": 850578,
+      "rank_target": 850578,
+      "literal": "numerical_sources/nested_gr5_42.json",
+      "sha256": "3e2db8df38471105a17aa65a74805962ddecb6e227e2ab6e37b33ee986ce920c",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        37,
+        4574
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 850668,
+      "full_tangent_columns": 850764,
+      "rank_target": 850668,
+      "literal": "numerical_sources/nested_gr5_42.json",
+      "sha256": "3e2db8df38471105a17aa65a74805962ddecb6e227e2ab6e37b33ee986ce920c",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        38,
+        5039
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 962598,
+      "full_tangent_columns": 962449,
+      "rank_target": 962449,
+      "literal": "numerical_sources/nested_gr5_43.json",
+      "sha256": "ba44366c0d78d50e1f8ac1e470ef081aaf996552428c3d6c78eb8fa3315b8ca4",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        38,
+        5040
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 962598,
+      "full_tangent_columns": 962640,
+      "rank_target": 962598,
+      "literal": "numerical_sources/nested_gr5_43.json",
+      "sha256": "ba44366c0d78d50e1f8ac1e470ef081aaf996552428c3d6c78eb8fa3315b8ca4",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        39,
+        5541
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 1086008,
+      "full_tangent_columns": 1086036,
+      "rank_target": 1086008,
+      "literal": "numerical_sources/nested_gr5_44.json",
+      "sha256": "4d6cedce210909b893c08e6be796ee886058981f2dc39a1846f956d969ae4b06",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        40,
+        6078
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 1221759,
+      "full_tangent_columns": 1221678,
+      "rank_target": 1221678,
+      "literal": "numerical_sources/nested_gr5_45.json",
+      "sha256": "6be264ce258a9fda1c702ea849f4e8b7bcaecc41e976110b2f4f785494204b8c",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        5,
+        40,
+        6079
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 1221759,
+      "full_tangent_columns": 1221879,
+      "rank_target": 1221759,
+      "literal": "numerical_sources/nested_gr5_45.json",
+      "sha256": "6be264ce258a9fda1c702ea849f4e8b7bcaecc41e976110b2f4f785494204b8c",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        6,
+        24
+      ],
+      "kind": "direct",
+      "p": 2,
+      "ambient_rows": 924,
+      "full_tangent_columns": 888,
+      "rank_target": 888,
+      "literal": "numerical_sources/direct_gr6_12.json",
+      "sha256": "adf9fed7f9211681d15184770cec65dfba551357b04f82da7f4a1fb2bf519397",
+      "expansion_recipe": "bit_rows_first_r"
+    },
+    {
+      "key": [
+        6,
+        6,
+        25
+      ],
+      "kind": "direct",
+      "p": 2,
+      "ambient_rows": 924,
+      "full_tangent_columns": 925,
+      "rank_target": 924,
+      "literal": "numerical_sources/direct_gr6_12.json",
+      "sha256": "adf9fed7f9211681d15184770cec65dfba551357b04f82da7f4a1fb2bf519397",
+      "expansion_recipe": "bit_rows_first_r"
+    },
+    {
+      "key": [
+        6,
+        7,
+        39
+      ],
+      "kind": "direct",
+      "p": 2,
+      "ambient_rows": 1716,
+      "full_tangent_columns": 1677,
+      "rank_target": 1677,
+      "literal": "numerical_sources/direct_gr6_13.json",
+      "sha256": "b024761240a4981bfef324a737784d97e8ec01fc7ab22b0291d70bb4fd03301a",
+      "expansion_recipe": "bit_rows_first_r"
+    },
+    {
+      "key": [
+        6,
+        7,
+        40
+      ],
+      "kind": "direct",
+      "p": 2,
+      "ambient_rows": 1716,
+      "full_tangent_columns": 1720,
+      "rank_target": 1716,
+      "literal": "numerical_sources/direct_gr6_13.json",
+      "sha256": "b024761240a4981bfef324a737784d97e8ec01fc7ab22b0291d70bb4fd03301a",
+      "expansion_recipe": "bit_rows_first_r"
+    },
+    {
+      "key": [
+        6,
+        8,
+        61
+      ],
+      "kind": "direct",
+      "p": 2,
+      "ambient_rows": 3003,
+      "full_tangent_columns": 2989,
+      "rank_target": 2989,
+      "literal": "numerical_sources/direct_gr6_14.json",
+      "sha256": "1aab20072ded11bb42aa6456e528a400f9f402e125f0a7462903f4bc964bc4ec",
+      "expansion_recipe": "bit_rows_first_r"
+    },
+    {
+      "key": [
+        6,
+        8,
+        62
+      ],
+      "kind": "direct",
+      "p": 2,
+      "ambient_rows": 3003,
+      "full_tangent_columns": 3038,
+      "rank_target": 3003,
+      "literal": "numerical_sources/direct_gr6_14.json",
+      "sha256": "1aab20072ded11bb42aa6456e528a400f9f402e125f0a7462903f4bc964bc4ec",
+      "expansion_recipe": "bit_rows_first_r"
+    },
+    {
+      "key": [
+        6,
+        9,
+        91
+      ],
+      "kind": "direct",
+      "p": 2,
+      "ambient_rows": 5005,
+      "full_tangent_columns": 5005,
+      "rank_target": 5005,
+      "literal": "numerical_sources/direct_gr6_15.json",
+      "sha256": "a1d6b9ea9021f55fc951448e3a242b3f687a06cc754a5d18aca920c932ce6543",
+      "expansion_recipe": "bit_rows_first_r"
+    },
+    {
+      "key": [
+        6,
+        10,
+        131
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 8008,
+      "full_tangent_columns": 7991,
+      "rank_target": 7991,
+      "literal": "numerical_sources/nested_gr6_16.json",
+      "sha256": "ee34e3cd0c0987e8fa4579322342d602ed8857fa092bfa24163a4bbe827cba37",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        10,
+        132
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 8008,
+      "full_tangent_columns": 8052,
+      "rank_target": 8008,
+      "literal": "numerical_sources/nested_gr6_16.json",
+      "sha256": "ee34e3cd0c0987e8fa4579322342d602ed8857fa092bfa24163a4bbe827cba37",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        11,
+        184
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 12376,
+      "full_tangent_columns": 12328,
+      "rank_target": 12328,
+      "literal": "numerical_sources/nested_gr6_17.json",
+      "sha256": "15bb7c8d3bc7755dd2ab5f81c934869d3fdfe115e32a2e6c4f7bb69ced740908",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        11,
+        185
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 12376,
+      "full_tangent_columns": 12395,
+      "rank_target": 12376,
+      "literal": "numerical_sources/nested_gr6_17.json",
+      "sha256": "15bb7c8d3bc7755dd2ab5f81c934869d3fdfe115e32a2e6c4f7bb69ced740908",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        12,
+        254
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 18564,
+      "full_tangent_columns": 18542,
+      "rank_target": 18542,
+      "literal": "numerical_sources/nested_gr6_18.json",
+      "sha256": "710fc1ce1b565e475cab0f790a5ecfd64d3a276923a5b073c99323268f36942d",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        12,
+        255
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 18564,
+      "full_tangent_columns": 18615,
+      "rank_target": 18564,
+      "literal": "numerical_sources/nested_gr6_18.json",
+      "sha256": "710fc1ce1b565e475cab0f790a5ecfd64d3a276923a5b073c99323268f36942d",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        13,
+        343
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 27132,
+      "full_tangent_columns": 27097,
+      "rank_target": 27097,
+      "literal": "numerical_sources/nested_gr6_19.json",
+      "sha256": "c54780f5b188a828211cfb819f6bac4233a9db26ef3b665460341f59dbf478ad",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        13,
+        344
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 27132,
+      "full_tangent_columns": 27176,
+      "rank_target": 27132,
+      "literal": "numerical_sources/nested_gr6_19.json",
+      "sha256": "c54780f5b188a828211cfb819f6bac4233a9db26ef3b665460341f59dbf478ad",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        14,
+        456
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 38760,
+      "full_tangent_columns": 38760,
+      "rank_target": 38760,
+      "literal": "numerical_sources/nested_gr6_20.json",
+      "sha256": "2d432926028aa505270760f57254f08367df6a559c78bb9c98d86353635266f4",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        15,
+        596
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 54264,
+      "full_tangent_columns": 54236,
+      "rank_target": 54236,
+      "literal": "numerical_sources/nested_gr6_21.json",
+      "sha256": "a0b7defbefcafe45feeadc491aacc45bc00319695ebc15e0b659923bd1ff5d3d",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        15,
+        597
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 54264,
+      "full_tangent_columns": 54327,
+      "rank_target": 54264,
+      "literal": "numerical_sources/nested_gr6_21.json",
+      "sha256": "a0b7defbefcafe45feeadc491aacc45bc00319695ebc15e0b659923bd1ff5d3d",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        16,
+        769
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 74613,
+      "full_tangent_columns": 74593,
+      "rank_target": 74593,
+      "literal": "numerical_sources/nested_gr6_22.json",
+      "sha256": "7d45f2cfc9448ffd68fe3765c7525c3ecfe6b2c2f94404e919dccdad6ad5f69a",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        16,
+        770
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 74613,
+      "full_tangent_columns": 74690,
+      "rank_target": 74613,
+      "literal": "numerical_sources/nested_gr6_22.json",
+      "sha256": "7d45f2cfc9448ffd68fe3765c7525c3ecfe6b2c2f94404e919dccdad6ad5f69a",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        17,
+        980
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 100947,
+      "full_tangent_columns": 100940,
+      "rank_target": 100940,
+      "literal": "numerical_sources/nested_gr6_23.json",
+      "sha256": "88829b423d4f64589c293a4dae730be510f3d45fd52bae15b7385099af7a00c9",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        17,
+        981
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 100947,
+      "full_tangent_columns": 101043,
+      "rank_target": 100947,
+      "literal": "numerical_sources/nested_gr6_23.json",
+      "sha256": "88829b423d4f64589c293a4dae730be510f3d45fd52bae15b7385099af7a00c9",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        18,
+        1234
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 134596,
+      "full_tangent_columns": 134506,
+      "rank_target": 134506,
+      "literal": "numerical_sources/nested_gr6_24.json",
+      "sha256": "684ebd4a4d5b63df27bbf155725afa5d1f36329e99667d7e73bc3db1bed22b31",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        18,
+        1235
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 134596,
+      "full_tangent_columns": 134615,
+      "rank_target": 134596,
+      "literal": "numerical_sources/nested_gr6_24.json",
+      "sha256": "684ebd4a4d5b63df27bbf155725afa5d1f36329e99667d7e73bc3db1bed22b31",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        19,
+        1540
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 177100,
+      "full_tangent_columns": 177100,
+      "rank_target": 177100,
+      "literal": "numerical_sources/nested_gr6_25.json",
+      "sha256": "5adf1c1c6ecb5e0dabdce1f16c026ca5ad80d2bfd32e14ea827a2c4e0e33d9bd",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        20,
+        1902
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 230230,
+      "full_tangent_columns": 230142,
+      "rank_target": 230142,
+      "literal": "numerical_sources/nested_gr6_26.json",
+      "sha256": "91b6e7b91ef5de434b0ae9d226ad6f50de8975be1b2b7233525541803453757f",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        20,
+        1903
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 230230,
+      "full_tangent_columns": 230263,
+      "rank_target": 230230,
+      "literal": "numerical_sources/nested_gr6_26.json",
+      "sha256": "91b6e7b91ef5de434b0ae9d226ad6f50de8975be1b2b7233525541803453757f",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        21,
+        2330
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 296010,
+      "full_tangent_columns": 295910,
+      "rank_target": 295910,
+      "literal": "numerical_sources/nested_gr6_27.json",
+      "sha256": "a2e191f79c6b2055fcfb4c20bfcf84d81b59827381baa0e167861e684ea5d258",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        21,
+        2331
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 296010,
+      "full_tangent_columns": 296037,
+      "rank_target": 296010,
+      "literal": "numerical_sources/nested_gr6_27.json",
+      "sha256": "a2e191f79c6b2055fcfb4c20bfcf84d81b59827381baa0e167861e684ea5d258",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        22,
+        2832
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 376740,
+      "full_tangent_columns": 376656,
+      "rank_target": 376656,
+      "literal": "numerical_sources/nested_gr6_28.json",
+      "sha256": "159fc9177a953e82beb1948ba485fcc93ac4fb7b5b2b885c6d565085c93b02ae",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        22,
+        2833
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 376740,
+      "full_tangent_columns": 376789,
+      "rank_target": 376740,
+      "literal": "numerical_sources/nested_gr6_28.json",
+      "sha256": "159fc9177a953e82beb1948ba485fcc93ac4fb7b5b2b885c6d565085c93b02ae",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        23,
+        3418
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 475020,
+      "full_tangent_columns": 475102,
+      "rank_target": 475020,
+      "literal": "numerical_sources/nested_gr6_29.json",
+      "sha256": "da448a6927456030caf600103b488790f63f9d5221a0570eb018b191f336956c",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        25,
+        4876
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 736281,
+      "full_tangent_columns": 736276,
+      "rank_target": 736276,
+      "literal": "numerical_sources/nested_gr6_31.json",
+      "sha256": "359c90cc40c25bef4a53d0d1284c81beccfcc8c945f3877fad340d02edfa7b88",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        26,
+        5772
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 906192,
+      "full_tangent_columns": 906204,
+      "rank_target": 906192,
+      "literal": "numerical_sources/nested_gr6_32.json",
+      "sha256": "1098fbfc8d7913bca7ae8abb916cc2cf0f8a3c53854559bb1a0ac529f12bb65f",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        6,
+        27,
+        6795
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 1107568,
+      "full_tangent_columns": 1107585,
+      "rank_target": 1107568,
+      "literal": "numerical_sources/nested_gr6_33.json",
+      "sha256": "0837b761b84ff713c1985b75d1df74d4f376034d601dc43ae8da819fbf67b914",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        7,
+        7,
+        68
+      ],
+      "kind": "direct",
+      "p": 2,
+      "ambient_rows": 3432,
+      "full_tangent_columns": 3400,
+      "rank_target": 3400,
+      "literal": "numerical_sources/direct_gr7_14.json",
+      "sha256": "477161fb9d904d331063df84b6218b90c0de8361f462a0b4f3875e924be288d8",
+      "expansion_recipe": "bit_rows_first_r"
+    },
+    {
+      "key": [
+        7,
+        7,
+        69
+      ],
+      "kind": "direct",
+      "p": 2,
+      "ambient_rows": 3432,
+      "full_tangent_columns": 3450,
+      "rank_target": 3432,
+      "literal": "numerical_sources/direct_gr7_14.json",
+      "sha256": "477161fb9d904d331063df84b6218b90c0de8361f462a0b4f3875e924be288d8",
+      "expansion_recipe": "bit_rows_first_r"
+    },
+    {
+      "key": [
+        7,
+        8,
+        112
+      ],
+      "kind": "direct",
+      "p": 2,
+      "ambient_rows": 6435,
+      "full_tangent_columns": 6384,
+      "rank_target": 6384,
+      "literal": "numerical_sources/direct_gr7_15.json",
+      "sha256": "af3e64d15dcda04ac59cd3a8200a4e81941ece4a36feb7328b4bb63c053424c4",
+      "expansion_recipe": "bit_rows_first_r"
+    },
+    {
+      "key": [
+        7,
+        8,
+        113
+      ],
+      "kind": "direct",
+      "p": 2,
+      "ambient_rows": 6435,
+      "full_tangent_columns": 6441,
+      "rank_target": 6435,
+      "literal": "numerical_sources/direct_gr7_15.json",
+      "sha256": "af3e64d15dcda04ac59cd3a8200a4e81941ece4a36feb7328b4bb63c053424c4",
+      "expansion_recipe": "bit_rows_first_r"
+    },
+    {
+      "key": [
+        7,
+        9,
+        178
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 11440,
+      "full_tangent_columns": 11392,
+      "rank_target": 11392,
+      "literal": "numerical_sources/nested_gr7_16.json",
+      "sha256": "cceb197415ea2072bb85e6dc4d6497c3d091dbbc095aa561a7b17b3cb166a192",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        7,
+        9,
+        179
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 11440,
+      "full_tangent_columns": 11456,
+      "rank_target": 11440,
+      "literal": "numerical_sources/nested_gr7_16.json",
+      "sha256": "cceb197415ea2072bb85e6dc4d6497c3d091dbbc095aa561a7b17b3cb166a192",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        7,
+        10,
+        273
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 19448,
+      "full_tangent_columns": 19383,
+      "rank_target": 19383,
+      "literal": "numerical_sources/nested_gr7_17.json",
+      "sha256": "5e0258cbed7edaa7789beeacbc041a4b19bdb41b388ab82ba2c144346d6b7062",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        7,
+        10,
+        274
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 19448,
+      "full_tangent_columns": 19454,
+      "rank_target": 19448,
+      "literal": "numerical_sources/nested_gr7_17.json",
+      "sha256": "5e0258cbed7edaa7789beeacbc041a4b19bdb41b388ab82ba2c144346d6b7062",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        7,
+        11,
+        408
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 31824,
+      "full_tangent_columns": 31824,
+      "rank_target": 31824,
+      "literal": "numerical_sources/nested_gr7_18.json",
+      "sha256": "d00cdffe69f460e72aaa7c8d19c5d6c4a5f5f42025d64f1f4f3a50bc53c0ba76",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        7,
+        12,
+        592
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 50388,
+      "full_tangent_columns": 50320,
+      "rank_target": 50320,
+      "literal": "numerical_sources/nested_gr7_19.json",
+      "sha256": "6c53669b9a1773264895598ef4e39890ee5914285e71a567bc0268228a7f83ed",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        7,
+        12,
+        593
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 50388,
+      "full_tangent_columns": 50405,
+      "rank_target": 50388,
+      "literal": "numerical_sources/nested_gr7_19.json",
+      "sha256": "6c53669b9a1773264895598ef4e39890ee5914285e71a567bc0268228a7f83ed",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        7,
+        13,
+        842
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 77520,
+      "full_tangent_columns": 77464,
+      "rank_target": 77464,
+      "literal": "numerical_sources/nested_gr7_20.json",
+      "sha256": "555576642e2c7f3278b1e615de36416805f1da106ba26dc3376f074dd730cec0",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        7,
+        13,
+        843
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 77520,
+      "full_tangent_columns": 77556,
+      "rank_target": 77520,
+      "literal": "numerical_sources/nested_gr7_20.json",
+      "sha256": "555576642e2c7f3278b1e615de36416805f1da106ba26dc3376f074dd730cec0",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        7,
+        14,
+        1174
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 116280,
+      "full_tangent_columns": 116226,
+      "rank_target": 116226,
+      "literal": "numerical_sources/nested_gr7_21.json",
+      "sha256": "c5172b3a1e67950bc0412b6bdf83ac63d68769fabb7e256260bc840abcde4b4a",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        7,
+        14,
+        1175
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 116280,
+      "full_tangent_columns": 116325,
+      "rank_target": 116280,
+      "literal": "numerical_sources/nested_gr7_21.json",
+      "sha256": "c5172b3a1e67950bc0412b6bdf83ac63d68769fabb7e256260bc840abcde4b4a",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        7,
+        15,
+        1608
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 170544,
+      "full_tangent_columns": 170448,
+      "rank_target": 170448,
+      "literal": "numerical_sources/nested_gr7_22.json",
+      "sha256": "14b0e859bbe2ab9124b05622dde5b3bd5157523653f6c2934e832111204037f9",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        7,
+        15,
+        1609
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 170544,
+      "full_tangent_columns": 170554,
+      "rank_target": 170544,
+      "literal": "numerical_sources/nested_gr7_22.json",
+      "sha256": "14b0e859bbe2ab9124b05622dde5b3bd5157523653f6c2934e832111204037f9",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        7,
+        16,
+        2169
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 245157,
+      "full_tangent_columns": 245097,
+      "rank_target": 245097,
+      "literal": "numerical_sources/nested_gr7_23.json",
+      "sha256": "135454a91e7ac71b3b0b34eba02fa0da8d7fa4ec3ccd39d9079247187fd0acdf",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        7,
+        16,
+        2170
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 245157,
+      "full_tangent_columns": 245210,
+      "rank_target": 245157,
+      "literal": "numerical_sources/nested_gr7_23.json",
+      "sha256": "135454a91e7ac71b3b0b34eba02fa0da8d7fa4ec3ccd39d9079247187fd0acdf",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        7,
+        18,
+        3785
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 480700,
+      "full_tangent_columns": 480695,
+      "rank_target": 480695,
+      "literal": "numerical_sources/nested_gr7_25.json",
+      "sha256": "1d5a1c29efd9c0323ca2910271f8e5c2d137a82b273434205eacde55ddc7a785",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        7,
+        19,
+        4909
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 657800,
+      "full_tangent_columns": 657806,
+      "rank_target": 657800,
+      "literal": "numerical_sources/nested_gr7_26.json",
+      "sha256": "64878ef6db14693c68c1875a0d6fe7a263d59f8d7fc4cde6e7eb3b81da57ea8e",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        8,
+        8,
+        198
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 12870,
+      "full_tangent_columns": 12870,
+      "rank_target": 12870,
+      "literal": "numerical_sources/nested_gr8_16.json",
+      "sha256": "8d69b8800bebc070407987aa71ba41586d89478c765ccec0b05c06733e8c0760",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        8,
+        9,
+        333
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 24310,
+      "full_tangent_columns": 24309,
+      "rank_target": 24309,
+      "literal": "numerical_sources/nested_gr8_17.json",
+      "sha256": "f26835af60c5cbdb62abdbf7f78cf99ac6fdbacbe0338ba3569b86d9a5e3ddfc",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        8,
+        9,
+        334
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 24310,
+      "full_tangent_columns": 24382,
+      "rank_target": 24310,
+      "literal": "numerical_sources/nested_gr8_17.json",
+      "sha256": "f26835af60c5cbdb62abdbf7f78cf99ac6fdbacbe0338ba3569b86d9a5e3ddfc",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        8,
+        10,
+        540
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 43758,
+      "full_tangent_columns": 43740,
+      "rank_target": 43740,
+      "literal": "numerical_sources/nested_gr8_18.json",
+      "sha256": "d7c614f52934e909ffeba160ab369f39b4799fe062403875262a167629797780",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        8,
+        10,
+        541
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 43758,
+      "full_tangent_columns": 43821,
+      "rank_target": 43758,
+      "literal": "numerical_sources/nested_gr8_18.json",
+      "sha256": "d7c614f52934e909ffeba160ab369f39b4799fe062403875262a167629797780",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        8,
+        11,
+        849
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 75582,
+      "full_tangent_columns": 75561,
+      "rank_target": 75561,
+      "literal": "numerical_sources/nested_gr8_19.json",
+      "sha256": "b1a3f5ee2b694919390a398f94c32583ee507fb284dd677e6e92547511b26a4b",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        8,
+        11,
+        850
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 75582,
+      "full_tangent_columns": 75650,
+      "rank_target": 75582,
+      "literal": "numerical_sources/nested_gr8_19.json",
+      "sha256": "b1a3f5ee2b694919390a398f94c32583ee507fb284dd677e6e92547511b26a4b",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        8,
+        12,
+        1298
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 125970,
+      "full_tangent_columns": 125906,
+      "rank_target": 125906,
+      "literal": "numerical_sources/nested_gr8_20.json",
+      "sha256": "da83130e4a2ca3256a203ed1041bfffe2951c9e2146db7eed3ffe7517a5e823e",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        8,
+        12,
+        1299
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 125970,
+      "full_tangent_columns": 126003,
+      "rank_target": 125970,
+      "literal": "numerical_sources/nested_gr8_20.json",
+      "sha256": "da83130e4a2ca3256a203ed1041bfffe2951c9e2146db7eed3ffe7517a5e823e",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        8,
+        13,
+        1938
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 203490,
+      "full_tangent_columns": 203490,
+      "rank_target": 203490,
+      "literal": "numerical_sources/nested_gr8_21.json",
+      "sha256": "0e996cd4b907a8d35a156560b3060d3a895377556e36c077d2769a42e454dbb7",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        8,
+        14,
+        2830
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 319770,
+      "full_tangent_columns": 319790,
+      "rank_target": 319770,
+      "literal": "numerical_sources/nested_gr8_22.json",
+      "sha256": "41a2bff37f79141f624c2c47d418171a767e6f69ec1c5520a1e44d1d394259b2",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        8,
+        15,
+        4052
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 490314,
+      "full_tangent_columns": 490292,
+      "rank_target": 490292,
+      "literal": "numerical_sources/nested_gr8_23.json",
+      "sha256": "0dbc1a2ff28bb13241bb48755aac81abf6917472990933a83721b101690d4931",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        9,
+        9,
+        592
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 48620,
+      "full_tangent_columns": 48544,
+      "rank_target": 48544,
+      "literal": "numerical_sources/nested_gr9_18.json",
+      "sha256": "1ddd1ee1699a063e2d5c8ca350f7f3b29a147d7a2baead6d303091588c43acb2",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        9,
+        9,
+        593
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 48620,
+      "full_tangent_columns": 48626,
+      "rank_target": 48620,
+      "literal": "numerical_sources/nested_gr9_18.json",
+      "sha256": "1ddd1ee1699a063e2d5c8ca350f7f3b29a147d7a2baead6d303091588c43acb2",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        9,
+        10,
+        1015
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 92378,
+      "full_tangent_columns": 92365,
+      "rank_target": 92365,
+      "literal": "numerical_sources/nested_gr9_19.json",
+      "sha256": "b9ad105a223d321d24599b4bc2726f7ef149f60967e91f47eb909acb154e7cc6",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        9,
+        10,
+        1016
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 92378,
+      "full_tangent_columns": 92456,
+      "rank_target": 92378,
+      "literal": "numerical_sources/nested_gr9_19.json",
+      "sha256": "b9ad105a223d321d24599b4bc2726f7ef149f60967e91f47eb909acb154e7cc6",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        9,
+        11,
+        1679
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 167960,
+      "full_tangent_columns": 167900,
+      "rank_target": 167900,
+      "literal": "numerical_sources/nested_gr9_20.json",
+      "sha256": "547be691a4276b7aa04929a41537a002e893f14f2a5167e90fba3bbb18023271",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        9,
+        11,
+        1680
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 167960,
+      "full_tangent_columns": 168000,
+      "rank_target": 167960,
+      "literal": "numerical_sources/nested_gr9_20.json",
+      "sha256": "547be691a4276b7aa04929a41537a002e893f14f2a5167e90fba3bbb18023271",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        10,
+        10,
+        1829
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 184756,
+      "full_tangent_columns": 184729,
+      "rank_target": 184729,
+      "literal": "numerical_sources/nested_gr10_20.json",
+      "sha256": "1c80ed9e19f122f8501247ed7644aa22707b515ad4e0b86fff1c264060302809",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        10,
+        10,
+        1830
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 184756,
+      "full_tangent_columns": 184830,
+      "rank_target": 184756,
+      "literal": "numerical_sources/nested_gr10_20.json",
+      "sha256": "1c80ed9e19f122f8501247ed7644aa22707b515ad4e0b86fff1c264060302809",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    },
+    {
+      "key": [
+        10,
+        11,
+        3178
+      ],
+      "kind": "nested",
+      "p": 3,
+      "ambient_rows": 352716,
+      "full_tangent_columns": 352758,
+      "rank_target": 352716,
+      "literal": "numerical_sources/nested_gr10_21.json",
+      "sha256": "a81f0c9fcb007b6bca979841daa0e982214d86fc1e4ae9a579c9ffecd60e23e4",
+      "expansion_recipe": "sign_group_expansion_prefix_at_seed_boundary"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "platform": "Windows x64 PE32+",
+  "source_sha256": "6943f276ec2cecdc49891da326b11d738b4fae6f83bf472243e567dd48ed0d43",
+  "exe_sha256": "63ce974304afe51b1c8ebe5b8e479cd19a61333abaa71d1bb112e44dad259dd8",
+  "compiler": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+  "tested_using": "Linux PE machine-code loader with MS x64 calling convention and system API stubs; not Windows OS",
+  "largest_test": {
+    "n": 45,
+    "k": 5,
+    "lower_order": 6078,
+    "lower_rank": 1221678,
+    "upper_order": 6079,
+    "upper_rank": 1221759,
+    "seconds": 74.5945245,
+    "maximum_resident_kib": 558604,
+    "exit_status": 0
+  },
+  "checkpoint_reuse_test": "PASS",
+  "invalid_chart_rejected": "PASS"
+}

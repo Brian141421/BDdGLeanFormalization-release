@@ -1,0 +1,3 @@
+numpy>=1.24
+# Optional but strongly recommended for the large cyclic matrices:
+# python-flint

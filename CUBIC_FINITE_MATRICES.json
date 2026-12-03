@@ -1,0 +1,2089 @@
+{
+  "schema": "bdd-cubic-fixed-matrices-v1",
+  "count": 116,
+  "premise": "Trivector.Archived.CubicFiniteMatrixRanks",
+  "integer_lift": "Binary masks use bits as integers 0 or 1. Rectangles use the stored least residues as integers.",
+  "row_semantics": "Ordinary, monitored and one-block matrices use 3-subsets in signed ordered exterior coordinates. Rectangles use I \u00d7 J \u00d7 Z via rectRow.",
+  "column_semantics": "Ordinary, monitored and one-block matrices use all single-row replacements. Rectangles use rectLabel.",
+  "entries": [
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        14,
+        10
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_14.json",
+      "member_sha256": "41923df4e2ed528313b5857227963ca4cd2364280dfaee1393f6f716a664ac5d",
+      "field": "ZMod 2",
+      "rows": 364,
+      "columns": 420,
+      "target": 340,
+      "selection_and_order": "first 10 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 14 10",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        14,
+        11
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_14.json",
+      "member_sha256": "41923df4e2ed528313b5857227963ca4cd2364280dfaee1393f6f716a664ac5d",
+      "field": "ZMod 2",
+      "rows": 364,
+      "columns": 462,
+      "target": 364,
+      "selection_and_order": "first 11 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 14 11",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        15,
+        12
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_15.json",
+      "member_sha256": "a4047c8dc384ee887f85f99dee94a7168ef52ff83b9e08566c45da70497acd67",
+      "field": "ZMod 2",
+      "rows": 455,
+      "columns": 540,
+      "target": 444,
+      "selection_and_order": "first 12 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 15 12",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        15,
+        13
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_15.json",
+      "member_sha256": "a4047c8dc384ee887f85f99dee94a7168ef52ff83b9e08566c45da70497acd67",
+      "field": "ZMod 2",
+      "rows": 455,
+      "columns": 585,
+      "target": 455,
+      "selection_and_order": "first 13 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 15 13",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        16,
+        14
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_16.json",
+      "member_sha256": "4974354586328c2b39736fb2446fc65f0926633281d22c068e35c6ac136aa990",
+      "field": "ZMod 2",
+      "rows": 560,
+      "columns": 672,
+      "target": 560,
+      "selection_and_order": "first 14 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 16 14",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        17,
+        15
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_17.json",
+      "member_sha256": "6bff4a762d7156140fcf1f99232006517063f2555a6e3a56a42ac7184e3f356e",
+      "field": "ZMod 2",
+      "rows": 680,
+      "columns": 765,
+      "target": 645,
+      "selection_and_order": "first 15 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 17 15",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        17,
+        16
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_17.json",
+      "member_sha256": "6bff4a762d7156140fcf1f99232006517063f2555a6e3a56a42ac7184e3f356e",
+      "field": "ZMod 2",
+      "rows": 680,
+      "columns": 816,
+      "target": 680,
+      "selection_and_order": "first 16 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 17 16",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        18,
+        17
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_18.json",
+      "member_sha256": "fa7d71eea7cb3da5f49340d8357ead28846ed32e7ba768de6bd5f7bfc849f5fd",
+      "field": "ZMod 2",
+      "rows": 816,
+      "columns": 918,
+      "target": 782,
+      "selection_and_order": "first 17 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 18 17",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        18,
+        18
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_18.json",
+      "member_sha256": "fa7d71eea7cb3da5f49340d8357ead28846ed32e7ba768de6bd5f7bfc849f5fd",
+      "field": "ZMod 2",
+      "rows": 816,
+      "columns": 972,
+      "target": 816,
+      "selection_and_order": "first 18 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 18 18",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        19,
+        19
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_19.json",
+      "member_sha256": "8ccbf5a641ebfb5610b340ab48e36f6884fbfc62f6c1a01dfd853b0afdffa46e",
+      "field": "ZMod 2",
+      "rows": 969,
+      "columns": 1083,
+      "target": 931,
+      "selection_and_order": "first 19 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 19 19",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        19,
+        20
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_19.json",
+      "member_sha256": "8ccbf5a641ebfb5610b340ab48e36f6884fbfc62f6c1a01dfd853b0afdffa46e",
+      "field": "ZMod 2",
+      "rows": 969,
+      "columns": 1140,
+      "target": 969,
+      "selection_and_order": "first 20 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 19 20",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        20,
+        21
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_20.json",
+      "member_sha256": "7f9254f6edc275316c9ff7157898d1dfb886e684ca33d62c3e3fc036cde64b2a",
+      "field": "ZMod 2",
+      "rows": 1140,
+      "columns": 1260,
+      "target": 1092,
+      "selection_and_order": "first 21 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 20 21",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        20,
+        22
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_20.json",
+      "member_sha256": "7f9254f6edc275316c9ff7157898d1dfb886e684ca33d62c3e3fc036cde64b2a",
+      "field": "ZMod 2",
+      "rows": 1140,
+      "columns": 1320,
+      "target": 1140,
+      "selection_and_order": "first 22 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 20 22",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        21,
+        24
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_21.json",
+      "member_sha256": "324d883d2dc5913c28256e902151ff10752cdc6db30d7f4cb057fed2b786d0eb",
+      "field": "ZMod 2",
+      "rows": 1330,
+      "columns": 1512,
+      "target": 1320,
+      "selection_and_order": "first 24 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 21 24",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        21,
+        25
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_21.json",
+      "member_sha256": "324d883d2dc5913c28256e902151ff10752cdc6db30d7f4cb057fed2b786d0eb",
+      "field": "ZMod 2",
+      "rows": 1330,
+      "columns": 1575,
+      "target": 1330,
+      "selection_and_order": "first 25 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 21 25",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        22,
+        26
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_22.json",
+      "member_sha256": "092517728eb31f6e8edefc97c57db00ac42b9f06678840debe89888a9e49700f",
+      "field": "ZMod 2",
+      "rows": 1540,
+      "columns": 1716,
+      "target": 1508,
+      "selection_and_order": "first 26 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 22 26",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        22,
+        27
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_22.json",
+      "member_sha256": "092517728eb31f6e8edefc97c57db00ac42b9f06678840debe89888a9e49700f",
+      "field": "ZMod 2",
+      "rows": 1540,
+      "columns": 1782,
+      "target": 1540,
+      "selection_and_order": "first 27 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 22 27",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        23,
+        29
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_23.json",
+      "member_sha256": "7b81cdfc325a73bcb92dbbf1c8702c0f899d8ce1cf52d04a961bfbf369f807c7",
+      "field": "ZMod 2",
+      "rows": 1771,
+      "columns": 2001,
+      "target": 1769,
+      "selection_and_order": "first 29 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 23 29",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        23,
+        30
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_23.json",
+      "member_sha256": "7b81cdfc325a73bcb92dbbf1c8702c0f899d8ce1cf52d04a961bfbf369f807c7",
+      "field": "ZMod 2",
+      "rows": 1771,
+      "columns": 2070,
+      "target": 1771,
+      "selection_and_order": "first 30 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 23 30",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        24,
+        31
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_24.json",
+      "member_sha256": "2399c2090d3741aedce5c9f3806a0c5f1963164b1bdfa1eb06d911f55982c542",
+      "field": "ZMod 2",
+      "rows": 2024,
+      "columns": 2232,
+      "target": 1984,
+      "selection_and_order": "first 31 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 24 31",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        24,
+        32
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_24.json",
+      "member_sha256": "2399c2090d3741aedce5c9f3806a0c5f1963164b1bdfa1eb06d911f55982c542",
+      "field": "ZMod 2",
+      "rows": 2024,
+      "columns": 2304,
+      "target": 2024,
+      "selection_and_order": "first 32 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 24 32",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        25,
+        34
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_25.json",
+      "member_sha256": "b6640498ba3c9fe822e3af4acc8056c8c70f5674e486eaff01b54620c5005461",
+      "field": "ZMod 2",
+      "rows": 2300,
+      "columns": 2550,
+      "target": 2278,
+      "selection_and_order": "first 34 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 25 34",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        25,
+        35
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_25.json",
+      "member_sha256": "b6640498ba3c9fe822e3af4acc8056c8c70f5674e486eaff01b54620c5005461",
+      "field": "ZMod 2",
+      "rows": 2300,
+      "columns": 2625,
+      "target": 2300,
+      "selection_and_order": "first 35 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 25 35",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        26,
+        37
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_26.json",
+      "member_sha256": "a4d6f6c3761380b55fb7bdd7eb0b663a4a24b337668f95285218155f8bba16f8",
+      "field": "ZMod 2",
+      "rows": 2600,
+      "columns": 2886,
+      "target": 2590,
+      "selection_and_order": "first 37 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 26 37",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        26,
+        38
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_26.json",
+      "member_sha256": "a4d6f6c3761380b55fb7bdd7eb0b663a4a24b337668f95285218155f8bba16f8",
+      "field": "ZMod 2",
+      "rows": 2600,
+      "columns": 2964,
+      "target": 2600,
+      "selection_and_order": "first 38 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 26 38",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        27,
+        40
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_27.json",
+      "member_sha256": "d2dfbe846b0924f229e105138f58792635d828d3d01a463e8e098d7ccaa78272",
+      "field": "ZMod 2",
+      "rows": 2925,
+      "columns": 3240,
+      "target": 2920,
+      "selection_and_order": "first 40 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 27 40",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        27,
+        41
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_27.json",
+      "member_sha256": "d2dfbe846b0924f229e105138f58792635d828d3d01a463e8e098d7ccaa78272",
+      "field": "ZMod 2",
+      "rows": 2925,
+      "columns": 3321,
+      "target": 2925,
+      "selection_and_order": "first 41 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 27 41",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        28,
+        43
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_28.json",
+      "member_sha256": "b585bdbf3d61ac92addb7bdc4e9659365c89dc57e02f57dcf2dbbf8b404cfcf2",
+      "field": "ZMod 2",
+      "rows": 3276,
+      "columns": 3612,
+      "target": 3268,
+      "selection_and_order": "first 43 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 28 43",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        28,
+        44
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_28.json",
+      "member_sha256": "b585bdbf3d61ac92addb7bdc4e9659365c89dc57e02f57dcf2dbbf8b404cfcf2",
+      "field": "ZMod 2",
+      "rows": 3276,
+      "columns": 3696,
+      "target": 3276,
+      "selection_and_order": "first 44 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 28 44",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        29,
+        46
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_29.json",
+      "member_sha256": "37202e6635799cb2e3482d1dab4556fceef4ee86149ad89bf50b5372a583dd18",
+      "field": "ZMod 2",
+      "rows": 3654,
+      "columns": 4002,
+      "target": 3634,
+      "selection_and_order": "first 46 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 29 46",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        29,
+        47
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_29.json",
+      "member_sha256": "37202e6635799cb2e3482d1dab4556fceef4ee86149ad89bf50b5372a583dd18",
+      "field": "ZMod 2",
+      "rows": 3654,
+      "columns": 4089,
+      "target": 3654,
+      "selection_and_order": "first 47 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 29 47",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        30,
+        49
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_30.json",
+      "member_sha256": "742f0e26bc656527d708f20a02e72c9fb1234f981a62d4f19566e0b3166bed60",
+      "field": "ZMod 2",
+      "rows": 4060,
+      "columns": 4410,
+      "target": 4018,
+      "selection_and_order": "first 49 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 30 49",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        30,
+        50
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_30.json",
+      "member_sha256": "742f0e26bc656527d708f20a02e72c9fb1234f981a62d4f19566e0b3166bed60",
+      "field": "ZMod 2",
+      "rows": 4060,
+      "columns": 4500,
+      "target": 4060,
+      "selection_and_order": "first 50 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 30 50",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        31,
+        52
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_31.json",
+      "member_sha256": "680190e0021e78f591175c1081ae36adf3edaf9f8b1da711bafff0eb777d8f2f",
+      "field": "ZMod 2",
+      "rows": 4495,
+      "columns": 4836,
+      "target": 4420,
+      "selection_and_order": "first 52 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 31 52",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        31,
+        53
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_31.json",
+      "member_sha256": "680190e0021e78f591175c1081ae36adf3edaf9f8b1da711bafff0eb777d8f2f",
+      "field": "ZMod 2",
+      "rows": 4495,
+      "columns": 4929,
+      "target": 4495,
+      "selection_and_order": "first 53 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 31 53",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        32,
+        56
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_32.json",
+      "member_sha256": "a2c540ed3cdb1b72e14f7b419db135baa0f0031ab5dd63187a5054b1cac6f801",
+      "field": "ZMod 2",
+      "rows": 4960,
+      "columns": 5376,
+      "target": 4928,
+      "selection_and_order": "first 56 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 32 56",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        32,
+        57
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_32.json",
+      "member_sha256": "a2c540ed3cdb1b72e14f7b419db135baa0f0031ab5dd63187a5054b1cac6f801",
+      "field": "ZMod 2",
+      "rows": 4960,
+      "columns": 5472,
+      "target": 4960,
+      "selection_and_order": "first 57 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 32 57",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        33,
+        59
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_33.json",
+      "member_sha256": "5dc8ad8ef01fd0fd60935618cd4fe60d9125440de9b598396db77a93b6767a40",
+      "field": "ZMod 2",
+      "rows": 5456,
+      "columns": 5841,
+      "target": 5369,
+      "selection_and_order": "first 59 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 33 59",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        33,
+        60
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_33.json",
+      "member_sha256": "5dc8ad8ef01fd0fd60935618cd4fe60d9125440de9b598396db77a93b6767a40",
+      "field": "ZMod 2",
+      "rows": 5456,
+      "columns": 5940,
+      "target": 5456,
+      "selection_and_order": "first 60 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 33 60",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        34,
+        63
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_34.json",
+      "member_sha256": "a3727032691d1c52ff50fb7d7764a54998561c6c9edc2358335c1bab203efcdd",
+      "field": "ZMod 2",
+      "rows": 5984,
+      "columns": 6426,
+      "target": 5922,
+      "selection_and_order": "first 63 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 34 63",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        34,
+        64
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_34.json",
+      "member_sha256": "a3727032691d1c52ff50fb7d7764a54998561c6c9edc2358335c1bab203efcdd",
+      "field": "ZMod 2",
+      "rows": 5984,
+      "columns": 6528,
+      "target": 5984,
+      "selection_and_order": "first 64 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 34 64",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        35,
+        67
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_35.json",
+      "member_sha256": "b87315a6a952624d64861535fff031a138a1637734f94856228e9d8d938f1faf",
+      "field": "ZMod 2",
+      "rows": 6545,
+      "columns": 7035,
+      "target": 6499,
+      "selection_and_order": "first 67 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 35 67",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        35,
+        68
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_35.json",
+      "member_sha256": "b87315a6a952624d64861535fff031a138a1637734f94856228e9d8d938f1faf",
+      "field": "ZMod 2",
+      "rows": 6545,
+      "columns": 7140,
+      "target": 6545,
+      "selection_and_order": "first 68 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 35 68",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        36,
+        71
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_36.json",
+      "member_sha256": "a573a9858d56c66f9f4297e1a22414d0857eb9425967fb256985fd847475f6d7",
+      "field": "ZMod 2",
+      "rows": 7140,
+      "columns": 7668,
+      "target": 7100,
+      "selection_and_order": "first 71 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 36 71",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        36,
+        72
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_36.json",
+      "member_sha256": "a573a9858d56c66f9f4297e1a22414d0857eb9425967fb256985fd847475f6d7",
+      "field": "ZMod 2",
+      "rows": 7140,
+      "columns": 7776,
+      "target": 7140,
+      "selection_and_order": "first 72 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 36 72",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        37,
+        75
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_37.json",
+      "member_sha256": "5f73695a60ce740be6ca7c6281e3875f31a244ff452b9c9a15dc35dcddd95db6",
+      "field": "ZMod 2",
+      "rows": 7770,
+      "columns": 8325,
+      "target": 7725,
+      "selection_and_order": "first 75 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 37 75",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        37,
+        76
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_37.json",
+      "member_sha256": "5f73695a60ce740be6ca7c6281e3875f31a244ff452b9c9a15dc35dcddd95db6",
+      "field": "ZMod 2",
+      "rows": 7770,
+      "columns": 8436,
+      "target": 7770,
+      "selection_and_order": "first 76 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 37 76",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        38,
+        79
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_38.json",
+      "member_sha256": "365aafb9e3c68b4f3330f91a1183fbde290762f863940eabce87473628261693",
+      "field": "ZMod 2",
+      "rows": 8436,
+      "columns": 9006,
+      "target": 8374,
+      "selection_and_order": "first 79 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 38 79",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        38,
+        80
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_38.json",
+      "member_sha256": "365aafb9e3c68b4f3330f91a1183fbde290762f863940eabce87473628261693",
+      "field": "ZMod 2",
+      "rows": 8436,
+      "columns": 9120,
+      "target": 8436,
+      "selection_and_order": "first 80 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 38 80",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        39,
+        83
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_39.json",
+      "member_sha256": "3339165d9c9ab95e8019e5b77ca30e393082bbe51a616a288faa6b2cba31f66d",
+      "field": "ZMod 2",
+      "rows": 9139,
+      "columns": 9711,
+      "target": 9047,
+      "selection_and_order": "first 83 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 39 83",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        39,
+        84
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_39.json",
+      "member_sha256": "3339165d9c9ab95e8019e5b77ca30e393082bbe51a616a288faa6b2cba31f66d",
+      "field": "ZMod 2",
+      "rows": 9139,
+      "columns": 9828,
+      "target": 9139,
+      "selection_and_order": "first 84 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 39 84",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        40,
+        88
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_40.json",
+      "member_sha256": "9867a24ce27a2fb0b76a44a62b359946ee04325a0972d61797e777af851d4ec1",
+      "field": "ZMod 2",
+      "rows": 9880,
+      "columns": 10560,
+      "target": 9856,
+      "selection_and_order": "first 88 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 40 88",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        40,
+        89
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_40.json",
+      "member_sha256": "9867a24ce27a2fb0b76a44a62b359946ee04325a0972d61797e777af851d4ec1",
+      "field": "ZMod 2",
+      "rows": 9880,
+      "columns": 10680,
+      "target": 9880,
+      "selection_and_order": "first 89 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 40 89",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        41,
+        92
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_41.json",
+      "member_sha256": "d7d23f089a830416a8a69e8eb0c107c85b46c2d7a506058bcbfca2109e0a2d43",
+      "field": "ZMod 2",
+      "rows": 10660,
+      "columns": 11316,
+      "target": 10580,
+      "selection_and_order": "first 92 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 41 92",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        41,
+        93
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_41.json",
+      "member_sha256": "d7d23f089a830416a8a69e8eb0c107c85b46c2d7a506058bcbfca2109e0a2d43",
+      "field": "ZMod 2",
+      "rows": 10660,
+      "columns": 11439,
+      "target": 10660,
+      "selection_and_order": "first 93 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 41 93",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        42,
+        97
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_42.json",
+      "member_sha256": "62ed59ed1a0d2b36403029bb98ab11832f9a3f74963825c1c4f2381f077d5288",
+      "field": "ZMod 2",
+      "rows": 11480,
+      "columns": 12222,
+      "target": 11446,
+      "selection_and_order": "first 97 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 42 97",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        42,
+        98
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/certificates/gr_3_42.json",
+      "member_sha256": "62ed59ed1a0d2b36403029bb98ab11832f9a3f74963825c1c4f2381f077d5288",
+      "field": "ZMod 2",
+      "rows": 11480,
+      "columns": 12348,
+      "target": 11480,
+      "selection_and_order": "first 98 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 42 98",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        43,
+        101
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/gr_3_43_extended.json",
+      "member_sha256": "950ead4f7efc1a49c3b5d3f67c9221eff45d062b60916993974317fbb6ddbbb6",
+      "field": "ZMod 2",
+      "rows": 12341,
+      "columns": 13029,
+      "target": 12221,
+      "selection_and_order": "first 101 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 43 101",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_ordinary",
+      "key": [
+        43,
+        102
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/gr_3_43_extended.json",
+      "member_sha256": "950ead4f7efc1a49c3b5d3f67c9221eff45d062b60916993974317fbb6ddbbb6",
+      "field": "ZMod 2",
+      "rows": 12341,
+      "columns": 13158,
+      "target": 12341,
+      "selection_and_order": "first 102 points; point, replacement row, coordinate",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 43 102",
+      "lean_transfer": "Trivector.ordinary_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_monitored_base",
+      "key": 54,
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/B_54.json",
+      "member_sha256": "7f9e5fee7b80a03ec16e99c2405df200d0fb3ec2a0e9a452f718cf7e91c7704d",
+      "field": "ZMod 2",
+      "rows": 18954,
+      "columns": 26082,
+      "target": 18954,
+      "selection_and_order": "all 161 points in A-missing, B-missing, free order; keepB 54; signed replacements",
+      "lean_matrix": "Trivector.Archived.monitoredMatrix",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        31,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_31.json",
+      "member_sha256": "eb7b99db8180db8ab4a2bda2e9451be9a8817e8461ad04b3d2f33e189cb72ad8",
+      "field": "ZMod 2",
+      "rows": 4491,
+      "columns": 4836,
+      "target": 4420,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 31 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        31,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_31.json",
+      "member_sha256": "eb7b99db8180db8ab4a2bda2e9451be9a8817e8461ad04b3d2f33e189cb72ad8",
+      "field": "ZMod 2",
+      "rows": 4491,
+      "columns": 4929,
+      "target": 4491,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 31 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        32,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_32.json",
+      "member_sha256": "2ac6cd0957d64abea15b82904c7ecf913ab17ba35758b1a46f1d46df1e1dc313",
+      "field": "ZMod 2",
+      "rows": 4950,
+      "columns": 5376,
+      "target": 4921,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 32 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        32,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_32.json",
+      "member_sha256": "2ac6cd0957d64abea15b82904c7ecf913ab17ba35758b1a46f1d46df1e1dc313",
+      "field": "ZMod 2",
+      "rows": 4950,
+      "columns": 5472,
+      "target": 4950,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 32 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        33,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_33.json",
+      "member_sha256": "8249589cdd529daf56e16a5a82185fe52511cd9cf582ee253e42378634aaa0e1",
+      "field": "ZMod 2",
+      "rows": 5436,
+      "columns": 5841,
+      "target": 5359,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 33 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        33,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_33.json",
+      "member_sha256": "8249589cdd529daf56e16a5a82185fe52511cd9cf582ee253e42378634aaa0e1",
+      "field": "ZMod 2",
+      "rows": 5436,
+      "columns": 5940,
+      "target": 5436,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 33 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        34,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_34.json",
+      "member_sha256": "844f9c609ca5b2cb409e9e73042e97404a195c7829f7c0023bfdda044cab8fab",
+      "field": "ZMod 2",
+      "rows": 5949,
+      "columns": 6426,
+      "target": 5896,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 34 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        34,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_34.json",
+      "member_sha256": "844f9c609ca5b2cb409e9e73042e97404a195c7829f7c0023bfdda044cab8fab",
+      "field": "ZMod 2",
+      "rows": 5949,
+      "columns": 6528,
+      "target": 5949,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 34 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        35,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_35.json",
+      "member_sha256": "38da4cbb3d1b36adad784d57f1c3c07ef9a14e9ea4b4f5ff0c65278de3518d6a",
+      "field": "ZMod 2",
+      "rows": 6489,
+      "columns": 7035,
+      "target": 6451,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 35 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        35,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_35.json",
+      "member_sha256": "38da4cbb3d1b36adad784d57f1c3c07ef9a14e9ea4b4f5ff0c65278de3518d6a",
+      "field": "ZMod 2",
+      "rows": 6489,
+      "columns": 7140,
+      "target": 6489,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 35 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        36,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_36.json",
+      "member_sha256": "7293d07f51afadf4b2e082a4d24092bf0fa8077c978ce71ca1f965eff75aa894",
+      "field": "ZMod 2",
+      "rows": 7056,
+      "columns": 7668,
+      "target": 7024,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 36 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        36,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_36.json",
+      "member_sha256": "7293d07f51afadf4b2e082a4d24092bf0fa8077c978ce71ca1f965eff75aa894",
+      "field": "ZMod 2",
+      "rows": 7056,
+      "columns": 7776,
+      "target": 7056,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 36 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        37,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_37.json",
+      "member_sha256": "d292f8d3a3ab5351315b5fb40a4830ea68aa712213a9230e35cffac714f50f39",
+      "field": "ZMod 2",
+      "rows": 7650,
+      "columns": 8325,
+      "target": 7615,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 37 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        37,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_37.json",
+      "member_sha256": "d292f8d3a3ab5351315b5fb40a4830ea68aa712213a9230e35cffac714f50f39",
+      "field": "ZMod 2",
+      "rows": 7650,
+      "columns": 8436,
+      "target": 7650,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 37 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        38,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_38.json",
+      "member_sha256": "57a18c4c5a2895c9d31ed8f357d197c2e3720de5f8954b8fb310158468abd65c",
+      "field": "ZMod 2",
+      "rows": 8271,
+      "columns": 9006,
+      "target": 8224,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 38 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        38,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_38.json",
+      "member_sha256": "57a18c4c5a2895c9d31ed8f357d197c2e3720de5f8954b8fb310158468abd65c",
+      "field": "ZMod 2",
+      "rows": 8271,
+      "columns": 9120,
+      "target": 8271,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 38 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        39,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_39.json",
+      "member_sha256": "32b3e891458f1d53c44f4da207d2dc496c57b7becb2b4e74de49671d49cbbe08",
+      "field": "ZMod 2",
+      "rows": 8919,
+      "columns": 9711,
+      "target": 8851,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 39 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        39,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_39.json",
+      "member_sha256": "32b3e891458f1d53c44f4da207d2dc496c57b7becb2b4e74de49671d49cbbe08",
+      "field": "ZMod 2",
+      "rows": 8919,
+      "columns": 9828,
+      "target": 8919,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 39 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        40,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_40.json",
+      "member_sha256": "1d05e10295e0c274dcfdfcf0b2420cda80d25fad59d890c8a7793801e1b9afe8",
+      "field": "ZMod 2",
+      "rows": 9594,
+      "columns": 10560,
+      "target": 9577,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 40 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        40,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_40.json",
+      "member_sha256": "1d05e10295e0c274dcfdfcf0b2420cda80d25fad59d890c8a7793801e1b9afe8",
+      "field": "ZMod 2",
+      "rows": 9594,
+      "columns": 10680,
+      "target": 9594,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 40 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        41,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_41.json",
+      "member_sha256": "72960812508a714587d0e984db9cb5a1052538c419ae8b40d41eb00cdbee4ccc",
+      "field": "ZMod 2",
+      "rows": 10296,
+      "columns": 11316,
+      "target": 10240,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 41 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        41,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_41.json",
+      "member_sha256": "72960812508a714587d0e984db9cb5a1052538c419ae8b40d41eb00cdbee4ccc",
+      "field": "ZMod 2",
+      "rows": 10296,
+      "columns": 11439,
+      "target": 10296,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 41 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        42,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_42.json",
+      "member_sha256": "6cbe7ec6a64a184e5de71860f2c14130a6cc1e833ca5a67ef4bab4039a37b19e",
+      "field": "ZMod 2",
+      "rows": 11025,
+      "columns": 12222,
+      "target": 11002,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 42 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        42,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_42.json",
+      "member_sha256": "6cbe7ec6a64a184e5de71860f2c14130a6cc1e833ca5a67ef4bab4039a37b19e",
+      "field": "ZMod 2",
+      "rows": 11025,
+      "columns": 12348,
+      "target": 11025,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 42 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        43,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_43.json",
+      "member_sha256": "2012bf0780698700a815c75a4982fdb55dc806eb9e8b64228b5ca66bc4999aa1",
+      "field": "ZMod 2",
+      "rows": 11781,
+      "columns": 13029,
+      "target": 11701,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 43 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        43,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_43.json",
+      "member_sha256": "2012bf0780698700a815c75a4982fdb55dc806eb9e8b64228b5ca66bc4999aa1",
+      "field": "ZMod 2",
+      "rows": 11781,
+      "columns": 13158,
+      "target": 11781,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 43 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        44,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_44.json",
+      "member_sha256": "0eeac50001bc34fa7d56dd6881c7363cd0b9ab95f58f74f6ba53cd8c013102ce",
+      "field": "ZMod 2",
+      "rows": 12564,
+      "columns": 13992,
+      "target": 12499,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 44 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        44,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_44.json",
+      "member_sha256": "0eeac50001bc34fa7d56dd6881c7363cd0b9ab95f58f74f6ba53cd8c013102ce",
+      "field": "ZMod 2",
+      "rows": 12564,
+      "columns": 14124,
+      "target": 12564,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 44 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        45,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_45.json",
+      "member_sha256": "d4dc100eaccaafa77c48fed6ec302c7d90fb82074c1a996bdf9f5d28b3e714d3",
+      "field": "ZMod 2",
+      "rows": 13374,
+      "columns": 14985,
+      "target": 13315,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 45 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        45,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_45.json",
+      "member_sha256": "d4dc100eaccaafa77c48fed6ec302c7d90fb82074c1a996bdf9f5d28b3e714d3",
+      "field": "ZMod 2",
+      "rows": 13374,
+      "columns": 15120,
+      "target": 13374,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 45 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        46,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_46.json",
+      "member_sha256": "df6a0a74adf1e004800ab26deea901ff8f4019ff8f31ba9ab394f757c42e0711",
+      "field": "ZMod 2",
+      "rows": 14211,
+      "columns": 16008,
+      "target": 14149,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 46 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        46,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_46.json",
+      "member_sha256": "df6a0a74adf1e004800ab26deea901ff8f4019ff8f31ba9ab394f757c42e0711",
+      "field": "ZMod 2",
+      "rows": 14211,
+      "columns": 16146,
+      "target": 14211,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 46 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        47,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_47.json",
+      "member_sha256": "61d3e9532375d4301dc2908b44b69820590889fa2a12987e920edbe5217a39c4",
+      "field": "ZMod 2",
+      "rows": 15075,
+      "columns": 17061,
+      "target": 15001,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 47 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        47,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_47.json",
+      "member_sha256": "61d3e9532375d4301dc2908b44b69820590889fa2a12987e920edbe5217a39c4",
+      "field": "ZMod 2",
+      "rows": 15075,
+      "columns": 17202,
+      "target": 15075,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 47 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        48,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_48.json",
+      "member_sha256": "d9f009ab004d3d7a879c326211d277b8e8118d73548b12b8e9ca9ae071267852",
+      "field": "ZMod 2",
+      "rows": 15966,
+      "columns": 18288,
+      "target": 15952,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 48 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        48,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_48.json",
+      "member_sha256": "d9f009ab004d3d7a879c326211d277b8e8118d73548b12b8e9ca9ae071267852",
+      "field": "ZMod 2",
+      "rows": 15966,
+      "columns": 18432,
+      "target": 15966,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 48 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        49,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_49.json",
+      "member_sha256": "8aefaa776fee010171f971875907ba415c3ed486f70026bfb961e42f9f1aa92e",
+      "field": "ZMod 2",
+      "rows": 16884,
+      "columns": 19404,
+      "target": 16840,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 49 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        49,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_49.json",
+      "member_sha256": "8aefaa776fee010171f971875907ba415c3ed486f70026bfb961e42f9f1aa92e",
+      "field": "ZMod 2",
+      "rows": 16884,
+      "columns": 19551,
+      "target": 16884,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 49 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        50,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_50.json",
+      "member_sha256": "037bbd5f09d1d4e44d2644c33ad4ddf36bf342d96522ed88e7bf8219869532d5",
+      "field": "ZMod 2",
+      "rows": 17829,
+      "columns": 20700,
+      "target": 17827,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 50 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        50,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_50.json",
+      "member_sha256": "037bbd5f09d1d4e44d2644c33ad4ddf36bf342d96522ed88e7bf8219869532d5",
+      "field": "ZMod 2",
+      "rows": 17829,
+      "columns": 20850,
+      "target": 17829,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 50 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        51,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_51.json",
+      "member_sha256": "fb9a295eaf0d2b6ab6683d57c19a8bf249070177da50f34fe40223f64adcc177",
+      "field": "ZMod 2",
+      "rows": 18801,
+      "columns": 21879,
+      "target": 18751,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 51 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        51,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_51.json",
+      "member_sha256": "fb9a295eaf0d2b6ab6683d57c19a8bf249070177da50f34fe40223f64adcc177",
+      "field": "ZMod 2",
+      "rows": 18801,
+      "columns": 22032,
+      "target": 18801,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 51 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        52,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_52.json",
+      "member_sha256": "015da4589f49142cb3d27baaa0fa4c7ce80df7b0470352b28ffb2eb0518002be",
+      "field": "ZMod 2",
+      "rows": 19800,
+      "columns": 23244,
+      "target": 19774,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 52 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        52,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_52.json",
+      "member_sha256": "015da4589f49142cb3d27baaa0fa4c7ce80df7b0470352b28ffb2eb0518002be",
+      "field": "ZMod 2",
+      "rows": 19800,
+      "columns": 23400,
+      "target": 19800,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 52 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        53,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_53.json",
+      "member_sha256": "b143d1e28d9104e549f0465ae8e155d41554c9c9e86f18dee3f450d558293564",
+      "field": "ZMod 2",
+      "rows": 20826,
+      "columns": 24645,
+      "target": 20815,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 53 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        53,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_53.json",
+      "member_sha256": "b143d1e28d9104e549f0465ae8e155d41554c9c9e86f18dee3f450d558293564",
+      "field": "ZMod 2",
+      "rows": 20826,
+      "columns": 24804,
+      "target": 20826,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 53 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        54,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_54.json",
+      "member_sha256": "1f0d57b8b8b9fdc4b7417a73bd2d9fa2c3a10c7a1e1bf572fb9230d124fa3093",
+      "field": "ZMod 2",
+      "rows": 21879,
+      "columns": 26082,
+      "target": 21874,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 54 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        54,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_54.json",
+      "member_sha256": "1f0d57b8b8b9fdc4b7417a73bd2d9fa2c3a10c7a1e1bf572fb9230d124fa3093",
+      "field": "ZMod 2",
+      "rows": 21879,
+      "columns": 26244,
+      "target": 21879,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 54 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        55,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_55.json",
+      "member_sha256": "0308d1f160354ecdcbf9d0afb5e865138d82d7f2f771489b9d97cd5c01885333",
+      "field": "ZMod 2",
+      "rows": 22959,
+      "columns": 27555,
+      "target": 22951,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 55 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        55,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_55.json",
+      "member_sha256": "0308d1f160354ecdcbf9d0afb5e865138d82d7f2f771489b9d97cd5c01885333",
+      "field": "ZMod 2",
+      "rows": 22959,
+      "columns": 27720,
+      "target": 22959,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 55 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        56,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_56.json",
+      "member_sha256": "540e103efb3daee47772425596cf3b80de3f0d22879324a24c9b67ed8f22088d",
+      "field": "ZMod 2",
+      "rows": 24066,
+      "columns": 29064,
+      "target": 24046,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 56 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        56,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_56.json",
+      "member_sha256": "540e103efb3daee47772425596cf3b80de3f0d22879324a24c9b67ed8f22088d",
+      "field": "ZMod 2",
+      "rows": 24066,
+      "columns": 29232,
+      "target": 24066,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 56 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        57,
+        0
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_57.json",
+      "member_sha256": "9c09a7b541e6b26773487f7b0b83d9bdf899d86c54c26a19cbe61e34d2154137",
+      "field": "ZMod 2",
+      "rows": 25200,
+      "columns": 30609,
+      "target": 25159,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 57 0",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_mixed",
+      "key": [
+        57,
+        1
+      ],
+      "member": "BDD_Lean_Milestone_08_bundle/sources/Gr3_bewijs/extension_experiments/F_57.json",
+      "member_sha256": "9c09a7b541e6b26773487f7b0b83d9bdf899d86c54c26a19cbe61e34d2154137",
+      "field": "ZMod 2",
+      "rows": 25200,
+      "columns": 30780,
+      "target": 25200,
+      "selection_and_order": "first a+free+e points; FPoints order moves last A to end of A block for e=1; keepF n",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 57 1",
+      "lean_transfer": "Trivector.mixed_of_archived_graph",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_rectangular",
+      "key": 4,
+      "member": "BDD_exterior_structure_and_Lean_simplifications_2026-11-26/BDD_exterior_structure_and_Lean_simplifications_2026-11-26/checks/bdg_checks/certificates/rect/rect_d4.json",
+      "member_sha256": "b8072b8955bd2ce6581ca744d3ad422f2fe2a30daa5c5100afd2ffa2d30a7a91",
+      "field": "ZMod 2147483647",
+      "rows": 324,
+      "columns": 324,
+      "target": 324,
+      "selection_and_order": "rectRow and rectLabel, with ordered pairs (0,1),(0,2),(1,2)",
+      "lean_matrix": "Trivector.Archived.rectangleMatrix (d := 4) (by decide)",
+      "lean_transfer": "Trivector.rect_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    },
+    {
+      "group": "cubic_rectangular",
+      "key": 5,
+      "member": "BDD_exterior_structure_and_Lean_simplifications_2026-11-26/BDD_exterior_structure_and_Lean_simplifications_2026-11-26/checks/bdg_checks/certificates/rect/rect_d5.json",
+      "member_sha256": "85240892798473bfe48606401a7ad2ddf74a15985f15c8fb53fb9db3c2d9abe0",
+      "field": "ZMod 2147483647",
+      "rows": 405,
+      "columns": 405,
+      "target": 405,
+      "selection_and_order": "rectRow and rectLabel, with ordered pairs (0,1),(0,2),(1,2)",
+      "lean_matrix": "Trivector.Archived.rectangleMatrix (d := 5) (by decide)",
+      "lean_transfer": "Trivector.rect_of_archived_matrix",
+      "rank_status": "deferred",
+      "rank_kernel_checked": false
+    }
+  ]
+}

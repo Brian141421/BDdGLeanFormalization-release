@@ -1,0 +1,10 @@
+# The verifier checks the bundled numerical inputs byte for byte.
+/verification/matrix/inputs/** -text
+/verification/matrix/*.py text eol=lf
+/verification/matrix/backends/*.py text eol=lf
+/verification/matrix/backends/*.cpp text eol=lf
+/verification/matrix/native_windows/build/* text eol=lf
+/verification/matrix/native_windows/nested.exe -text
+/verification/matrix/report.json -text
+# Preserve the historical run fingerprint, including one trailing space.
+/verification/matrix/verify_bdd.py whitespace=-blank-at-eol

@@ -1,0 +1,15 @@
+/.lake/
+/.olean/
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+__pycache__/
+*.py[cod]
+/verification/matrix/.venv/
+/verification/matrix/verification_state/
+/verification/matrix/native_windows/build/*.def
+/verification/matrix/native_windows/build/*.lib
+/verification/matrix/native_windows/build/*.obj
+/verification/matrix/native_windows/build/nested.exe
+/verification/matrix/native_windows/build/nested_linux

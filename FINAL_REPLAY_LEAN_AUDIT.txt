@@ -1,0 +1,118 @@
+BDD.GeneralDegree.CubicAlternative.reverse_common_dual_in_local.{u} {K H : Type u} [Field K] [AddCommGroup H]
+  [Module K H] [FiniteDimensional K H] {s k c : ℕ} {S : Multiway.RankedTuple K H s k c} (P : Multiway.PairFamily S)
+  (f : ℕ) (dim : Module.finrank K ((UnitTransfer.Coordinates K H f × K) × K) = k + f + 2 + 3)
+  (vol :
+    ↥(⋀[K]^(Module.finrank K ((UnitTransfer.Coordinates K H f × K) × K))
+          ((UnitTransfer.Coordinates K H f × K) × K)) ≃ₗ[K]
+      K) :
+  let V := (UnitTransfer.Coordinates K H f × K) × K;
+  let B := (H × K) × K;
+  have p := ((forgetCommon f).prodMap LinearMap.id).prodMap LinearMap.id;
+  have Q :=
+    Submodule.map (exteriorPower.map (k + f + 2) ↑splitTwo)
+      ((P.common f).enhancement (Multiway.reverseDirections reverse_common_dual_in_local._proof_1));
+  have Z := (LinearMap.inl K (H × K) K).range;
+  have W := fun j => Submodule.map (LinearMap.inl K (H × K) K) (S.addComplement.planes j);
+  Submodule.map (↑(exteriorPower.complementDuality vol ⋯)) Q ≤
+    Submodule.map (exteriorPower.map 3 p.dualMap)
+      (exteriorPower.degreeFiltration Z.dualAnnihilator 3 1 ⊔ ⨆ j, exteriorPower.powerPiece (W j).dualAnnihilator 3)
+'BDD.GeneralDegree.CubicAlternative.reverse_common_dual_in_local' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+BDD.GeneralDegree.CubicAlternative.seed53_reverse_split_cubic.{u} {K : Type u} [Field K] [CharZero K]
+  (hs : PacketData.SeedRankOK 53)
+  (vol : ↥(⋀[K]^(Module.finrank K (Seed53SplitAmbient K)) (Seed53SplitAmbient K)) ≃ₗ[K] K)
+  (hd : 52 + 3 = Module.finrank K (Seed53SplitAmbient K)) :
+  CubicMixedRank
+    (Submodule.map (↑(exteriorPower.complementDuality vol hd))
+      (Submodule.map (exteriorPower.map 52 ↑splitTwo)
+        (((Multiway.PairFamily.reverse seed53_local_dual_le._proof_1).common 45).enhancement
+          (Multiway.reverseDirections seed53_reverse_split_cubic._proof_1))))
+    130 0 1356 25874
+'BDD.GeneralDegree.CubicAlternative.seed53_reverse_split_cubic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+BDD.GeneralDegree.CubicAlternative.gr57_left_internal.{u} {K : Type u} [Field K] [CharZero K]
+  (hc : BDD.Computations.ComputeOK) (hs : PacketData.SeedRankOK 53) :
+  Multiway.CorrelatedAchieves K PacketData.root_4_53_1855.leftPath.state
+'BDD.GeneralDegree.CubicAlternative.gr57_left_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+BDD.GeneralDegree.CubicAlternative.gr57_radial_cubic.{u} {K : Type u} [Field K] [CharZero K]
+  (hs : PacketData.SeedRankOK 33) :
+  CubicMixedRank (radialCubicSpace K gr57_radial_cubic._proof_1 gr57_radial_cubic._proof_2) 103 49 1496 24602
+'BDD.GeneralDegree.CubicAlternative.gr57_radial_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+BDD.GeneralDegree.CubicAlternative.gr57_tangent_cubic.{u} {K : Type u} [Field K] [CharZero K]
+  (hc : BDD.Computations.ComputeOK) :
+  CubicMixedRank (cubicGroup (markedTangentPlanes K gr57_radial_cubic._proof_1)) 122 1 1599 26207
+'BDD.GeneralDegree.CubicAlternative.gr57_tangent_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+BDD.GeneralDegree.CubicAlternative.gr57_right_radial.{u} {K : Type u} [Field K] [CharZero K] (hc : ExtendedComputeOK) :
+  Multiway.CorrelatedAchieves K Multiway.Pilots.root_4_53_1855_right_child
+'BDD.GeneralDegree.CubicAlternative.gr57_right_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+BDD.GeneralDegree.CubicAlternative.gr57_right_tangent.{u} {K : Type u} [Field K] [CharZero K] (hc : ExtendedComputeOK) :
+  Multiway.CorrelatedAchieves K Multiway.Pilots.root_4_53_1855_right
+'BDD.GeneralDegree.CubicAlternative.gr57_right_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+BDD.GeneralDegree.CubicAlternative.historical_root_4_53_1855.{u} (K : Type u) [Field K] [CharZero K]
+  (hc : ExtendedComputeOK) : AchievesRoot K { degree := 4, height := 53, order := 1855 }
+'BDD.GeneralDegree.CubicAlternative.historical_root_4_53_1855' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+BDD.GeneralDegree.CubicAlternative.classification_of_checked_final_archive.{u_1} (K : Type u_1) [Field K] [CharZero K]
+  (h : ExtendedComputeOK) {plans : Array PacketData.PlanLiteral} {routes : List FiniteRoute}
+  (checked : checkFiniteArchiveWithQuarticPilot plans routes = true) (k d r : ℕ) (hk : 3 ≤ k) (hd : 3 ≤ d) :
+  fullGenericRank K (k - 1) (k + d) r = expectedRank k d r
+'BDD.GeneralDegree.CubicAlternative.classification_of_checked_final_archive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+BDD.GeneralDegree.CubicAlternative.secant_cone_of_checked_final_archive.{u_1} (K : Type u_1) [Field K] [CharZero K]
+  (h : ExtendedComputeOK) {plans : Array PacketData.PlanLiteral} {routes : List FiniteRoute}
+  (checked : checkFiniteArchiveWithQuarticPilot plans routes = true) (k d r : ℕ) (hk : 3 ≤ k) (hd : 3 ≤ d) :
+  ringKrullDim (BDD.Geometry.secantConeCoordinateRing K (k - 1) (k + d) r) = ↑(expectedRank k d r)
+'BDD.GeneralDegree.CubicAlternative.secant_cone_of_checked_final_archive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+BDD.GeneralDegree.CubicAlternative.projective_chart_of_checked_final_archive.{u_1} (K : Type u_1) [Field K] [CharZero K]
+  (h : ExtendedComputeOK) {plans : Array PacketData.PlanLiteral} {routes : List FiniteRoute}
+  (checked : checkFiniteArchiveWithQuarticPilot plans routes = true) {k d r : ℕ} (hk : 3 ≤ k) (hd : 3 ≤ d) (hr : 0 < r)
+  (t : ↑(Set.powersetCard (Fin (k + d)) (k - 1 + 1))) :
+  ringKrullDim
+        (MvPolynomial (↑(Set.powersetCard (Fin (k + d)) (k - 1 + 1))) K ⧸
+          BDD.Geometry.pointIdeal
+            (BDD.Geometry.projectiveChartImage
+              (BDD.Geometry.projectiveClosure
+                (BDD.Geometry.projectivize (BDD.Geometry.affineSecantPoints K (k - 1) (k + d) r)))
+              t)) +
+      1 =
+    ↑(expectedRank k d r)
+'BDD.GeneralDegree.CubicAlternative.projective_chart_of_checked_final_archive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+BDD.GeneralDegree.CubicAlternative.classification_of_checked_final_replay.{u_1} (K : Type u_1) [Field K] [CharZero K]
+  (compute : ExtendedComputeOK) {records : List (Array PacketData.PlanLiteral × FiniteRoute)}
+  (checked : checkFinalReplay records = true) (k d r : ℕ) (hk : 3 ≤ k) (hd : 3 ≤ d) :
+  fullGenericRank K (k - 1) (k + d) r = expectedRank k d r
+'BDD.GeneralDegree.CubicAlternative.classification_of_checked_final_replay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+BDD.GeneralDegree.CubicAlternative.secant_cone_of_checked_final_replay.{u_1} (K : Type u_1) [Field K] [CharZero K]
+  (compute : ExtendedComputeOK) {records : List (Array PacketData.PlanLiteral × FiniteRoute)}
+  (checked : checkFinalReplay records = true) (k d r : ℕ) (hk : 3 ≤ k) (hd : 3 ≤ d) :
+  ringKrullDim (BDD.Geometry.secantConeCoordinateRing K (k - 1) (k + d) r) = ↑(expectedRank k d r)
+'BDD.GeneralDegree.CubicAlternative.secant_cone_of_checked_final_replay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+BDD.GeneralDegree.CubicAlternative.projective_chart_of_checked_final_replay.{u_1} (K : Type u_1) [Field K] [CharZero K]
+  (compute : ExtendedComputeOK) {records : List (Array PacketData.PlanLiteral × FiniteRoute)}
+  (checked : checkFinalReplay records = true) {k d r : ℕ} (hk : 3 ≤ k) (hd : 3 ≤ d) (hr : 0 < r)
+  (t : ↑(Set.powersetCard (Fin (k + d)) (k - 1 + 1))) :
+  ringKrullDim
+        (MvPolynomial (↑(Set.powersetCard (Fin (k + d)) (k - 1 + 1))) K ⧸
+          BDD.Geometry.pointIdeal
+            (BDD.Geometry.projectiveChartImage
+              (BDD.Geometry.projectiveClosure
+                (BDD.Geometry.projectivize (BDD.Geometry.affineSecantPoints K (k - 1) (k + d) r)))
+              t)) +
+      1 =
+    ↑(expectedRank k d r)
+'BDD.GeneralDegree.CubicAlternative.projective_chart_of_checked_final_replay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

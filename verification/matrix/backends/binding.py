@@ -1,0 +1,209 @@
+"""Reconstruct the literal Lean data and compare Git blob identities at 887599d.
+This verifies source data, not rank. No external network or Lean installation.
+The generators below reproduce the relevant pinned repository generators.
+"""
+from collections import Counter, defaultdict
+from hashlib import sha1, sha256
+from itertools import combinations
+from math import comb, isqrt
+from pathlib import Path
+import json
+from . import original
+
+COMMIT = '887599df547397701c4a8a924363033187af5615'
+ORIGINAL_MANIFEST = 'e2db25d06c40c19610ad67615e1b8250f5904343'
+ARCHIVE_MANIFEST = '365238fe3f53290085141c48cd4d13b8fada18ca'
+CUBIC_DATA = '3c5831aff8e803107dc9eb0d6f4578630ba5dfc1'
+CONE_DATA = 'ac75c0f6baa181a724497b424ea2990e3d87e580'
+BATCH_HASHES = '''a6bbcce2265a25671bcb5b58e19f025a2c652b9a
+35fafbbb0878fa753a9aebd6d0d5c944cfe8441f
+3b102d78414eb922f6a94750b812bbfc59fe327a
+d79e62395a5d113d3c43467bb88bdaff34f00366
+2d4993934cef0d825966fb6dbb59e0ae4dc31982
+78557df0e280772032e0ecdd114592071f09ecc0
+21b36175e795c8cca259c9f17f33e78bf26a8a5a
+f4ab0d70827153d09a6132497347c2ffc53e741d
+ba6079c8862ff803796884b6cc1d179fb92eb06c
+6da679688c84292a6d09a4efc6d82dc12f567f6f
+54f335cb6c3c54f51b13f2dfb13d6ecacbba14fe
+3e428d644f1e192b7b5478f3b111f9cd5a5e3b51
+8807dd719661fd9c178ad6103d8a638638c33fb3
+0e19f2a4174adc15de6804d715c310af4941d9aa
+23135d525aafcb17a25c93425c74446b8d2977ae
+ce6e6158bba284a28919e24d0bf40e1b58f2ed6d
+0d2c1d65f67704496de2d88fa6cac084bafc829f
+5e521bbbe91c5019cbf81381176183af53b94b5c
+eb64742b90c3381a06c61b53e6b0332763b9396c'''.splitlines()
+ARCHIVE_REGISTRY_DATA = '84413d87b307248cab1491fda36ff7914b86c770'
+SEED_HASHES = '''ce7c2eca3adaf4e5c694743808cfb1d56a1082fb
+568ad10ccb8f39eb40d16ef48a7a6a8143ef6a5b
+d09fcda15d7212c8715b7b1da2e159d43be24e24
+ca6976bcb6d13c116bb8c991aaf48d0172e11945
+31ab053775a6ac3763c2095db9e078009580340b
+975e0f48cded20959b2ae68cc9c47a74a299bea1
+21e9316421c4ac23e72938ccd223e78883019c69'''.splitlines()
+SEED_DATA = 'ddd419941ca029fc9b3b0664a5d545b01f1d083e'
+SEED_IDS = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,35,37,38,41,42,43,44,45,46,48,49,51,52,53]
+# These are the definitions against which the arithmetic algorithms were reviewed.
+SEMANTIC_BLOBS = {
+ 'BDdGLeanFormalization/Computations.lean': '1db7d9958819d76d71bf6816396d1369487cd8fa',
+ 'BDdGLeanFormalization/PureConeArchived.lean': 'a222e783cc837c742d2a81c0368a5e8c22d89f09',
+ 'BDdGLeanFormalization/Trivector/ArchivedFiniteRanks.lean': '6d78739027021cc70f2cd4ae358f0745a0a2383d',
+ 'BDdGLeanFormalization/GeneralDegree/ArchivedMatrices/Basic.lean': '5b03db1ab39a8b952736a31cbed90f6508898cfc',
+ 'BDdGLeanFormalization/GeneralDegree/ArchivedMatrices/Registry.lean': 'b2692628224ef913264c78c09e364e5e1053aa17',
+ 'BDdGLeanFormalization/GeneralDegree/CubicAlternative/PacketData/SeedMatrix.lean': 'cfde5a6a3e046f4139dbc027bd92d6d6a0e8e7e1',
+ 'BDdGLeanFormalization/GeneralDegree/FiniteCompletion.lean': 'aaa805e6b31a019cfb1342acaa1263509595d949',
+}
+
+def require(ok, message):
+    if not ok: raise ValueError(message)
+
+def blob(data):
+    if isinstance(data,str): data=data.encode('utf-8')
+    return sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+
+def checked_blob(data, expected, label, report):
+    actual=blob(data)
+    require(actual==expected, f'Git data binding mismatch: {label}: {actual} != {expected}')
+    report[label]=actual
+
+def load(p): return json.loads(p.read_bytes())
+def arr(items): return '#['+', '.join(map(str,items))+']'
+def literal(x): return arr(map(literal,x)) if isinstance(x,list) else str(x)
+def sha(data): return sha256(data).hexdigest()
+
+def verify_original(root, report):
+    mp=root/'BDD_COMPUTATIONS.json'; checked_blob(mp.read_bytes(),ORIGINAL_MANIFEST,'BDD_COMPUTATIONS.json',report)
+    entries=original.load_manifest(mp)['entries']; raw={}
+    for e in entries:
+        raw[e['data']]=original.source(root,e)
+    require(len(raw)==61,'61 original files required')
+    def data(group,key):
+        e=next(e for e in entries if e['group']==group and e['key']==key)
+        return raw[e['data']]
+    ordinary=[]
+    for n in range(14,44):
+        M=comb(n,3);D=3*n-8;hi=(M+D-1)//D
+        ordinary.append(data('cubic_ordinary',[n,hi])['points'][:hi])
+    monitored=[p['rows'] for p in data('cubic_monitored_base',54)['points']]
+    oneBlock=[[p['rows'] for p in data('cubic_mixed',[n,0])['points']] for n in range(31,58)]
+    rectangles=[];minors=[]
+    def det3(frame, cols):
+        a,b,c=([row[j] for j in cols] for row in frame)
+        return a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])+a[2]*(b[0]*c[1]-b[1]*c[0])
+    for d in (4,5):
+        x=data('cubic_rectangular',d); fs=[x['points'][tag+'_type'] for tag in ('A','B','Z')]
+        rectangles.append(fs)
+        minors.append([[list(next(cols for cols in combinations(range(width),3) if det3(f,cols)!=0)) for f in g] for width,g in zip((9+d,9+d,18),fs)])
+    blocks=['module\n\n/-! # Archived cubic frame rows. Generated by tools/generate_cubic_finite_matrices.py. -/\n','namespace Trivector.ArchivedCubicData\n\n@[expose] public section','set_option maxRecDepth 4096\nset_option maxHeartbeats 2000000']
+    def emit(symbol,typ,items): blocks.append(f'def {symbol} : {typ} := #[\n  '+',\n  '.join(literal(x) for x in items)+'\n]')
+    for name,values,depth in [('ordinary',ordinary,3),('monitored',monitored,2),('oneBlock',oneBlock,3),('rectangles',rectangles,5),('rectMinorColumns',minors,4)]:
+        typ='Array ('*depth+('Int' if name=='rectangles' else 'Nat')+')'*depth
+        if name in ('ordinary','oneBlock'):
+            symbols=[]
+            for i,frames in enumerate(values):
+                symbol=f'{name}Rows{i}';emit(symbol,'Array (Array Nat)',frames);symbols.append(symbol)
+            emit(name,typ,symbols)
+        else: emit(name,typ,values)
+    blocks+=['end','end Trivector.ArchivedCubicData']
+    checked_blob('\n\n'.join(blocks)+'\n',CUBIC_DATA,'ArchivedCubicData.lean',report)
+    records={(r['q'],r['h']):r for r in raw['data/witnesses.json']}
+    lines=['module','','namespace PureCone.Archived','','@[expose] public section','','/-! Generated from the original PureCone witness archive. -/',''];defs=[]
+    for q,h in sorted(tuple(e['key']) for e in entries if e['group']=='pure_cone_auxiliary'):
+        name=f'packed_{q}_{h}';defs.append((q,h,name));lines.append(f'def {name} : Array (Bool \u00d7 Array Nat) := #[')
+        for label,frame in records[q,h]['frames']:
+            lines.append(f"  ({str(label=='pair').lower()}, {arr(frame)}),")
+        lines+= [']','']
+    lines+=['def packed : Nat \u2192 Nat \u2192 Array (Bool \u00d7 Array Nat)']+[f'  | {q}, {h} => {name}' for q,h,name in defs]+['  | _, _ => #[]','','end','end PureCone.Archived','']
+    checked_blob('\n'.join(lines),CONE_DATA,'PureConeArchivedData.lean',report)
+    return entries
+
+MOD='BDdGLeanFormalization.GeneralDegree.ArchivedMatrices'; NS='BDD.GeneralDegree.ArchivedMatrices'
+def archive_header(imports):
+    return 'module\n\n'+''.join(f'public import {m}\n' for m in imports)+'import Mathlib.Tactic\n\n/-! Literal archive data generated by tools/generate_archived_tangent_matrices.py. -/\n\n'+f'namespace {NS}\n\n@[expose] public section\nset_option maxRecDepth 65536\nset_option maxHeartbeats 6000000\n\n'
+def archive_footer():return f'\nend\nend {NS}\n'
+def chart(frame,k,n,p):
+    require(len(frame)==k and all(len(row)==n and row[:k]==[int(i==j) for j in range(k)] and all(type(x) is int and 0<=x<p for x in row) for i,row in enumerate(frame)),'invalid chart')
+
+def binary_chart(frame,k,n):
+    require(len(frame)==k and all(type(v) is int and 0<=v<1<<n and v%(1<<k)==1<<i for i,v in enumerate(frame)),'invalid binary graph chart')
+
+def verify_archive(root,report):
+    mp=root/'ExpandedMatrixRegistry.json';checked_blob(mp.read_bytes(),ARCHIVE_MANIFEST,'ExpandedMatrixRegistry.json',report)
+    es=load(mp)['entries'];require(Counter(e['kind'] for e in es)=={'direct':20,'cyclic':59,'nested':121},'archive family counts')
+    require(len({tuple(e['key']) for e in es})==200,'duplicate archive key');groups=defaultdict(list)
+    for i,e in enumerate(es):groups[e['literal']].append((i,e))
+    require(len(groups)==112,'archive source count');exports=[];items=sorted(groups.items())
+    for offset in range(0,len(items),6):
+        batch=offset//6;name=f'Batch{batch:02}';exports.append(f'{MOD}.Data.{name}');out=[archive_header([f'{MOD}.Basic'])]
+        for source,uses in items[offset:offset+6]:
+            raw=(root/source).read_bytes();x=json.loads(raw);first=uses[0][1];kind=first['kind'];p=first['p'];k=x['k'];n=x['n'];h=n-k;M=comb(n,k);D=k*h+1;orders=[e['key'][2] for _,e in uses]
+            require(p>1 and all(p%d for d in range(2,isqrt(p)+1)),'archive prime')
+            require(x.get('p',x.get('field'))==p,'archive characteristic')
+            for _,e in uses:
+                r=e['key'][2];require(sha(raw)==e['sha256'] and e['key'][:2]==[k,h] and e['kind']==kind and e['p']==p and r in {M//D,(M+D-1)//D} and (e['ambient_rows'],e['full_tangent_columns'],e['rank_target'])==(M,r*D,min(M,r*D)),f'archive entry mismatch {e["key"]}')
+            def literal_frames(rows):return '#[\n'+',\n'.join('  '+arr(f) for f in rows)+'\n]'
+            if kind=='direct':
+                require(p==2,'direct field');fs=x['points'];[binary_chart(f,k,n) for f in fs];require(all(r<=len(fs) for r in orders),'direct prefix');value='.binary '+literal_frames(fs)
+            elif kind=='cyclic':
+                orbits=x['explicit_orbits'];require(len(orbits)==x['orbit_count'] and all(len(o)==n for o in orbits),'cyclic orbit count');fs=[f for o in orbits for f in o]+x['general_points'];[chart(f,k,n,p) for f in fs];require(all(len(orbits)*n<=r<=len(fs) for r in orders),'cyclic prefix');bits=p.bit_length();rows=[[sum(v<<(bits*j) for j,v in enumerate(row)) for row in f] for f in fs];value=f'.packed {bits} '+literal_frames(rows)
+            else:
+                require(p==3,'nested field');seeds=x['accepted'];G=x['initial_group'];ws=x['weights'];require(G>0 and not G&(G-1) and len(ws)==n and all(0<=w<G for w in ws),'nested weights');count=0;boundaries=set();previous=G
+                for z in seeds:
+                    g=z['group'];require(0<g<=previous and not g&(g-1),'nested subgroup');previous=g;chart(z['rows'],k,n,p);count+=g;boundaries.add(count)
+                require(set(orders)<=boundaries and {M//D,(M+D-1)//D}<=boundaries and count==(M+D-1)//D,'nested prefix');value='.nested '+arr(ws)+' [\n'+',\n'.join('  \u27e8'+str(z['group'])+', '+arr(map(arr,z['rows']))+'\u27e9' for z in seeds)+'\n]'
+            ident=Path(source).stem;out.append(f"/-- SHA-256 {first['sha256']} of the archived {ident} coordinates. -/\n");out.append(f'def {ident} : Encoding :=\n  {value}\n\n')
+            for i,e in uses:
+                r=e['key'][2];side='left' if r==M//D else 'right';order='floorOrder' if side=='left' else 'ceilOrder'
+                out.append(f'''def entry{i:03} : CheckedSpec where
+  spec := \u27e8{k-1}, {h}, {r}, {p}, {ident}\u27e9
+  prime := by decide +kernel
+  prefix_valid := by decide +kernel
+  finite := by
+    refine \u27e8by decide, by decide, by decide, ?_\u27e9
+    {side}
+    change {r} = {order} {k} {h}
+    rw [{order}, \u2190 replayCapacity_eq]
+    decide +kernel
+
+''')
+        checked_blob(''.join(out)+archive_footer(),BATCH_HASHES[batch],f'ArchivedMatrices/Data/{name}.lean',report)
+    out=[archive_header(exports),'def entries : Array CheckedSpec := #[\n']
+    for start in range(0,len(es),10):
+        end=min(start+10,len(es));out.append('  '+', '.join(f'entry{i:03}' for i in range(start,end))+(',\n' if end<len(es) else '\n'))
+    out.append(']\n');checked_blob(''.join(out)+archive_footer(),ARCHIVE_REGISTRY_DATA,'ArchivedMatrices/RegistryData.lean',report)
+    return es
+
+SEED_MOD='BDdGLeanFormalization.GeneralDegree.CubicAlternative.PacketData';SEED_NS='BDD.GeneralDegree.CubicAlternative.PacketData'
+def seed_emit(body, imports):
+    return 'module\n\n'+''.join('public import '+m+'\n' for m in imports)+'\nimport Mathlib.Tactic\n\nnamespace '+SEED_NS+'\n@[expose] public section\nset_option maxRecDepth 65536\nset_option maxHeartbeats 20000000\n\n'+body+'\nend\nend '+SEED_NS+'\n'
+
+def verify_seeds(root,report):
+    cs=load(root/'SeedCatalog.json');fs=load(root/'SeedFrames.json');require(len(cs)==len(fs)==54,'seed census');require(len(SEED_IDS)==48 and len(set(SEED_IDS))==48,'required seed ids');groups=[]
+    for i,(c,f) in enumerate(zip(cs,fs)):
+        require(c['id']==f['id']==i,'seed order');raw=(root/'archived_seed_inputs'/c['file']).read_bytes();x=json.loads(raw)
+        require(sha(raw)==c['sha256'] and x['field']==2 and all(x[k]==c[k] for k in ('n','a','c','b','target')) and x['points']==f['points'] and x.get('extras',[])==f['extras'],'seed source binding')
+        counts=Counter();n=c['n']
+        for t,frame in f['points']:
+            d={'T':3,'A':2,'B':4}[t];binary_chart(frame,d,n);counts[t]+=1
+        require((counts['T'],counts['A'],counts['B'])==(c['a'],c['c'],c['b']),'seed counts')
+        extras=[tuple(m) for e in f['extras'] for m in e['monomials']];require(len(extras)==len(set(extras)) and all(len(m)==3 and 0<=m[0]<m[1]<m[2]<n for m in extras),'seed monomials');require(c['a']*(3*n-8)+c['c']*(n-2)+4*c['b']+len(extras)==c['target']<=comb(n,3),'seed rank target')
+    for j in range(0,len(cs),8):
+        name=f'Seeds{j//8:02}';groups.append(name);lines=[]
+        for c,f in zip(cs[j:j+8],fs[j:j+8]):
+            vals=[str(c[k]) for k in ('n','a','c','b','target')]+[str({'none':0,'full':1,'e40':2}[c['extra_kind']]),str(c['support'])]
+            for tag in ('T','A','B'):vals.append(arr(arr(rows) for t,rows in f['points'] if t==tag))
+            vals.append(arr('('+', '.join(map(str,m))+')' for e in f['extras'] for m in e['monomials']))
+            lines.append(f'def seed{c["id"]:02d} : SeedLiteral :=\n  \u27e8'+',\n   '.join(vals)+'\u27e9')
+        lines.append(f'def seeds{j//8:02d} : Array SeedLiteral := '+arr(f'seed{c["id"]:02d}' for c in cs[j:j+8]))
+        checked_blob(seed_emit('\n\n'.join(lines),[SEED_MOD+'.Types']),SEED_HASHES[j//8],name+'.lean',report)
+    # SeedData itself did not receive the higher elaboration options.
+    body='def allSeeds : Array SeedLiteral :=\n  '+' ++ '.join(f'seeds{i:02d}' for i in range(len(groups)))+'\n\ntheorem allSeeds_size : allSeeds.size = 54 := by decide +kernel\n\ndef seedAt (i : Fin 54) : SeedLiteral :=\n  allSeeds[i.val]\'(by rw [allSeeds_size]; exact i.isLt)'
+    data=seed_emit(body,[SEED_MOD+'.'+x for x in groups]).replace('maxRecDepth 65536','maxRecDepth 8192').replace('maxHeartbeats 20000000','maxHeartbeats 6000000')
+    checked_blob(data,SEED_DATA,'SeedData.lean',report)
+    return [cs[i] for i in SEED_IDS]
+
+def validate(inputs):
+    report={};originals=verify_original(inputs/'original',report);archive=verify_archive(inputs/'archive',report);seeds=verify_seeds(inputs/'seeds',report)
+    require(len(originals)+len(archive)+len(seeds)==387,'required rank total')
+    return originals,archive,seeds,report

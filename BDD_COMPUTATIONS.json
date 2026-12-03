@@ -1,0 +1,2781 @@
+{
+  "schema": "bdd-computations-v1",
+  "scope": "Fixed finite inputs for the cubic classification and pure-cone interpolation. Additional dependencies remain for the general BDD theorem.",
+  "cubic_registry_reference": "CUBIC_FINITE_MATRICES.json, Git blob 4a748261affe884434559a6150e74f32fa145c48",
+  "cubic_metadata_fingerprint_fnv1a32": "97782b4b",
+  "source_archive_sha256": "043b35d7440db107ea642742158f15c4c811e5c9dfbf6c8a793348f391a8fb25",
+  "count": 139,
+  "entries": [
+    {
+      "id": "cubic_mixed-31-0",
+      "group": "cubic_mixed",
+      "key": [
+        31,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 4491,
+      "columns": 4836,
+      "target": 4420,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_31.json",
+      "data_sha256": "eb7b99db8180db8ab4a2bda2e9451be9a8817e8461ad04b3d2f33e189cb72ad8",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_31.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 31 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-31-1",
+      "group": "cubic_mixed",
+      "key": [
+        31,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 4491,
+      "columns": 4929,
+      "target": 4491,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_31.json",
+      "data_sha256": "eb7b99db8180db8ab4a2bda2e9451be9a8817e8461ad04b3d2f33e189cb72ad8",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_31.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 31 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-32-0",
+      "group": "cubic_mixed",
+      "key": [
+        32,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 4950,
+      "columns": 5376,
+      "target": 4921,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_32.json",
+      "data_sha256": "2ac6cd0957d64abea15b82904c7ecf913ab17ba35758b1a46f1d46df1e1dc313",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_32.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 32 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-32-1",
+      "group": "cubic_mixed",
+      "key": [
+        32,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 4950,
+      "columns": 5472,
+      "target": 4950,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_32.json",
+      "data_sha256": "2ac6cd0957d64abea15b82904c7ecf913ab17ba35758b1a46f1d46df1e1dc313",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_32.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 32 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-33-0",
+      "group": "cubic_mixed",
+      "key": [
+        33,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 5436,
+      "columns": 5841,
+      "target": 5359,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_33.json",
+      "data_sha256": "8249589cdd529daf56e16a5a82185fe52511cd9cf582ee253e42378634aaa0e1",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_33.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 33 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-33-1",
+      "group": "cubic_mixed",
+      "key": [
+        33,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 5436,
+      "columns": 5940,
+      "target": 5436,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_33.json",
+      "data_sha256": "8249589cdd529daf56e16a5a82185fe52511cd9cf582ee253e42378634aaa0e1",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_33.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 33 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-34-0",
+      "group": "cubic_mixed",
+      "key": [
+        34,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 5949,
+      "columns": 6426,
+      "target": 5896,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_34.json",
+      "data_sha256": "844f9c609ca5b2cb409e9e73042e97404a195c7829f7c0023bfdda044cab8fab",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_34.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 34 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-34-1",
+      "group": "cubic_mixed",
+      "key": [
+        34,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 5949,
+      "columns": 6528,
+      "target": 5949,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_34.json",
+      "data_sha256": "844f9c609ca5b2cb409e9e73042e97404a195c7829f7c0023bfdda044cab8fab",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_34.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 34 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-35-0",
+      "group": "cubic_mixed",
+      "key": [
+        35,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 6489,
+      "columns": 7035,
+      "target": 6451,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_35.json",
+      "data_sha256": "38da4cbb3d1b36adad784d57f1c3c07ef9a14e9ea4b4f5ff0c65278de3518d6a",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_35.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 35 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-35-1",
+      "group": "cubic_mixed",
+      "key": [
+        35,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 6489,
+      "columns": 7140,
+      "target": 6489,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_35.json",
+      "data_sha256": "38da4cbb3d1b36adad784d57f1c3c07ef9a14e9ea4b4f5ff0c65278de3518d6a",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_35.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 35 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-36-0",
+      "group": "cubic_mixed",
+      "key": [
+        36,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 7056,
+      "columns": 7668,
+      "target": 7024,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_36.json",
+      "data_sha256": "7293d07f51afadf4b2e082a4d24092bf0fa8077c978ce71ca1f965eff75aa894",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_36.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 36 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-36-1",
+      "group": "cubic_mixed",
+      "key": [
+        36,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 7056,
+      "columns": 7776,
+      "target": 7056,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_36.json",
+      "data_sha256": "7293d07f51afadf4b2e082a4d24092bf0fa8077c978ce71ca1f965eff75aa894",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_36.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 36 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-37-0",
+      "group": "cubic_mixed",
+      "key": [
+        37,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 7650,
+      "columns": 8325,
+      "target": 7615,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_37.json",
+      "data_sha256": "d292f8d3a3ab5351315b5fb40a4830ea68aa712213a9230e35cffac714f50f39",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_37.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 37 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-37-1",
+      "group": "cubic_mixed",
+      "key": [
+        37,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 7650,
+      "columns": 8436,
+      "target": 7650,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_37.json",
+      "data_sha256": "d292f8d3a3ab5351315b5fb40a4830ea68aa712213a9230e35cffac714f50f39",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_37.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 37 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-38-0",
+      "group": "cubic_mixed",
+      "key": [
+        38,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 8271,
+      "columns": 9006,
+      "target": 8224,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_38.json",
+      "data_sha256": "57a18c4c5a2895c9d31ed8f357d197c2e3720de5f8954b8fb310158468abd65c",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_38.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 38 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-38-1",
+      "group": "cubic_mixed",
+      "key": [
+        38,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 8271,
+      "columns": 9120,
+      "target": 8271,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_38.json",
+      "data_sha256": "57a18c4c5a2895c9d31ed8f357d197c2e3720de5f8954b8fb310158468abd65c",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_38.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 38 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-39-0",
+      "group": "cubic_mixed",
+      "key": [
+        39,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 8919,
+      "columns": 9711,
+      "target": 8851,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_39.json",
+      "data_sha256": "32b3e891458f1d53c44f4da207d2dc496c57b7becb2b4e74de49671d49cbbe08",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_39.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 39 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-39-1",
+      "group": "cubic_mixed",
+      "key": [
+        39,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 8919,
+      "columns": 9828,
+      "target": 8919,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_39.json",
+      "data_sha256": "32b3e891458f1d53c44f4da207d2dc496c57b7becb2b4e74de49671d49cbbe08",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_39.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 39 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-40-0",
+      "group": "cubic_mixed",
+      "key": [
+        40,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 9594,
+      "columns": 10560,
+      "target": 9577,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_40.json",
+      "data_sha256": "1d05e10295e0c274dcfdfcf0b2420cda80d25fad59d890c8a7793801e1b9afe8",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_40.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 40 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-40-1",
+      "group": "cubic_mixed",
+      "key": [
+        40,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 9594,
+      "columns": 10680,
+      "target": 9594,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_40.json",
+      "data_sha256": "1d05e10295e0c274dcfdfcf0b2420cda80d25fad59d890c8a7793801e1b9afe8",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_40.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 40 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-41-0",
+      "group": "cubic_mixed",
+      "key": [
+        41,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 10296,
+      "columns": 11316,
+      "target": 10240,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_41.json",
+      "data_sha256": "72960812508a714587d0e984db9cb5a1052538c419ae8b40d41eb00cdbee4ccc",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_41.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 41 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-41-1",
+      "group": "cubic_mixed",
+      "key": [
+        41,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 10296,
+      "columns": 11439,
+      "target": 10296,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_41.json",
+      "data_sha256": "72960812508a714587d0e984db9cb5a1052538c419ae8b40d41eb00cdbee4ccc",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_41.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 41 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-42-0",
+      "group": "cubic_mixed",
+      "key": [
+        42,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 11025,
+      "columns": 12222,
+      "target": 11002,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_42.json",
+      "data_sha256": "6cbe7ec6a64a184e5de71860f2c14130a6cc1e833ca5a67ef4bab4039a37b19e",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_42.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 42 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-42-1",
+      "group": "cubic_mixed",
+      "key": [
+        42,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 11025,
+      "columns": 12348,
+      "target": 11025,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_42.json",
+      "data_sha256": "6cbe7ec6a64a184e5de71860f2c14130a6cc1e833ca5a67ef4bab4039a37b19e",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_42.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 42 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-43-0",
+      "group": "cubic_mixed",
+      "key": [
+        43,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 11781,
+      "columns": 13029,
+      "target": 11701,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_43.json",
+      "data_sha256": "2012bf0780698700a815c75a4982fdb55dc806eb9e8b64228b5ca66bc4999aa1",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_43.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 43 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-43-1",
+      "group": "cubic_mixed",
+      "key": [
+        43,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 11781,
+      "columns": 13158,
+      "target": 11781,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_43.json",
+      "data_sha256": "2012bf0780698700a815c75a4982fdb55dc806eb9e8b64228b5ca66bc4999aa1",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_43.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 43 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-44-0",
+      "group": "cubic_mixed",
+      "key": [
+        44,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 12564,
+      "columns": 13992,
+      "target": 12499,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_44.json",
+      "data_sha256": "0eeac50001bc34fa7d56dd6881c7363cd0b9ab95f58f74f6ba53cd8c013102ce",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_44.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 44 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-44-1",
+      "group": "cubic_mixed",
+      "key": [
+        44,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 12564,
+      "columns": 14124,
+      "target": 12564,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_44.json",
+      "data_sha256": "0eeac50001bc34fa7d56dd6881c7363cd0b9ab95f58f74f6ba53cd8c013102ce",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_44.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 44 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-45-0",
+      "group": "cubic_mixed",
+      "key": [
+        45,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 13374,
+      "columns": 14985,
+      "target": 13315,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_45.json",
+      "data_sha256": "d4dc100eaccaafa77c48fed6ec302c7d90fb82074c1a996bdf9f5d28b3e714d3",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_45.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 45 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-45-1",
+      "group": "cubic_mixed",
+      "key": [
+        45,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 13374,
+      "columns": 15120,
+      "target": 13374,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_45.json",
+      "data_sha256": "d4dc100eaccaafa77c48fed6ec302c7d90fb82074c1a996bdf9f5d28b3e714d3",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_45.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 45 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-46-0",
+      "group": "cubic_mixed",
+      "key": [
+        46,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 14211,
+      "columns": 16008,
+      "target": 14149,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_46.json",
+      "data_sha256": "df6a0a74adf1e004800ab26deea901ff8f4019ff8f31ba9ab394f757c42e0711",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_46.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 46 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-46-1",
+      "group": "cubic_mixed",
+      "key": [
+        46,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 14211,
+      "columns": 16146,
+      "target": 14211,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_46.json",
+      "data_sha256": "df6a0a74adf1e004800ab26deea901ff8f4019ff8f31ba9ab394f757c42e0711",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_46.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 46 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-47-0",
+      "group": "cubic_mixed",
+      "key": [
+        47,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 15075,
+      "columns": 17061,
+      "target": 15001,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_47.json",
+      "data_sha256": "61d3e9532375d4301dc2908b44b69820590889fa2a12987e920edbe5217a39c4",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_47.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 47 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-47-1",
+      "group": "cubic_mixed",
+      "key": [
+        47,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 15075,
+      "columns": 17202,
+      "target": 15075,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_47.json",
+      "data_sha256": "61d3e9532375d4301dc2908b44b69820590889fa2a12987e920edbe5217a39c4",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_47.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 47 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-48-0",
+      "group": "cubic_mixed",
+      "key": [
+        48,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 15966,
+      "columns": 18288,
+      "target": 15952,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_48.json",
+      "data_sha256": "d9f009ab004d3d7a879c326211d277b8e8118d73548b12b8e9ca9ae071267852",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_48.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 48 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-48-1",
+      "group": "cubic_mixed",
+      "key": [
+        48,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 15966,
+      "columns": 18432,
+      "target": 15966,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_48.json",
+      "data_sha256": "d9f009ab004d3d7a879c326211d277b8e8118d73548b12b8e9ca9ae071267852",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_48.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 48 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-49-0",
+      "group": "cubic_mixed",
+      "key": [
+        49,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 16884,
+      "columns": 19404,
+      "target": 16840,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_49.json",
+      "data_sha256": "8aefaa776fee010171f971875907ba415c3ed486f70026bfb961e42f9f1aa92e",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_49.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 49 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-49-1",
+      "group": "cubic_mixed",
+      "key": [
+        49,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 16884,
+      "columns": 19551,
+      "target": 16884,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_49.json",
+      "data_sha256": "8aefaa776fee010171f971875907ba415c3ed486f70026bfb961e42f9f1aa92e",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_49.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 49 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-50-0",
+      "group": "cubic_mixed",
+      "key": [
+        50,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 17829,
+      "columns": 20700,
+      "target": 17827,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_50.json",
+      "data_sha256": "037bbd5f09d1d4e44d2644c33ad4ddf36bf342d96522ed88e7bf8219869532d5",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_50.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 50 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-50-1",
+      "group": "cubic_mixed",
+      "key": [
+        50,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 17829,
+      "columns": 20850,
+      "target": 17829,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_50.json",
+      "data_sha256": "037bbd5f09d1d4e44d2644c33ad4ddf36bf342d96522ed88e7bf8219869532d5",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_50.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 50 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-51-0",
+      "group": "cubic_mixed",
+      "key": [
+        51,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 18801,
+      "columns": 21879,
+      "target": 18751,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_51.json",
+      "data_sha256": "fb9a295eaf0d2b6ab6683d57c19a8bf249070177da50f34fe40223f64adcc177",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_51.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 51 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-51-1",
+      "group": "cubic_mixed",
+      "key": [
+        51,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 18801,
+      "columns": 22032,
+      "target": 18801,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_51.json",
+      "data_sha256": "fb9a295eaf0d2b6ab6683d57c19a8bf249070177da50f34fe40223f64adcc177",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_51.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 51 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-52-0",
+      "group": "cubic_mixed",
+      "key": [
+        52,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 19800,
+      "columns": 23244,
+      "target": 19774,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_52.json",
+      "data_sha256": "015da4589f49142cb3d27baaa0fa4c7ce80df7b0470352b28ffb2eb0518002be",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_52.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 52 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-52-1",
+      "group": "cubic_mixed",
+      "key": [
+        52,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 19800,
+      "columns": 23400,
+      "target": 19800,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_52.json",
+      "data_sha256": "015da4589f49142cb3d27baaa0fa4c7ce80df7b0470352b28ffb2eb0518002be",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_52.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 52 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-53-0",
+      "group": "cubic_mixed",
+      "key": [
+        53,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 20826,
+      "columns": 24645,
+      "target": 20815,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_53.json",
+      "data_sha256": "b143d1e28d9104e549f0465ae8e155d41554c9c9e86f18dee3f450d558293564",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_53.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 53 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-53-1",
+      "group": "cubic_mixed",
+      "key": [
+        53,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 20826,
+      "columns": 24804,
+      "target": 20826,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_53.json",
+      "data_sha256": "b143d1e28d9104e549f0465ae8e155d41554c9c9e86f18dee3f450d558293564",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_53.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 53 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-54-0",
+      "group": "cubic_mixed",
+      "key": [
+        54,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 21879,
+      "columns": 26082,
+      "target": 21874,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_54.json",
+      "data_sha256": "1f0d57b8b8b9fdc4b7417a73bd2d9fa2c3a10c7a1e1bf572fb9230d124fa3093",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_54.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 54 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-54-1",
+      "group": "cubic_mixed",
+      "key": [
+        54,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 21879,
+      "columns": 26244,
+      "target": 21879,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_54.json",
+      "data_sha256": "1f0d57b8b8b9fdc4b7417a73bd2d9fa2c3a10c7a1e1bf572fb9230d124fa3093",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_54.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 54 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-55-0",
+      "group": "cubic_mixed",
+      "key": [
+        55,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 22959,
+      "columns": 27555,
+      "target": 22951,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_55.json",
+      "data_sha256": "0308d1f160354ecdcbf9d0afb5e865138d82d7f2f771489b9d97cd5c01885333",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_55.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 55 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-55-1",
+      "group": "cubic_mixed",
+      "key": [
+        55,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 22959,
+      "columns": 27720,
+      "target": 22959,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_55.json",
+      "data_sha256": "0308d1f160354ecdcbf9d0afb5e865138d82d7f2f771489b9d97cd5c01885333",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_55.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 55 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-56-0",
+      "group": "cubic_mixed",
+      "key": [
+        56,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 24066,
+      "columns": 29064,
+      "target": 24046,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_56.json",
+      "data_sha256": "540e103efb3daee47772425596cf3b80de3f0d22879324a24c9b67ed8f22088d",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_56.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 56 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-56-1",
+      "group": "cubic_mixed",
+      "key": [
+        56,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 24066,
+      "columns": 29232,
+      "target": 24066,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_56.json",
+      "data_sha256": "540e103efb3daee47772425596cf3b80de3f0d22879324a24c9b67ed8f22088d",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_56.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 56 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-57-0",
+      "group": "cubic_mixed",
+      "key": [
+        57,
+        0
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 25200,
+      "columns": 30609,
+      "target": 25159,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_57.json",
+      "data_sha256": "9c09a7b541e6b26773487f7b0b83d9bdf899d86c54c26a19cbe61e34d2154137",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_57.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 57 0",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_mixed-57-1",
+      "group": "cubic_mixed",
+      "key": [
+        57,
+        1
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 25200,
+      "columns": 30780,
+      "target": 25200,
+      "relation": ">=",
+      "recipe": "cubic-F-replacements-v1",
+      "data": "data/F_57.json",
+      "data_sha256": "9c09a7b541e6b26773487f7b0b83d9bdf899d86c54c26a19cbe61e34d2154137",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/F_57.json",
+      "lean_matrix": "Trivector.Archived.oneBlockMatrix 57 1",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_monitored_base-54",
+      "group": "cubic_monitored_base",
+      "key": 54,
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 18954,
+      "columns": 26082,
+      "target": 18954,
+      "relation": ">=",
+      "recipe": "cubic-B-replacements-v1",
+      "data": "data/B_54.json",
+      "data_sha256": "7f9e5fee7b80a03ec16e99c2405df200d0fb3ec2a0e9a452f718cf7e91c7704d",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/B_54.json",
+      "lean_matrix": "Trivector.Archived.monitoredMatrix",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-14-10",
+      "group": "cubic_ordinary",
+      "key": [
+        14,
+        10
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 364,
+      "columns": 420,
+      "target": 340,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_14.json",
+      "data_sha256": "41923df4e2ed528313b5857227963ca4cd2364280dfaee1393f6f716a664ac5d",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_14.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 14 10",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-14-11",
+      "group": "cubic_ordinary",
+      "key": [
+        14,
+        11
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 364,
+      "columns": 462,
+      "target": 364,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_14.json",
+      "data_sha256": "41923df4e2ed528313b5857227963ca4cd2364280dfaee1393f6f716a664ac5d",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_14.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 14 11",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-15-12",
+      "group": "cubic_ordinary",
+      "key": [
+        15,
+        12
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 455,
+      "columns": 540,
+      "target": 444,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_15.json",
+      "data_sha256": "a4047c8dc384ee887f85f99dee94a7168ef52ff83b9e08566c45da70497acd67",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_15.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 15 12",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-15-13",
+      "group": "cubic_ordinary",
+      "key": [
+        15,
+        13
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 455,
+      "columns": 585,
+      "target": 455,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_15.json",
+      "data_sha256": "a4047c8dc384ee887f85f99dee94a7168ef52ff83b9e08566c45da70497acd67",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_15.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 15 13",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-16-14",
+      "group": "cubic_ordinary",
+      "key": [
+        16,
+        14
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 560,
+      "columns": 672,
+      "target": 560,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_16.json",
+      "data_sha256": "4974354586328c2b39736fb2446fc65f0926633281d22c068e35c6ac136aa990",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_16.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 16 14",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-17-15",
+      "group": "cubic_ordinary",
+      "key": [
+        17,
+        15
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 680,
+      "columns": 765,
+      "target": 645,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_17.json",
+      "data_sha256": "6bff4a762d7156140fcf1f99232006517063f2555a6e3a56a42ac7184e3f356e",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_17.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 17 15",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-17-16",
+      "group": "cubic_ordinary",
+      "key": [
+        17,
+        16
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 680,
+      "columns": 816,
+      "target": 680,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_17.json",
+      "data_sha256": "6bff4a762d7156140fcf1f99232006517063f2555a6e3a56a42ac7184e3f356e",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_17.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 17 16",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-18-17",
+      "group": "cubic_ordinary",
+      "key": [
+        18,
+        17
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 816,
+      "columns": 918,
+      "target": 782,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_18.json",
+      "data_sha256": "fa7d71eea7cb3da5f49340d8357ead28846ed32e7ba768de6bd5f7bfc849f5fd",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_18.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 18 17",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-18-18",
+      "group": "cubic_ordinary",
+      "key": [
+        18,
+        18
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 816,
+      "columns": 972,
+      "target": 816,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_18.json",
+      "data_sha256": "fa7d71eea7cb3da5f49340d8357ead28846ed32e7ba768de6bd5f7bfc849f5fd",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_18.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 18 18",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-19-19",
+      "group": "cubic_ordinary",
+      "key": [
+        19,
+        19
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 969,
+      "columns": 1083,
+      "target": 931,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_19.json",
+      "data_sha256": "8ccbf5a641ebfb5610b340ab48e36f6884fbfc62f6c1a01dfd853b0afdffa46e",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_19.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 19 19",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-19-20",
+      "group": "cubic_ordinary",
+      "key": [
+        19,
+        20
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 969,
+      "columns": 1140,
+      "target": 969,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_19.json",
+      "data_sha256": "8ccbf5a641ebfb5610b340ab48e36f6884fbfc62f6c1a01dfd853b0afdffa46e",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_19.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 19 20",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-20-21",
+      "group": "cubic_ordinary",
+      "key": [
+        20,
+        21
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 1140,
+      "columns": 1260,
+      "target": 1092,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_20.json",
+      "data_sha256": "7f9254f6edc275316c9ff7157898d1dfb886e684ca33d62c3e3fc036cde64b2a",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_20.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 20 21",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-20-22",
+      "group": "cubic_ordinary",
+      "key": [
+        20,
+        22
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 1140,
+      "columns": 1320,
+      "target": 1140,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_20.json",
+      "data_sha256": "7f9254f6edc275316c9ff7157898d1dfb886e684ca33d62c3e3fc036cde64b2a",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_20.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 20 22",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-21-24",
+      "group": "cubic_ordinary",
+      "key": [
+        21,
+        24
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 1330,
+      "columns": 1512,
+      "target": 1320,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_21.json",
+      "data_sha256": "324d883d2dc5913c28256e902151ff10752cdc6db30d7f4cb057fed2b786d0eb",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_21.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 21 24",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-21-25",
+      "group": "cubic_ordinary",
+      "key": [
+        21,
+        25
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 1330,
+      "columns": 1575,
+      "target": 1330,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_21.json",
+      "data_sha256": "324d883d2dc5913c28256e902151ff10752cdc6db30d7f4cb057fed2b786d0eb",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_21.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 21 25",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-22-26",
+      "group": "cubic_ordinary",
+      "key": [
+        22,
+        26
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 1540,
+      "columns": 1716,
+      "target": 1508,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_22.json",
+      "data_sha256": "092517728eb31f6e8edefc97c57db00ac42b9f06678840debe89888a9e49700f",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_22.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 22 26",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-22-27",
+      "group": "cubic_ordinary",
+      "key": [
+        22,
+        27
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 1540,
+      "columns": 1782,
+      "target": 1540,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_22.json",
+      "data_sha256": "092517728eb31f6e8edefc97c57db00ac42b9f06678840debe89888a9e49700f",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_22.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 22 27",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-23-29",
+      "group": "cubic_ordinary",
+      "key": [
+        23,
+        29
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 1771,
+      "columns": 2001,
+      "target": 1769,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_23.json",
+      "data_sha256": "7b81cdfc325a73bcb92dbbf1c8702c0f899d8ce1cf52d04a961bfbf369f807c7",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_23.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 23 29",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-23-30",
+      "group": "cubic_ordinary",
+      "key": [
+        23,
+        30
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 1771,
+      "columns": 2070,
+      "target": 1771,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_23.json",
+      "data_sha256": "7b81cdfc325a73bcb92dbbf1c8702c0f899d8ce1cf52d04a961bfbf369f807c7",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_23.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 23 30",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-24-31",
+      "group": "cubic_ordinary",
+      "key": [
+        24,
+        31
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 2024,
+      "columns": 2232,
+      "target": 1984,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_24.json",
+      "data_sha256": "2399c2090d3741aedce5c9f3806a0c5f1963164b1bdfa1eb06d911f55982c542",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_24.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 24 31",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-24-32",
+      "group": "cubic_ordinary",
+      "key": [
+        24,
+        32
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 2024,
+      "columns": 2304,
+      "target": 2024,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_24.json",
+      "data_sha256": "2399c2090d3741aedce5c9f3806a0c5f1963164b1bdfa1eb06d911f55982c542",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_24.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 24 32",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-25-34",
+      "group": "cubic_ordinary",
+      "key": [
+        25,
+        34
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 2300,
+      "columns": 2550,
+      "target": 2278,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_25.json",
+      "data_sha256": "b6640498ba3c9fe822e3af4acc8056c8c70f5674e486eaff01b54620c5005461",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_25.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 25 34",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-25-35",
+      "group": "cubic_ordinary",
+      "key": [
+        25,
+        35
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 2300,
+      "columns": 2625,
+      "target": 2300,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_25.json",
+      "data_sha256": "b6640498ba3c9fe822e3af4acc8056c8c70f5674e486eaff01b54620c5005461",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_25.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 25 35",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-26-37",
+      "group": "cubic_ordinary",
+      "key": [
+        26,
+        37
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 2600,
+      "columns": 2886,
+      "target": 2590,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_26.json",
+      "data_sha256": "a4d6f6c3761380b55fb7bdd7eb0b663a4a24b337668f95285218155f8bba16f8",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_26.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 26 37",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-26-38",
+      "group": "cubic_ordinary",
+      "key": [
+        26,
+        38
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 2600,
+      "columns": 2964,
+      "target": 2600,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_26.json",
+      "data_sha256": "a4d6f6c3761380b55fb7bdd7eb0b663a4a24b337668f95285218155f8bba16f8",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_26.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 26 38",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-27-40",
+      "group": "cubic_ordinary",
+      "key": [
+        27,
+        40
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 2925,
+      "columns": 3240,
+      "target": 2920,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_27.json",
+      "data_sha256": "d2dfbe846b0924f229e105138f58792635d828d3d01a463e8e098d7ccaa78272",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_27.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 27 40",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-27-41",
+      "group": "cubic_ordinary",
+      "key": [
+        27,
+        41
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 2925,
+      "columns": 3321,
+      "target": 2925,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_27.json",
+      "data_sha256": "d2dfbe846b0924f229e105138f58792635d828d3d01a463e8e098d7ccaa78272",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_27.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 27 41",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-28-43",
+      "group": "cubic_ordinary",
+      "key": [
+        28,
+        43
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 3276,
+      "columns": 3612,
+      "target": 3268,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_28.json",
+      "data_sha256": "b585bdbf3d61ac92addb7bdc4e9659365c89dc57e02f57dcf2dbbf8b404cfcf2",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_28.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 28 43",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-28-44",
+      "group": "cubic_ordinary",
+      "key": [
+        28,
+        44
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 3276,
+      "columns": 3696,
+      "target": 3276,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_28.json",
+      "data_sha256": "b585bdbf3d61ac92addb7bdc4e9659365c89dc57e02f57dcf2dbbf8b404cfcf2",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_28.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 28 44",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-29-46",
+      "group": "cubic_ordinary",
+      "key": [
+        29,
+        46
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 3654,
+      "columns": 4002,
+      "target": 3634,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_29.json",
+      "data_sha256": "37202e6635799cb2e3482d1dab4556fceef4ee86149ad89bf50b5372a583dd18",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_29.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 29 46",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-29-47",
+      "group": "cubic_ordinary",
+      "key": [
+        29,
+        47
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 3654,
+      "columns": 4089,
+      "target": 3654,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_29.json",
+      "data_sha256": "37202e6635799cb2e3482d1dab4556fceef4ee86149ad89bf50b5372a583dd18",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_29.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 29 47",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-30-49",
+      "group": "cubic_ordinary",
+      "key": [
+        30,
+        49
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 4060,
+      "columns": 4410,
+      "target": 4018,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_30.json",
+      "data_sha256": "742f0e26bc656527d708f20a02e72c9fb1234f981a62d4f19566e0b3166bed60",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_30.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 30 49",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-30-50",
+      "group": "cubic_ordinary",
+      "key": [
+        30,
+        50
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 4060,
+      "columns": 4500,
+      "target": 4060,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_30.json",
+      "data_sha256": "742f0e26bc656527d708f20a02e72c9fb1234f981a62d4f19566e0b3166bed60",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_30.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 30 50",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-31-52",
+      "group": "cubic_ordinary",
+      "key": [
+        31,
+        52
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 4495,
+      "columns": 4836,
+      "target": 4420,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_31.json",
+      "data_sha256": "680190e0021e78f591175c1081ae36adf3edaf9f8b1da711bafff0eb777d8f2f",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_31.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 31 52",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-31-53",
+      "group": "cubic_ordinary",
+      "key": [
+        31,
+        53
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 4495,
+      "columns": 4929,
+      "target": 4495,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_31.json",
+      "data_sha256": "680190e0021e78f591175c1081ae36adf3edaf9f8b1da711bafff0eb777d8f2f",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_31.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 31 53",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-32-56",
+      "group": "cubic_ordinary",
+      "key": [
+        32,
+        56
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 4960,
+      "columns": 5376,
+      "target": 4928,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_32.json",
+      "data_sha256": "a2c540ed3cdb1b72e14f7b419db135baa0f0031ab5dd63187a5054b1cac6f801",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_32.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 32 56",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-32-57",
+      "group": "cubic_ordinary",
+      "key": [
+        32,
+        57
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 4960,
+      "columns": 5472,
+      "target": 4960,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_32.json",
+      "data_sha256": "a2c540ed3cdb1b72e14f7b419db135baa0f0031ab5dd63187a5054b1cac6f801",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_32.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 32 57",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-33-59",
+      "group": "cubic_ordinary",
+      "key": [
+        33,
+        59
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 5456,
+      "columns": 5841,
+      "target": 5369,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_33.json",
+      "data_sha256": "5dc8ad8ef01fd0fd60935618cd4fe60d9125440de9b598396db77a93b6767a40",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_33.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 33 59",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-33-60",
+      "group": "cubic_ordinary",
+      "key": [
+        33,
+        60
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 5456,
+      "columns": 5940,
+      "target": 5456,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_33.json",
+      "data_sha256": "5dc8ad8ef01fd0fd60935618cd4fe60d9125440de9b598396db77a93b6767a40",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_33.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 33 60",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-34-63",
+      "group": "cubic_ordinary",
+      "key": [
+        34,
+        63
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 5984,
+      "columns": 6426,
+      "target": 5922,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_34.json",
+      "data_sha256": "a3727032691d1c52ff50fb7d7764a54998561c6c9edc2358335c1bab203efcdd",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_34.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 34 63",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-34-64",
+      "group": "cubic_ordinary",
+      "key": [
+        34,
+        64
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 5984,
+      "columns": 6528,
+      "target": 5984,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_34.json",
+      "data_sha256": "a3727032691d1c52ff50fb7d7764a54998561c6c9edc2358335c1bab203efcdd",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_34.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 34 64",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-35-67",
+      "group": "cubic_ordinary",
+      "key": [
+        35,
+        67
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 6545,
+      "columns": 7035,
+      "target": 6499,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_35.json",
+      "data_sha256": "b87315a6a952624d64861535fff031a138a1637734f94856228e9d8d938f1faf",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_35.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 35 67",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-35-68",
+      "group": "cubic_ordinary",
+      "key": [
+        35,
+        68
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 6545,
+      "columns": 7140,
+      "target": 6545,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_35.json",
+      "data_sha256": "b87315a6a952624d64861535fff031a138a1637734f94856228e9d8d938f1faf",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_35.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 35 68",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-36-71",
+      "group": "cubic_ordinary",
+      "key": [
+        36,
+        71
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 7140,
+      "columns": 7668,
+      "target": 7100,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_36.json",
+      "data_sha256": "a573a9858d56c66f9f4297e1a22414d0857eb9425967fb256985fd847475f6d7",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_36.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 36 71",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-36-72",
+      "group": "cubic_ordinary",
+      "key": [
+        36,
+        72
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 7140,
+      "columns": 7776,
+      "target": 7140,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_36.json",
+      "data_sha256": "a573a9858d56c66f9f4297e1a22414d0857eb9425967fb256985fd847475f6d7",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_36.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 36 72",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-37-75",
+      "group": "cubic_ordinary",
+      "key": [
+        37,
+        75
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 7770,
+      "columns": 8325,
+      "target": 7725,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_37.json",
+      "data_sha256": "5f73695a60ce740be6ca7c6281e3875f31a244ff452b9c9a15dc35dcddd95db6",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_37.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 37 75",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-37-76",
+      "group": "cubic_ordinary",
+      "key": [
+        37,
+        76
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 7770,
+      "columns": 8436,
+      "target": 7770,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_37.json",
+      "data_sha256": "5f73695a60ce740be6ca7c6281e3875f31a244ff452b9c9a15dc35dcddd95db6",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_37.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 37 76",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-38-79",
+      "group": "cubic_ordinary",
+      "key": [
+        38,
+        79
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 8436,
+      "columns": 9006,
+      "target": 8374,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_38.json",
+      "data_sha256": "365aafb9e3c68b4f3330f91a1183fbde290762f863940eabce87473628261693",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_38.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 38 79",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-38-80",
+      "group": "cubic_ordinary",
+      "key": [
+        38,
+        80
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 8436,
+      "columns": 9120,
+      "target": 8436,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_38.json",
+      "data_sha256": "365aafb9e3c68b4f3330f91a1183fbde290762f863940eabce87473628261693",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_38.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 38 80",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-39-83",
+      "group": "cubic_ordinary",
+      "key": [
+        39,
+        83
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 9139,
+      "columns": 9711,
+      "target": 9047,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_39.json",
+      "data_sha256": "3339165d9c9ab95e8019e5b77ca30e393082bbe51a616a288faa6b2cba31f66d",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_39.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 39 83",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-39-84",
+      "group": "cubic_ordinary",
+      "key": [
+        39,
+        84
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 9139,
+      "columns": 9828,
+      "target": 9139,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_39.json",
+      "data_sha256": "3339165d9c9ab95e8019e5b77ca30e393082bbe51a616a288faa6b2cba31f66d",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_39.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 39 84",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-40-88",
+      "group": "cubic_ordinary",
+      "key": [
+        40,
+        88
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 9880,
+      "columns": 10560,
+      "target": 9856,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_40.json",
+      "data_sha256": "9867a24ce27a2fb0b76a44a62b359946ee04325a0972d61797e777af851d4ec1",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_40.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 40 88",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-40-89",
+      "group": "cubic_ordinary",
+      "key": [
+        40,
+        89
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 9880,
+      "columns": 10680,
+      "target": 9880,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_40.json",
+      "data_sha256": "9867a24ce27a2fb0b76a44a62b359946ee04325a0972d61797e777af851d4ec1",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_40.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 40 89",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-41-92",
+      "group": "cubic_ordinary",
+      "key": [
+        41,
+        92
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 10660,
+      "columns": 11316,
+      "target": 10580,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_41.json",
+      "data_sha256": "d7d23f089a830416a8a69e8eb0c107c85b46c2d7a506058bcbfca2109e0a2d43",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_41.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 41 92",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-41-93",
+      "group": "cubic_ordinary",
+      "key": [
+        41,
+        93
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 10660,
+      "columns": 11439,
+      "target": 10660,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_41.json",
+      "data_sha256": "d7d23f089a830416a8a69e8eb0c107c85b46c2d7a506058bcbfca2109e0a2d43",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_41.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 41 93",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-42-97",
+      "group": "cubic_ordinary",
+      "key": [
+        42,
+        97
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 11480,
+      "columns": 12222,
+      "target": 11446,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_42.json",
+      "data_sha256": "62ed59ed1a0d2b36403029bb98ab11832f9a3f74963825c1c4f2381f077d5288",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_42.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 42 97",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-42-98",
+      "group": "cubic_ordinary",
+      "key": [
+        42,
+        98
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 11480,
+      "columns": 12348,
+      "target": 11480,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_42.json",
+      "data_sha256": "62ed59ed1a0d2b36403029bb98ab11832f9a3f74963825c1c4f2381f077d5288",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/certificates/gr_3_42.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 42 98",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-43-101",
+      "group": "cubic_ordinary",
+      "key": [
+        43,
+        101
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 12341,
+      "columns": 13029,
+      "target": 12221,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_43_extended.json",
+      "data_sha256": "950ead4f7efc1a49c3b5d3f67c9221eff45d062b60916993974317fbb6ddbbb6",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/gr_3_43_extended.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 43 101",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_ordinary-43-102",
+      "group": "cubic_ordinary",
+      "key": [
+        43,
+        102
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 12341,
+      "columns": 13158,
+      "target": 12341,
+      "relation": ">=",
+      "recipe": "cubic-ordinary-replacements-v1",
+      "data": "data/gr_3_43_extended.json",
+      "data_sha256": "950ead4f7efc1a49c3b5d3f67c9221eff45d062b60916993974317fbb6ddbbb6",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_08_bundle.zip!/sources/Gr3_bewijs/extension_experiments/gr_3_43_extended.json",
+      "lean_matrix": "Trivector.Archived.ordinaryMatrix 43 102",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_rectangular-4",
+      "group": "cubic_rectangular",
+      "key": 4,
+      "field": "ZMod 2147483647",
+      "prime": 2147483647,
+      "rows": 324,
+      "columns": 324,
+      "target": 324,
+      "relation": ">=",
+      "recipe": "rectangle-cross-v1",
+      "data": "data/rect_d4.json",
+      "data_sha256": "b8072b8955bd2ce6581ca744d3ad422f2fe2a30daa5c5100afd2ffa2d30a7a91",
+      "source_member": "archives/general/BDD_exterior_structure_and_Lean_simplifications_2026-11-26.zip!/BDD_exterior_structure_and_Lean_simplifications_2026-11-26/checks/bdg_checks/certificates/rect/rect_d4.json",
+      "lean_matrix": "Trivector.Archived.rectangleMatrix (d := 4) (by decide)",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "cubic_rectangular-5",
+      "group": "cubic_rectangular",
+      "key": 5,
+      "field": "ZMod 2147483647",
+      "prime": 2147483647,
+      "rows": 405,
+      "columns": 405,
+      "target": 405,
+      "relation": ">=",
+      "recipe": "rectangle-cross-v1",
+      "data": "data/rect_d5.json",
+      "data_sha256": "85240892798473bfe48606401a7ad2ddf74a15985f15c8fb53fb9db3c2d9abe0",
+      "source_member": "archives/general/BDD_exterior_structure_and_Lean_simplifications_2026-11-26.zip!/BDD_exterior_structure_and_Lean_simplifications_2026-11-26/checks/bdg_checks/certificates/rect/rect_d5.json",
+      "lean_matrix": "Trivector.Archived.rectangleMatrix (d := 5) (by decide)",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "pure_cone_auxiliary-4-10",
+      "group": "pure_cone_auxiliary",
+      "key": [
+        4,
+        10
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 286,
+      "columns": 215,
+      "target": 215,
+      "relation": ">=",
+      "recipe": "pure-cone-chart-bases-v1",
+      "data": "data/witnesses.json",
+      "data_sha256": "e946092878cca6d9966af9ebda7d777d546167b65222ee4c2b2d055ea6b8a722",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_07_bundle.zip!/sources/pure_cone/witnesses.json",
+      "lean_matrix": "PureCone.Archived.auxMatrix ⟨(4, 10), by decide⟩",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "pure_cone_auxiliary-4-11",
+      "group": "pure_cone_auxiliary",
+      "key": [
+        4,
+        11
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 364,
+      "columns": 276,
+      "target": 276,
+      "relation": ">=",
+      "recipe": "pure-cone-chart-bases-v1",
+      "data": "data/witnesses.json",
+      "data_sha256": "e946092878cca6d9966af9ebda7d777d546167b65222ee4c2b2d055ea6b8a722",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_07_bundle.zip!/sources/pure_cone/witnesses.json",
+      "lean_matrix": "PureCone.Archived.auxMatrix ⟨(4, 11), by decide⟩",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "pure_cone_auxiliary-4-12",
+      "group": "pure_cone_auxiliary",
+      "key": [
+        4,
+        12
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 455,
+      "columns": 342,
+      "target": 342,
+      "relation": ">=",
+      "recipe": "pure-cone-chart-bases-v1",
+      "data": "data/witnesses.json",
+      "data_sha256": "e946092878cca6d9966af9ebda7d777d546167b65222ee4c2b2d055ea6b8a722",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_07_bundle.zip!/sources/pure_cone/witnesses.json",
+      "lean_matrix": "PureCone.Archived.auxMatrix ⟨(4, 12), by decide⟩",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "pure_cone_auxiliary-4-13",
+      "group": "pure_cone_auxiliary",
+      "key": [
+        4,
+        13
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 560,
+      "columns": 420,
+      "target": 420,
+      "relation": ">=",
+      "recipe": "pure-cone-chart-bases-v1",
+      "data": "data/witnesses.json",
+      "data_sha256": "e946092878cca6d9966af9ebda7d777d546167b65222ee4c2b2d055ea6b8a722",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_07_bundle.zip!/sources/pure_cone/witnesses.json",
+      "lean_matrix": "PureCone.Archived.auxMatrix ⟨(4, 13), by decide⟩",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "pure_cone_auxiliary-4-14",
+      "group": "pure_cone_auxiliary",
+      "key": [
+        4,
+        14
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 680,
+      "columns": 510,
+      "target": 510,
+      "relation": ">=",
+      "recipe": "pure-cone-chart-bases-v1",
+      "data": "data/witnesses.json",
+      "data_sha256": "e946092878cca6d9966af9ebda7d777d546167b65222ee4c2b2d055ea6b8a722",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_07_bundle.zip!/sources/pure_cone/witnesses.json",
+      "lean_matrix": "PureCone.Archived.auxMatrix ⟨(4, 14), by decide⟩",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "pure_cone_auxiliary-4-15",
+      "group": "pure_cone_auxiliary",
+      "key": [
+        4,
+        15
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 816,
+      "columns": 624,
+      "target": 624,
+      "relation": ">=",
+      "recipe": "pure-cone-chart-bases-v1",
+      "data": "data/witnesses.json",
+      "data_sha256": "e946092878cca6d9966af9ebda7d777d546167b65222ee4c2b2d055ea6b8a722",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_07_bundle.zip!/sources/pure_cone/witnesses.json",
+      "lean_matrix": "PureCone.Archived.auxMatrix ⟨(4, 15), by decide⟩",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "pure_cone_auxiliary-4-16",
+      "group": "pure_cone_auxiliary",
+      "key": [
+        4,
+        16
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 969,
+      "columns": 727,
+      "target": 727,
+      "relation": ">=",
+      "recipe": "pure-cone-chart-bases-v1",
+      "data": "data/witnesses.json",
+      "data_sha256": "e946092878cca6d9966af9ebda7d777d546167b65222ee4c2b2d055ea6b8a722",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_07_bundle.zip!/sources/pure_cone/witnesses.json",
+      "lean_matrix": "PureCone.Archived.auxMatrix ⟨(4, 16), by decide⟩",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "pure_cone_auxiliary-4-17",
+      "group": "pure_cone_auxiliary",
+      "key": [
+        4,
+        17
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 1140,
+      "columns": 864,
+      "target": 864,
+      "relation": ">=",
+      "recipe": "pure-cone-chart-bases-v1",
+      "data": "data/witnesses.json",
+      "data_sha256": "e946092878cca6d9966af9ebda7d777d546167b65222ee4c2b2d055ea6b8a722",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_07_bundle.zip!/sources/pure_cone/witnesses.json",
+      "lean_matrix": "PureCone.Archived.auxMatrix ⟨(4, 17), by decide⟩",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "pure_cone_auxiliary-4-18",
+      "group": "pure_cone_auxiliary",
+      "key": [
+        4,
+        18
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 1330,
+      "columns": 998,
+      "target": 998,
+      "relation": ">=",
+      "recipe": "pure-cone-chart-bases-v1",
+      "data": "data/witnesses.json",
+      "data_sha256": "e946092878cca6d9966af9ebda7d777d546167b65222ee4c2b2d055ea6b8a722",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_07_bundle.zip!/sources/pure_cone/witnesses.json",
+      "lean_matrix": "PureCone.Archived.auxMatrix ⟨(4, 18), by decide⟩",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "pure_cone_auxiliary-4-20",
+      "group": "pure_cone_auxiliary",
+      "key": [
+        4,
+        20
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 1771,
+      "columns": 1329,
+      "target": 1329,
+      "relation": ">=",
+      "recipe": "pure-cone-chart-bases-v1",
+      "data": "data/witnesses.json",
+      "data_sha256": "e946092878cca6d9966af9ebda7d777d546167b65222ee4c2b2d055ea6b8a722",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_07_bundle.zip!/sources/pure_cone/witnesses.json",
+      "lean_matrix": "PureCone.Archived.auxMatrix ⟨(4, 20), by decide⟩",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "pure_cone_auxiliary-4-24",
+      "group": "pure_cone_auxiliary",
+      "key": [
+        4,
+        24
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 2925,
+      "columns": 2194,
+      "target": 2194,
+      "relation": ">=",
+      "recipe": "pure-cone-chart-bases-v1",
+      "data": "data/witnesses.json",
+      "data_sha256": "e946092878cca6d9966af9ebda7d777d546167b65222ee4c2b2d055ea6b8a722",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_07_bundle.zip!/sources/pure_cone/witnesses.json",
+      "lean_matrix": "PureCone.Archived.auxMatrix ⟨(4, 24), by decide⟩",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "pure_cone_auxiliary-4-26",
+      "group": "pure_cone_auxiliary",
+      "key": [
+        4,
+        26
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 3654,
+      "columns": 2741,
+      "target": 2741,
+      "relation": ">=",
+      "recipe": "pure-cone-chart-bases-v1",
+      "data": "data/witnesses.json",
+      "data_sha256": "e946092878cca6d9966af9ebda7d777d546167b65222ee4c2b2d055ea6b8a722",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_07_bundle.zip!/sources/pure_cone/witnesses.json",
+      "lean_matrix": "PureCone.Archived.auxMatrix ⟨(4, 26), by decide⟩",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "pure_cone_auxiliary-4-28",
+      "group": "pure_cone_auxiliary",
+      "key": [
+        4,
+        28
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 4495,
+      "columns": 3372,
+      "target": 3372,
+      "relation": ">=",
+      "recipe": "pure-cone-chart-bases-v1",
+      "data": "data/witnesses.json",
+      "data_sha256": "e946092878cca6d9966af9ebda7d777d546167b65222ee4c2b2d055ea6b8a722",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_07_bundle.zip!/sources/pure_cone/witnesses.json",
+      "lean_matrix": "PureCone.Archived.auxMatrix ⟨(4, 28), by decide⟩",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "pure_cone_auxiliary-4-32",
+      "group": "pure_cone_auxiliary",
+      "key": [
+        4,
+        32
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 6545,
+      "columns": 4909,
+      "target": 4909,
+      "relation": ">=",
+      "recipe": "pure-cone-chart-bases-v1",
+      "data": "data/witnesses.json",
+      "data_sha256": "e946092878cca6d9966af9ebda7d777d546167b65222ee4c2b2d055ea6b8a722",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_07_bundle.zip!/sources/pure_cone/witnesses.json",
+      "lean_matrix": "PureCone.Archived.auxMatrix ⟨(4, 32), by decide⟩",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "pure_cone_auxiliary-4-34",
+      "group": "pure_cone_auxiliary",
+      "key": [
+        4,
+        34
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 7770,
+      "columns": 5828,
+      "target": 5828,
+      "relation": ">=",
+      "recipe": "pure-cone-chart-bases-v1",
+      "data": "data/witnesses.json",
+      "data_sha256": "e946092878cca6d9966af9ebda7d777d546167b65222ee4c2b2d055ea6b8a722",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_07_bundle.zip!/sources/pure_cone/witnesses.json",
+      "lean_matrix": "PureCone.Archived.auxMatrix ⟨(4, 34), by decide⟩",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "pure_cone_auxiliary-4-36",
+      "group": "pure_cone_auxiliary",
+      "key": [
+        4,
+        36
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 9139,
+      "columns": 6855,
+      "target": 6855,
+      "relation": ">=",
+      "recipe": "pure-cone-chart-bases-v1",
+      "data": "data/witnesses.json",
+      "data_sha256": "e946092878cca6d9966af9ebda7d777d546167b65222ee4c2b2d055ea6b8a722",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_07_bundle.zip!/sources/pure_cone/witnesses.json",
+      "lean_matrix": "PureCone.Archived.auxMatrix ⟨(4, 36), by decide⟩",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "pure_cone_auxiliary-4-40",
+      "group": "pure_cone_auxiliary",
+      "key": [
+        4,
+        40
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 12341,
+      "columns": 9256,
+      "target": 9256,
+      "relation": ">=",
+      "recipe": "pure-cone-chart-bases-v1",
+      "data": "data/witnesses.json",
+      "data_sha256": "e946092878cca6d9966af9ebda7d777d546167b65222ee4c2b2d055ea6b8a722",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_07_bundle.zip!/sources/pure_cone/witnesses.json",
+      "lean_matrix": "PureCone.Archived.auxMatrix ⟨(4, 40), by decide⟩",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "pure_cone_auxiliary-4-6",
+      "group": "pure_cone_auxiliary",
+      "key": [
+        4,
+        6
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 84,
+      "columns": 63,
+      "target": 63,
+      "relation": ">=",
+      "recipe": "pure-cone-chart-bases-v1",
+      "data": "data/witnesses.json",
+      "data_sha256": "e946092878cca6d9966af9ebda7d777d546167b65222ee4c2b2d055ea6b8a722",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_07_bundle.zip!/sources/pure_cone/witnesses.json",
+      "lean_matrix": "PureCone.Archived.auxMatrix ⟨(4, 6), by decide⟩",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "pure_cone_auxiliary-4-7",
+      "group": "pure_cone_auxiliary",
+      "key": [
+        4,
+        7
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 120,
+      "columns": 96,
+      "target": 96,
+      "relation": ">=",
+      "recipe": "pure-cone-chart-bases-v1",
+      "data": "data/witnesses.json",
+      "data_sha256": "e946092878cca6d9966af9ebda7d777d546167b65222ee4c2b2d055ea6b8a722",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_07_bundle.zip!/sources/pure_cone/witnesses.json",
+      "lean_matrix": "PureCone.Archived.auxMatrix ⟨(4, 7), by decide⟩",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "pure_cone_auxiliary-4-8",
+      "group": "pure_cone_auxiliary",
+      "key": [
+        4,
+        8
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 165,
+      "columns": 124,
+      "target": 124,
+      "relation": ">=",
+      "recipe": "pure-cone-chart-bases-v1",
+      "data": "data/witnesses.json",
+      "data_sha256": "e946092878cca6d9966af9ebda7d777d546167b65222ee4c2b2d055ea6b8a722",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_07_bundle.zip!/sources/pure_cone/witnesses.json",
+      "lean_matrix": "PureCone.Archived.auxMatrix ⟨(4, 8), by decide⟩",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "pure_cone_auxiliary-4-9",
+      "group": "pure_cone_auxiliary",
+      "key": [
+        4,
+        9
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 220,
+      "columns": 170,
+      "target": 170,
+      "relation": ">=",
+      "recipe": "pure-cone-chart-bases-v1",
+      "data": "data/witnesses.json",
+      "data_sha256": "e946092878cca6d9966af9ebda7d777d546167b65222ee4c2b2d055ea6b8a722",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_07_bundle.zip!/sources/pure_cone/witnesses.json",
+      "lean_matrix": "PureCone.Archived.auxMatrix ⟨(4, 9), by decide⟩",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "pure_cone_auxiliary-5-5",
+      "group": "pure_cone_auxiliary",
+      "key": [
+        5,
+        5
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 126,
+      "columns": 101,
+      "target": 101,
+      "relation": ">=",
+      "recipe": "pure-cone-chart-bases-v1",
+      "data": "data/witnesses.json",
+      "data_sha256": "e946092878cca6d9966af9ebda7d777d546167b65222ee4c2b2d055ea6b8a722",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_07_bundle.zip!/sources/pure_cone/witnesses.json",
+      "lean_matrix": "PureCone.Archived.auxMatrix ⟨(5, 5), by decide⟩",
+      "rank_status": "deferred"
+    },
+    {
+      "id": "pure_cone_auxiliary-6-3",
+      "group": "pure_cone_auxiliary",
+      "key": [
+        6,
+        3
+      ],
+      "field": "ZMod 2",
+      "prime": 2,
+      "rows": 56,
+      "columns": 47,
+      "target": 47,
+      "relation": ">=",
+      "recipe": "pure-cone-chart-bases-v1",
+      "data": "data/witnesses.json",
+      "data_sha256": "e946092878cca6d9966af9ebda7d777d546167b65222ee4c2b2d055ea6b8a722",
+      "source_member": "archives/auxiliary/BDD_Lean_Milestone_07_bundle.zip!/sources/pure_cone/witnesses.json",
+      "lean_matrix": "PureCone.Archived.auxMatrix ⟨(6, 3), by decide⟩",
+      "rank_status": "deferred"
+    }
+  ]
+}
