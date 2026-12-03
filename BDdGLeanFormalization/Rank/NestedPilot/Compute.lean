@@ -38,17 +38,27 @@ private structure Elim where
 private def Elim.empty (n : Nat) : Elim :=
   ⟨n, Array.replicate n #[], Array.replicate ((n+31)/32) 0, 0⟩
 
-@[inline] private def clear (x pivot : Words) (p : Nat) : Words := Id.run do
-  let mut x := x
+/-- The guarded indexing proofs erase to direct array reads and writes.
+The recursion avoids a monadic iterator in the innermost word loop. -/
+def clearWords (pivot : @& Words) (swap : Bool) (i : Nat) :
+    Nat → Words → Words
+  | 0, x => x
+  | fuel+1, x =>
+    if hx : i+1 < x.size then
+      if hp : i+1 < pivot.size then
+        let a := x[i]'(by omega)
+        let b := x[i+1]'hx
+        let c := pivot[i]'(by omega)
+        let d := pivot[i+1]'hp
+        let y := x.set i (if swap then addOne a b d c else addOne a b c d) (by omega)
+        let z := y.set (i+1) (if swap then addTwo a b d c else addTwo a b c d) (by simpa [y])
+        clearWords pivot swap (i+2) fuel z
+      else x
+    else x
+
+@[inline] private def clear (x pivot : Words) (p : Nat) : Words :=
   let w := 2 * (p / 32)
-  let swap := if x[w+1]! &&& bit p == 0 then 1 else 0
-  for i in [w:x.size:2] do
-    let a := x[i]!
-    let b := x[i+1]!
-    let c := pivot[i+swap]!
-    let d := pivot[i+1-swap]!
-    x := (x.set! i (addOne a b c d)).set! (i+1) (addTwo a b c d)
-  return x
+  clearWords pivot (x[w+1]! &&& bit p == 0) w ((x.size-w)/2) x
 
 private def Elim.insert (e : Elim) (x : Words) : Elim := Id.run do
   let mut x := x
