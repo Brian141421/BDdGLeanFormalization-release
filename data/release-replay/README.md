@@ -8,7 +8,7 @@ supplies the other 480 keys.
 | Input | Routes | Source |
 |---|---:|---|
 | `strict.jsonl.gz` | 70,930 | One raw historical root per selected key, using the accepted source references from the strict replay scan. Each selected input line was matched to the SHA-256 recorded by that scan. |
-| `annotated.jsonl.gz` | 551 | Selected normalized ordinary cubic routes and marked alternatives. These use the cubic plans and normalized records from Packet 21R, the Packet 22–23 legacy replay inputs, and the later checked witness batches. Each line carries its own plans and links. |
+| `annotated.jsonl.gz` | 551 | Selected normalized ordinary cubic routes and alternatives with correlated configurations. Each line carries its own plans and links. |
 
 From the repository root, run `python tools/verify_finite_replay.py` in PowerShell or Bash. The [Python launcher](../../tools/verify_finite_replay.py) checks both SHA-256 sums and streams the decompressed records directly to Lean.
 The executable decodes each line, evaluates `FiniteRoute.check`, and
@@ -21,11 +21,31 @@ mathematical consequence under `ExtendedComputeOK`.
 The SHA-256 file identifies the packaged replay inputs. The checker
 recomputes route acceptance and coverage from those inputs.
 
-## Verification for the private v1.0 review
+## Reproduction on a fresh clone
 
-On 3 December 2026, the release route predicates accepted all 70,930
-strict records in three batches and all 551 selected annotated records.
-The Lean coverage check returned `true` for their key union with the
-480 proved keys. The union matched the [required-key manifest](CoveredKeys.json)
-exactly. The release executable also rejected an altered route and an
-incomplete archive. These are executable verification results.
+On 3 December 2026, a fresh public clone of `v1.0` at commit
+`0a9ade101e84d4a0659ddd05ea3c2f8053fdf6db` passed both Lake builds and
+the single advertised replay command. The run used Lean 4.36.0 on Linux x86-64
+with a four-CPU quota and 32 GiB of memory. Dependencies and previously
+built project artifacts were staged from a checkout with byte-identical Lean
+sources and Lake configuration. Both build timings are for cached builds.
+
+| Command | Wall time |
+|---|---:|
+| `lake build` (cached) | 6.8 s |
+| `lake --wfail build` (cached) | 4.6 s |
+| `python tools/verify_finite_replay.py` | 25 min 13 s |
+| `lake env lean --run tools/ExportFiniteReplayKeys.lean --test-coverage` | 11.5 s |
+
+These times exclude cloning and staging the caches. The replay initially
+shared the runner with a separate build attempt. It
+checked both archive hashes and printed:
+
+```text
+Accepted 71481 routes. All 71961 required keys are covered.
+```
+
+The earlier review ran the strict routes in three batches and checked the
+annotated routes separately. It also checked the exact union against the
+[required-key manifest](CoveredKeys.json) and tested rejection of an altered
+route and an incomplete archive.

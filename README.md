@@ -59,7 +59,7 @@ python tools/verify_finite_replay.py
 lake env lean --run tools/ExportFiniteReplayKeys.lean --test-coverage
 ```
 
-The [replay inputs and provenance](data/release-replay/README.md) identify the exact data used by this command.
+A fresh clone of `v1.0` reproduced this result on Linux x86-64. The cached project build took 6.8 s, and the single replay took 25 min 13 s. [Replay inputs and verification record](data/release-replay/README.md#reproduction-on-a-fresh-clone)
 
 ### 3. Verify the 387 rank inequalities
 
@@ -101,6 +101,8 @@ The [included report](verification/matrix/report.json) records the prior indepen
 - K. Baur, J. Draisma and W. A. de Graaf, *Secant dimensions of minimal orbits: computations and conjectures*, Experimental Mathematics 16(2), 239–250 (2007), Conjecture 4.1. [Paper](https://doi.org/10.1080/10586458.2007.10128997)
 - A. Taveira Blomenhofer and A. Casarotti, *On defectivity of joins, reducible secants and Fröberg’s conjecture*, arXiv:2509.10443v1 (2025), §3. The roles of Lemma 3.6 and Theorem 3.3 are formalized in polynomial coordinates as `PolynomialRank.Families.stationarity` and `PolynomialRank.Families.rectangular`. The Lean development uses invariant-subspace detectors and a sharper last-step cutoff. [Paper](https://arxiv.org/abs/2509.10443v1) · [Lean source](BDdGLeanFormalization/Stationarity.lean)
 - A. Oneto and E. Ventura, *Ranks of tensors: geometry and applications*, Bollettino dell’Unione Matematica Italiana 18, 751–778 (2025), §2.2.3 and Conjecture 2.16. [Survey](https://doi.org/10.1007/s40574-025-00472-9)
+- H. Abo, G. Ottaviani and C. Peterson, *Non-defectivity of Grassmannians of planes*, Journal of Algebraic Geometry 21 (2012), 1–20.
+- A. Blomenhofer and A. Casarotti, *Nondefectivity of invariant secant varieties*, arXiv:2312.12335 (2023). [Preprint](https://arxiv.org/abs/2312.12335)
 
 ## Licensing
 

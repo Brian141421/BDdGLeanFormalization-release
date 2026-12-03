@@ -3,7 +3,7 @@ On 25 November 2026, I started an experiment: could we use AI to prove or dispro
 
 The project involved ChatGPT, including GPT-6 Pro and GPT-6.2, Claude Opus 5.5 with extra thinking, and Codex Cloud. Rather than relying on a single AI, I used multiple AI conversations to develop mathematical arguments, explore alternative approaches and critically review each other's results.
 
-Our principal mathematical starting point was a 2025 paper by Blomenhofer and Casarotti [2], which provides powerful general criteria for establishing nondefectivity.
+Abo, Ottaviani and Peterson [4] had obtained nondefectivity results for Grassmannians of planes, and Blomenhofer and Casarotti [5] had settled most orders in large dimensions. Our principal mathematical starting point was a 2025 paper by Blomenhofer and Casarotti [2], which provides powerful general criteria for establishing nondefectivity.
 
 Progress was remarkably fast. On the first day, we obtained a proposed proof for the cubic case and developed increasingly powerful constructions for higher degrees. By the afternoon of 26 November, approximately 30 hours into the experiment, we believed we had a complete computer-assisted proof. The mathematical arguments reduced the conjecture to a finite collection of cases, while exploiting symmetries made otherwise prohibitively large matrix-rank computations feasible.
 
@@ -16,6 +16,8 @@ An interesting by-product of the project is that two results from Blomenhofer an
 The most challenging part of the final stage of the formalization was verifying that each of the 71,961 remaining parameter values not covered by the general mathematical results could be resolved by one of the construction methods. Over the course of several days, this number gradually decreased. On 2 December, the number of outstanding cases fell from 141 to 38, then to 31 and finally to 14. Overnight, the remaining quartic constructions were formalized. At 08:25 Amsterdam time on 3 December, Codex committed the proof of the last outstanding case.
 
 All 71,961 required finite keys were now covered. The final classification theorem had been assembled in Lean, conditional on the verified numerical rank premises and acceptance of the typed proof archive. The Lean builds and axiom audits passed. At that checkpoint, the individual route checks and complete coverage had been verified, although a single integrated evaluation of the archive remained to be established.
+
+After that checkpoint, the released one-command replay passed all 71,481 routes in a single Lean process and confirmed coverage of all 71,961 required keys. A fresh clone of the public v1.0 tag reproduced the result. [Verification record](../data/release-replay/README.md#reproduction-on-a-fresh-clone)
 
 In parallel, we had already begun investigating generalizations of the conjecture to finite fields, obtaining numerous new partial results. The strengthened conjecture is that, for any finite field and any tuple of parameters (n,k,r), subspaces U_i can be constructed that attain the same rank as that conjectured over the complex numbers.
 
@@ -34,3 +36,7 @@ References
 [2] A. Taveira Blomenhofer and A. Casarotti, On defectivity of joins, reducible secants and Fröberg's conjecture. arXiv:2509.10443v1 (2025), particularly Section 3. [https://arxiv.org/abs/2509.10443v1](https://arxiv.org/abs/2509.10443v1). The corresponding Lean results can be found in [Stationarity.lean](../BDdGLeanFormalization/Stationarity.lean), under PolynomialRank.Families.stationarity, PolynomialRank.Families.rectangular and PolynomialRank.Families.certified_extension.
 
 [3] A. Oneto and E. Ventura, Ranks of tensors: geometry and applications. Bollettino dell'Unione Matematica Italiana 18, 751–778 (2025), particularly Section 2.2.3 and Conjecture 2.16. [https://doi.org/10.1007/s40574-025-00472-9](https://doi.org/10.1007/s40574-025-00472-9)
+
+[4] H. Abo, G. Ottaviani and C. Peterson, *Non-defectivity of Grassmannians of planes*, Journal of Algebraic Geometry 21 (2012), 1–20.
+
+[5] A. Blomenhofer and A. Casarotti, *Nondefectivity of invariant secant varieties*, arXiv:2312.12335 (2023). [Preprint](https://arxiv.org/abs/2312.12335)

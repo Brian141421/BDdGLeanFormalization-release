@@ -105,6 +105,14 @@ The statement is the affine-cone version of Conjecture 4.1 in Baur–Draisma–d
 
 The dependency order starts with the cubic and pure-cone theorems, followed by uniform continuation and the finite replay. Ordinary paths descend in height. Cubic peels reduce ambient dimension, and the checker verifies the plan links used to compose them. The quartic pilots use certified independent prefixes, with their degree, dimension, order and independence conditions checked explicitly.
 
+### 1.3. Prior work
+
+Abo, Ottaviani and Peterson developed an inductive specialization method for secant varieties of Grassmannians of planes, corresponding to exterior degree three in our notation. They established nondefectivity in substantial ranges in that degree. The cubic argument below gives all orders in exterior degree three, including the two exceptional ranks, and is used in the higher-degree proof. H. Abo, G. Ottaviani and C. Peterson, *Non-defectivity of Grassmannians of planes*, Journal of Algebraic Geometry 21 (2012), 1–20.
+
+Blomenhofer and Casarotti developed a general nondefectivity criterion for invariant secant varieties and applied it to Grassmannians, settling most orders in large dimensions. Their work supplies prior bounds on the orders at which defects can occur. The present proof treats the exact lower and upper critical orders in every nonexceptional format in the conjecture's range and proves the exceptional ranks separately. A. Blomenhofer and A. Casarotti, *Nondefectivity of invariant secant varieties*, arXiv:2312.12335 (2023). [Preprint](https://arxiv.org/abs/2312.12335)
+
+The stationarity and rectangular criteria in §4 follow the approach of Blomenhofer and Casarotti's later paper on joins and reducible secants. The polynomial-coordinate formulation and certified extension bound are used to handle the mixed families that arise in specialization. [Later preprint](https://arxiv.org/abs/2509.10443v1) · [Lean source](../BDdGLeanFormalization/Stationarity.lean)
+
 ## 2. Tangent matrices, genericity, and secant dimension
 
 ### Lemma 2.1. Tangent space and its dimension
@@ -319,7 +327,7 @@ The literal shared-frame construction and its rank implication are proved by `BD
 
 ## 4. Coordinatewise stationarity and quantitative independence
 
-This section gives the form of stationarity used throughout the proof. Its source in the supplied manuscripts is `sources/structure/STATIONARITY_CORE.md`. The complete polynomial-family argument is now formalized in [Stationarity.lean](../BDdGLeanFormalization/Stationarity.lean). The underlying method comes from Blomenhofer–Casarotti, [*On defectivity of joins, reducible secants and Fröberg's conjecture*, arXiv:2509.10443v1](https://arxiv.org/html/2509.10443v1), §3. The sharper last-step inequality below is proved explicitly here and in Lean; it is not attributed verbatim to their Theorem 3.3.
+This section gives the form of stationarity used throughout the proof. The complete polynomial-family argument is now formalized in [Stationarity.lean](../BDdGLeanFormalization/Stationarity.lean). The underlying method comes from Blomenhofer–Casarotti, [*On defectivity of joins, reducible secants and Fröberg's conjecture*, arXiv:2509.10443v1](https://arxiv.org/html/2509.10443v1), §3. The sharper last-step inequality below is proved explicitly here and in Lean; it is not attributed verbatim to their Theorem 3.3.
 
 ### 4.1. Families and the detector condition
 
@@ -470,8 +478,6 @@ The background is counted once in $R_0$. It does not enter the maximum $P$ of th
 ## The cubic classification and pure-cone interpolation
 
 This chapter establishes the two unbounded input theorems used by the higher-degree argument. Their only deferred numerical premises are the 139 fixed rank statements in `BDD.Computations.ComputeOK`: 116 cubic matrices and 23 auxiliary pure-cone matrices. The proofs below use the sharper stationarity and certified-extension lemmas proved in the foundational chapter. They do not assume the general-degree Baur–Draisma–de Graaf assertion.
-
-The Lean references in this chapter refer to commit `0357c3faee341a8cef25d53745eea143cc245eee` of `Brian141421/BDdGLeanFormalization`.
 
 ### C.1. The exact computational premise for this chapter
 
@@ -1083,8 +1089,6 @@ The table links these arguments to the corresponding Lean sources.
 | Pure-cone geometry | [PureConeSplit.lean](../BDdGLeanFormalization/PureConeSplit.lean), `paired_cone_of_frame`; [PureConeInterpolation.lean](../BDdGLeanFormalization/PureConeInterpolation.lean), `interpolates_of_hyperplane` |
 | Pure-cone auxiliary independence | [PureConeFamilies.lean](../BDdGLeanFormalization/PureConeFamilies.lean), `auxiliary_of_sharp` |
 | Precise combined finite premise | [Computations.lean](../BDdGLeanFormalization/Computations.lean) and the [original matrix registry](../BDD_COMPUTATIONS.json). |
-
-Historical prose sources are `Gr3_bewijs/extension_experiments/mixed_induction_proof.md`, corrected by `sources/structure/certificate_audit/K3_INDUCTION_SIMPLIFICATION.md`, and `sources/uniform/pure_cones/PROOF.md`, corrected by `sources/structure/STATIONARITY_CORE.md` and the current pure-cone arithmetic dispatch. The older requests for three $B$-bases and 36 auxiliary cone ranks have deliberately been replaced by their proved reductions.
 
 ---
 
@@ -2631,7 +2635,7 @@ $$
 
 These are seven margins. Including the two initial positivity checks gives $2+8+5+7=22$ for each degree.
 
-The archived coefficient certificates and the independent verifier establish that every one of the 44 rational functions above has, at $d=260+x$, a numerator and denominator with nonnegative rational coefficients and positive constant terms. This proves all required strict inequalities for every real $d\ge260$. There is no extrapolation from a bounded scan. The balanced left continuation is covered by U.4; the dual continuation, of height $k-3\ge3$, is covered by U.5. This finishes the remaining degrees in the $k\ge6$ tail.
+In Lean, each of the 44 rational functions above is expanded at $d=260+x$ as a quotient of polynomials with nonnegative rational coefficients and positive constant terms. This proves the required strict inequalities for every $d\ge260$. The balanced left continuation is covered by U.4; the dual continuation, of height $k-3\ge3$, is covered by U.5. This finishes the remaining degrees in the $k\ge6$ tail. [Lean margin proofs](../BDdGLeanFormalization/GeneralDegree/UniformRootSharpMargins.lean)
 
 ### U.9. Degree five: removing the exceptional common-factor obstruction
 
@@ -2817,19 +2821,13 @@ $$
 \tag{U.48}
 $$
 
-Every expression in (U.45)–(U.48), together with the two initial lower bounds, is positive for $d\ge200$. The independent checker reconstructs all 26 expressions as rational functions and compares them with exact coefficient lists at $d=200+x$. Each numerator and denominator has nonnegative coefficients and positive constant term. Therefore these are uniform proofs of the required inequalities. The left ordinary child has height $d-3\ge197>64$, so U.4 closes it. The dual child has already ended at the exterior-square base. This proves the degree-five tail for $d\ge200$.
+Every expression in (U.45)–(U.48), together with the two initial lower bounds, is positive for $d\ge200$. The Lean margin proofs expand the 26 rational functions at $d=200+x$. Each numerator and denominator has nonnegative coefficients and positive constant term, giving the required inequalities for the entire range. The left ordinary child has height $d-3\ge197>64$, so U.4 closes it. The dual child has already ended at the exterior-square base. This proves the degree-five tail for $d\ge200$. [Lean margin proofs](../BDdGLeanFormalization/GeneralDegree/DegreeFive/SharpMargins.lean)
 
 ### U.9.2. The finite bridge $75\le d\le199$
 
-For the remaining 125 complementary dimensions there are 249 distinct critical orders. The file `finite/optimized_75_199.json` supplies one complete specialization tree for each. Its SHA-256 is
+For the remaining 125 complementary dimensions there are 249 distinct critical orders. Each has a specialization tree checked in Lean. The check recomputes the root identities (U.26)–(U.27), the counts, the left balance identities and the sorted right prefixes. The integer $\alpha$ can be any available value that passes these tests. The proportional rounding rule above is used to prove the uniform inequalities.
 
-```text
-8e7048a4e8d68e12a632eaa3527feb81c5c94ecba72901eea432f3969ed36648
-```
-
-The independent verifier recomputes the root identities (U.26)–(U.27), all counts, all left balance identities, and all sorted right prefixes. It permits any integral available value of $\alpha$ satisfying these tests; the proportional rounding rule above is only a device for the uniform inequalities. The continuing left paths use U.1 until the paired endpoint U.2 applies. The dual paths use (U.43)–(U.44) and the exterior-square endpoint. Thus structural induction on the verified tree is a proof of its root rank.
-
-Successful verification establishes exact coverage of every critical order in this interval; the smallest strict rectangular margin is $88$. This completes the degree-five tail down to $d=75$, or ambient dimension $n=80$. The Lean theorem `DegreeFive.profile_of_computations` includes the finite bridge. [DegreeFive/Uniform.lean](../BDdGLeanFormalization/GeneralDegree/DegreeFive/Uniform.lean)
+The continuing left paths use U.1 until the paired endpoint U.2 applies. The dual paths use (U.43)–(U.44) and the exterior-square endpoint. Structural induction on the checked trees yields all 249 critical ranks. This completes the degree-five tail down to $d=75$, or ambient dimension $n=80$. [Degree-five bridge soundness](../BDdGLeanFormalization/GeneralDegree/DegreeFive/BridgeRank.lean) · [Degree-five uniform theorem](../BDdGLeanFormalization/GeneralDegree/DegreeFive/Uniform.lean)
 
 ### U.10. Degree four
 
@@ -3020,7 +3018,7 @@ $$
 \tag{U.57}
 $$
 
-After $d=5000+x$, every numerator and denominator in these 22 margins has nonnegative coefficients and positive constant term. This is the exact finite certificate for their uniform positivity. The preceding geometric argument then proves the quartic tail $d\ge5000$.
+After $d=5000+x$, every numerator and denominator in these 22 margins has nonnegative coefficients and positive constant term. This is the exact finite certificate for their uniform positivity. The preceding geometric argument then proves the quartic tail $d\ge5000$. [Lean margin proofs](../BDdGLeanFormalization/GeneralDegree/QuarticUniform/Margins.lean)
 
 ### U.11. Conclusion and computational scope
 
@@ -3034,22 +3032,9 @@ $$
 
 The opposite inequality follows from ambient dimension and the sum of the individual tangent dimensions. Equality holds. Independence passes to subsets and filling to supersets, so the critical ranks prove all orders in (U.0).
 
-The uniform proof uses the following finite arithmetic checks, all discharged in Lean. The table records the historical scripts that independently checked them.
+The finite arithmetic checks for the uniform proof are discharged in Lean. They include the 249 degree-five bridge orders, the shifted polynomial margins for degrees four through seven, and the congruence and threshold checks for mixed continuation. The cubic and pure-cone matrix-rank premises are the fixed inputs in §V.
 
-| Assertion | Historical checker |
-|---|---|
-| 249 degree-five critical-order trees, $75\le d\le199$ | `uniform/finite/verify_optimized.py` |
-| 26 degree-five shifted polynomial margins | `uniform/uniform/verify_k5_sharp_polynomials.py` |
-| 44 degree-six/seven shifted polynomial margins | `uniform/uniform/verify_k6_k7_sharp_polynomials.py` |
-| Explicit analytic root arithmetic | `uniform/uniform/verify_fixed_degree_root_bound.py` |
-| Mixed congruences, endpoints, and threshold inputs | `uniform/geometry/verify_mixed_funnel.py` |
-| 254 fixed-height threshold inputs | `uniform/geometry/verify_fixed_height_funnel.py` |
-| Quartic local polynomial and $J(4)=374$ | `uniform/geometry/verify_degree4_funnel.py` |
-| 22 quartic shifted polynomial margins | `k4_root/k4_transfer/audit_k4_uniform.py` |
-
-Here paths are relative to the recovered theory's `sources` directory, with the full uniform archive supplying the omitted data files. A fresh execution of the full uniform package's `verify_all.py --skip-cone-ranks` and of the quartic polynomial audit passed during this reconstruction. The 249 bridge trees cover 125 formats; the minimum positive rectangular margin is $88$. These checks establish the finite arithmetic facts, while the arguments above establish why those facts imply the infinite tail statements. The large modular rank assumptions needed for pure-cone and cubic interpolation are separate inputs, described in the computational appendix.
-
-The archived source for this chapter is `sources/uniform/PROOF.md`, supplemented by `sources/k4_root/k4_secant_reduction.md` and `sources/k4_root/k4_transfer/k4_uniform_audit.md`. The full uniform root entry and continuation are verified in Lean independently of the finite-band replay. Packets 09, 10 and 13 establish `UniformRoot.achieves_of_computations`, `DegreeFive.profile_of_computations` and `QuarticUniform.profile_of_computations`, respectively. The dispatcher `UniformRoot.achieves_all_of_computations` establishes every normalized uniform critical key under the original `ComputeOK` alone, including the 249 degree-five bridge orders; the finite arithmetic margins used in this chapter have been discharged in the formal uniform proof. In particular `UniformRoot.large_profile` gives the normalized range $260\le k\le d$ without `ComputeOK` over infinite characteristic-zero fields. See [QuarticUniform/Uniform.lean](../BDdGLeanFormalization/GeneralDegree/QuarticUniform/Uniform.lean).
+The dispatcher `UniformRoot.achieves_all_of_computations` establishes every normalized uniform critical key under `ComputeOK`. It combines the degree-five bridge and tail, the quartic profile, and the uniform root estimates. For $260\le k\le d$, `UniformRoot.large_profile` gives the full profile using only the field hypotheses. [DegreeFive/Uniform.lean](../BDdGLeanFormalization/GeneralDegree/DegreeFive/Uniform.lean) · [QuarticUniform/Uniform.lean](../BDdGLeanFormalization/GeneralDegree/QuarticUniform/Uniform.lean) · [UniformRoot.lean](../BDdGLeanFormalization/GeneralDegree/UniformRoot.lean)
 
 ---
 
@@ -3235,7 +3220,7 @@ From the repository root, after building the pinned Lean project, run
 python tools/verify_finite_replay.py
 ```
 
-The completion message is `Accepted 71481 routes. All 71961 required keys are covered.`
+A single run from a fresh clone of `v1.0` completed in 25 min 13 s on Linux x86-64 and printed `Accepted 71481 routes. All 71961 required keys are covered.` [Build and replay timings](../data/release-replay/README.md#reproduction-on-a-fresh-clone)
 
 ### H.3. Recomputing the matrix inequalities
 
@@ -3266,7 +3251,7 @@ A successful full run reports `RANK COVERAGE 387/387` and `ALL REQUIRED RANKS PA
 
 ### V.1. The 139 fixed rank assertions
 
-The table below is the full numerical target list in the pinned repository manifest. Each matrix is reconstructed from the manifest’s literal source member and recipe. The signed-minor argument in Lemma 2.3 explains why each lower bound has the required characteristic-zero consequence. The larger finite-certificate packages listed in the preceding appendix remain additional inputs.
+The table below is the full numerical target list in the pinned repository manifest. Each matrix is reconstructed from the manifest’s literal source member and recipe. The signed-minor argument in Lemma 2.3 explains why each lower bound has the required characteristic-zero consequence. The other matrix families in the release are described in §H.1.
 
 | Identifier | Prime | Rows | Columns | Required rank at least |
 |---|---:|---:|---:|---:|
@@ -3412,35 +3397,4 @@ The table below is the full numerical target list in the pinned repository manif
 
 ### V.2. Manifest and completed-run correspondence
 
-The attached starter package includes `full_results.json`, with `manifest_count = selected_count = 139`, all 139 statuses equal to `pass`, and every achieved lower bound at least its target. Its recorded manifest SHA-256 equals the actual starter manifest SHA-256. During the original reconstruction, all 139 entries were compared with the then-pinned GitHub manifest: the matrix recipes, fields, dimensions, targets, and source hashes are identical. The only entry changes are the added Lean declaration names for the 23 pure-cone matrices. Thus the completed report refers to the same mathematical rank assertions as the current `ComputeOK` interface.
-
-The original reconstruction ran the then-pinned repository verifier in `--validate-only` mode against the provided data; all 139 entries passed structural and hash validation. That fresh validation is not a fresh rerun of the 139 ranks.
-
-| Object | SHA-256 |
-|---|---|
-| Starter `BDD_COMPUTATIONS.json` | `0dbd0f046dfe4d7fff751c99c24521d0de19157674a5cc2487e598c528034c63` |
-| Original reconstruction repository `BDD_COMPUTATIONS.json` | `75bb8e42a9a95e84b4f130fc7da3fe40067a7c639750d1c9d25d746a8b3867fb` |
-| Packet 16 repository `BDD_COMPUTATIONS.json` (reported unchanged in Packet 16) | `a7a8a8f829f66a3fd35f73c27fa4a06e45096da1ad46e8954a71a87d37c4354a` |
-| Attached completed `full_results.json` | `d9c4ca7aa55c85e806af064d60d3fb057e0cbf5ab62b8167c0e521e26d2d2e3e` |
-
-The original registry is now included in the unified 387-rank verifier. See H.3 for the release commands and the [matrix verifier guide](../verification/matrix/README.md).
-
-### V.3. Source archives
-
-These hashes identify the historical source archives used for the reconstruction. The current verification commands use the inputs bundled in the repository.
-
-| Archive | SHA-256 |
-|---|---|
-| `BDD_Lean_Milestone_11_bundle.zip` | `043b35d7440db107ea642742158f15c4c811e5c9dfbf6c8a793348f391a8fb25` |
-| `BDD_cyclic_certificates_and_updated_remainder_2026-11-26.zip` | `70231ee8388eb2c25e2ef0c98db830745f967733e803a9ee2ca79cd4b9235a2a` |
-| `BDD_explicit_Nk_and_k5_N80_2026-11-26.zip` | `37579366f3ffb8030bf53c55292d7341c6c4b52cfacf197b89e4f0fe8764592d` |
-| `BDD_exterior_structure_and_Lean_simplifications_2026-11-26.zip` | `546f3878adf50f2a21ddd1eb234a886c03e202a746edece542d96a7f8599ad7c` |
-| `BDD_large_case_reduction_2026-11-26.zip` | `9ff9da0071ae981b07e23a3351590136e963a0091e503d06c8ff91589f9f8a7f` |
-| `BDD_nested_sign_all_118_certificates_2026-11-26.zip` | `1281711ab6acd1b0670321b3c89b0876015b1f1077d3f1d80696e61d66378358` |
-| `BDD_reduced_finite_remainder_2026-11-26.zip` | `df7f6d3244e527e6e0e6ebc2b2e29ef864c6c4cd3fd03e6aaf146b6417674669` |
-| `Gr3_bewijs_en_certificaten.zip` | `b85f09469ecdf50265cf212ce228d7a455774cc4f143a355a0a1d077e19065b3` |
-| `BDD_03_Computations_Starter.zip` | `419044f3de5d2d360d8f33e718caab98b4914210e51b658a88fafed13db627d9` |
-
-### V.4. Manuscript and release provenance
-
-The manuscript was reconstructed from the research manuscripts, certificate archives and Lean development on 28–29 November 2026. Sections F.16, A.3 and H describe the theorem, archive and rank verifier included in this release. [Proof map](../FINAL_PROOF_MAP.md)
+The released matrix verifier uses the original 139 specifications as part of its 387-assertion registry. The source-binding check matches the manifest and witness definitions to the pinned Lean files, then checks that the bundled report covers every asserted rank. See H.3 for the commands for recomputing the ranks. [Original registry](../BDD_COMPUTATIONS.json) · [Matrix verifier guide](../verification/matrix/README.md) · [Recorded full run](../verification/matrix/report.json)
