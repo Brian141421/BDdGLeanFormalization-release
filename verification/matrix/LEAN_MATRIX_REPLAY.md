@@ -1,0 +1,36 @@
+# Compiled Lean verification of the 387 rank assertions
+
+The optional development executable `leanMatrixReplay` covers the same pinned registry as `verify_bdd.py`. It reads the same archived witnesses. Python checks the binding to the release's literal Lean data, selects jobs and saves results. The executable constructs the matrix columns and performs the finite-field arithmetic in Lean. It does not use C++, FLINT, NumPy or the previous rank reports.
+
+| Family | Assertions | Computation |
+| --- | ---: | --- |
+| Original | 139 | Cubic replacements and pure cones over F₂, and two rectangular systems over `GF(2147483647)` |
+| Cubic seeds | 48 | Coordinate extras, cones, four-plane cofactors and tangent columns over F₂ |
+| Direct | 20 | Tangent graph frames over F₂ |
+| Cyclic | 59 | Orbit validation, projection onto diagonal character blocks and residual quotient elimination |
+| Nested | 121 | Packed F₃ elimination with sign-character blocks and subgroup descent |
+| Total | 387 | 299 source jobs |
+
+## Running the verifier
+
+From the repository root, with the pinned Lean toolchain and Python 3.10 or later:
+
+```text
+lake --wfail build leanMatrixReplay
+python verification/matrix/run_lean.py list
+python verification/matrix/run_lean.py run
+```
+
+By default one Lean process runs at a time. Use `--workers 4` only if the machine can hold several witnesses in memory. Start with a small subset to check the installation:
+
+```text
+python verification/matrix/run_lean.py run --id cubic_rectangular-4 --id pure_cone_auxiliary-4-10 --id seed-00 --id archived-5-6-14 --id archived-4-6-8 --id archived-5-11-78
+```
+
+Selecting a single assertion runs its entire source job. For cyclic and nested jobs this can yield both critical orders. `--family` can select an entire family. Run the same command again to resume with the same executable. `--state PATH` chooses a separate ledger, which is needed when changing the executable or runner. Individual Lean logs and the coverage report are under `verification/matrix/verification_state_lean/` by default. Use `python verification/matrix/run_lean.py status` after a run to regenerate the coverage report.
+
+## What acceptance establishes
+
+The new runner requires a matching result from compiled Lean for every selected assertion. Several binary paths stop increasing the lower bound once the requested target is reached. The report therefore records lower bounds, even where an algorithm computed the exact rank. Source binding and expected counts are inherited from the release registry. The original C++/Python verification commands are still available for independent comparison.
+
+The new executable and its ledger are computational evidence for the 387 inequalities. The proof connecting the efficient executable end to end to `ExtendedComputeOK` remains open. In particular it must connect each literal matrix construction, the finite-field elimination, and the cyclic and nested quotient implementations to the semantic rank definitions. No acceptance result from this runner is imported into the main theorem.

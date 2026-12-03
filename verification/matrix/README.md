@@ -102,3 +102,9 @@ including both Gr(5,45) orders with the source-built C++ backend. A
 repeat run reused those completed jobs. The supplied Windows executable
 also reproduced the Gr(6,16) smoke-test ranks with Linux Windows-ABI
 stubs. The bundled report covers the complete 387-rank run.
+
+## Compiled Lean development verifier
+
+The development branch also provides an optional verifier for the same
+387 assertions with matrix construction and finite-field arithmetic
+implemented in Lean. [Build and run instructions](LEAN_MATRIX_REPLAY.md)

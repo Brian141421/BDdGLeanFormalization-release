@@ -14,3 +14,8 @@ name = "BDdGLeanFormalization"
 name = "nestedRankPilot"
 root = "NestedRankPilot"
 srcDir = "tools"
+
+[[lean_exe]]
+name = "leanMatrixReplay"
+root = "LeanMatrixReplay"
+srcDir = "tools"

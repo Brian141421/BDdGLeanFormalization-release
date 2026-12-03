@@ -13,3 +13,5 @@ __pycache__/
 /verification/matrix/native_windows/build/*.obj
 /verification/matrix/native_windows/build/nested.exe
 /verification/matrix/native_windows/build/nested_linux
+
+/verification/matrix/verification_state_lean/

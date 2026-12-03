@@ -129,19 +129,19 @@ private def Level.project (level : Level) (columns : Array (Array Words)) :
       b.project right rc[col]! (a.project left x empty 0) left.size)
   return next
 
-private structure Term where
+structure Term where
   parent : Nat
   axis : Nat
   negative : Bool
   deriving Inhabited
 
-private structure Exterior where
+structure Exterior where
   terms : Array (Array Term)
   characters : Array Nat
   positions : Array Nat
   sizes : Array Nat
 
-private def Exterior.make (input : Input) : Exterior := Id.run do
+def Exterior.make (input : Input) (cyclic : Bool := false) : Exterior := Id.run do
   let n := input.dimension
   let k := input.degree
   let mut choose := #[Array.ofFn (n := 11) (fun i => if i.val == 0 then 1 else 0)]
@@ -161,7 +161,9 @@ private def Exterior.make (input : Input) : Exterior := Id.run do
       let mut character := 0
       for _ in [:degree] do
         let j := ((rest &&& (0-rest)).log2).toNat
-        if degree == k then character := character ^^^ input.weights[j]!
+        if degree == k then
+          let w := input.weights[j]!
+          character := if cyclic then (character+w)%input.group else character ^^^ w
         axes := axes.push j
         rest := rest &&& (rest-1)
       if degree == k then
