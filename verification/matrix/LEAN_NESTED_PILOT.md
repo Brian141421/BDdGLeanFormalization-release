@@ -61,8 +61,33 @@ The original Lean prototype with UInt64 planes reached the 1,024-character
 checkpoint in 103.618 s. The first run with UInt32 planes reached the same
 checkpoint in 92.622 s, then passed all subgroup levels through size 2.
 At the 600 s timeout it had reported 6,074 points and rank 1,220,874.
+A rerun with a longer timeout completed both ranks.
 
 An experiment with two arbitrary-precision Nat masks per column did not
 reach the first checkpoint before it was stopped at 225 s. The final
 implementation retains UInt32 planes and uses a tail-recursive word update
 with checked array indices. It passed the initial checkpoint in 66.757 s.
+
+The optimized compiled Lean run finished successfully. All eleven subgroup
+checkpoints matched the C++ trace, including the empty level at group 128.
+
+| Order | C++ rank | Lean rank |
+|---:|---:|---:|
+| 6,078 | 1,221,678 | 1,221,678 |
+| 6,079 | 1,221,759 | 1,221,759 |
+
+| Single-job implementation | Wall time | Peak RSS |
+|---|---:|---:|
+| C++ | 58.810 s | 559,236 KiB |
+| Lean with the original UInt32 word loop | 838.500 s | 1,323,460 KiB |
+| Lean with the tail-recursive word update | 566.289 s | 1,323,752 KiB |
+
+Wall time includes process startup and teardown. Lean was compiled with the
+Lean 4.36.0 C backend and `leanc -O3`. Peak RSS is Linux child process
+resource usage. Both programs ran on the same x86-64 runner with a four-CPU
+quota. The Lean runs overlapped with each other and small build checks.
+The word-loop change reduced wall time by 32.5%. The optimized run was
+9.63 times the C++ wall time, above the
+five-times pilot target. After the first subgroup, the smaller orbits
+still project through the early elimination bases. Timing those projections
+separately would help choose the next optimization.
