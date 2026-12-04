@@ -174,6 +174,11 @@ lake --wfail build checkMixedBinaryArchive
 lake exe checkMixedBinaryArchive
 ```
 
+All 55 literal assertions passed in the compiled checker. The monitored job
+and the 27 dimension jobs took 373.5 seconds in total with four workers in
+the cloud workspace. This run checked the individual conjuncts of the
+archive Boolean.
+
 With `extended_of_checked_cubic_and_direct`, compiled acceptance Booleans can
 supply all 116 original cubic assertions and the 20 direct archived assertions.
 The remaining 251 explicit rank premises are the 23 cones, 48 cubic seeds,
