@@ -132,7 +132,7 @@ private def originalCubic (data : Json) (group : String) (key : Json)
       frames := restricted.extract 0 (left+r) ++ general
       rows := rows.filter fun m => m &&& mask != 0
   counts a rows.size (frames.size*3*n) 2
-  let state := frames.foldl (fun s f => s.graph a.target n f false) (BinaryState.empty rows)
+  let state := binaryGraphRun rows 3 n frames.size frames false a.target
   checkThat (state.count == a.columns) "original cubic column census"
   return state.rank
 

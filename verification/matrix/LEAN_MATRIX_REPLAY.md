@@ -119,3 +119,35 @@ lake env lean tools/BinaryReplaySoundAudit.lean
 lake env lean tools/LeanMatrixReplayRegression.lean
 python verification/matrix/run_lean.py run --family direct --workers 4 --state verification/matrix/verification_state_lean/direct-recheck
 ```
+
+## End-to-end soundness for the ordinary cubic archive
+
+`binaryGraphRun_rank_le` proves the replacement-column loop sound
+once the selected columns are identified. It is shared by the direct
+and ordinary checks. `binaryCubicRun_rank_le` handles all replacements of
+three-row binary frames, including a prescribed projection onto a subset
+of exterior coordinates. `checkBinaryRows_embedding` supplies valid row
+labels even when the row list omits exterior coordinates.
+
+`checkOrdinaryArchive_sound` turns `checkOrdinaryArchive = true` into
+all 59 original ordinary cubic assertions, covering 30 lower and 29
+upper critical orders. It checks the fixed Lean frame literals and uses
+the same replacement and pivot routines as the JSON verifier. Run it
+from the repository root:
+
+```sh
+lake --wfail build checkOrdinaryBinaryArchive
+lake exe checkOrdinaryBinaryArchive
+```
+
+`extended_of_checked_binary_families` supplies the exact
+`ExtendedComputeOK` argument from the three Boolean acceptances
+(rectangles, direct binary, and ordinary cubic) and the remaining
+306 explicit rank propositions. The three accepted families cover
+81 assertions. Their acceptance equalities remain computational
+premises. The mixed cubic, cone, and seed coordinate bindings and
+the cyclic and nested executable soundness proofs remain open.
+
+The compiled ordinary checker accepted all 59 literal registry entries.
+The JSON runner also reproduced the small ordinary and mixed cubic
+regressions and rejected a dependent ordinary witness.

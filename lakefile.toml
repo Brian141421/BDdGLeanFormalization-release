@@ -19,3 +19,8 @@ srcDir = "tools"
 name = "leanMatrixReplay"
 root = "LeanMatrixReplay"
 srcDir = "tools"
+
+[[lean_exe]]
+name = "checkOrdinaryBinaryArchive"
+root = "CheckOrdinaryBinaryArchive"
+srcDir = "tools"

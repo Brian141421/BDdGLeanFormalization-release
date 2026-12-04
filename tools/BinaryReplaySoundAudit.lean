@@ -1,5 +1,6 @@
 import BDdGLeanFormalization.Rank.NumericalReplay.BinaryWedgeSound
 import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.BinaryDirectRegistry
+import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.BinaryOrdinary
 
 open BDD.NumericalReplay
 
@@ -38,3 +39,9 @@ open BDD.GeneralDegree.ArchivedMatrices
 #print axioms checkDirectArchive_sound
 #check gr5_11_order14_rank_of_checked_direct
 #print axioms gr5_11_order14_rank_of_checked_direct
+#check binaryGraphRun_rank_le
+#check binaryCubicRun_rank_le
+#check checkOrdinaryArchive_sound
+#print axioms binaryGraphRun_rank_le
+#print axioms binaryCubicRun_rank_le
+#print axioms checkOrdinaryArchive_sound

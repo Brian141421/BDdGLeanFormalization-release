@@ -67,15 +67,15 @@ private theorem increasingMasks_pairwise (xs : List Nat) (ok : increasingMasks x
       · exact ab
       · exact ab.trans (List.pairwise_cons.mp h |>.1 _ hc)
 
-/-- Validated packed rows label actual exterior coordinates. -/
-theorem checkBinaryRows_layout (rows : Array Nat) (n k : Nat)
-    (checked : checkBinaryRows rows n k (n.choose k) = true) :
+/-- Validated packed rows label actual exterior coordinates, even for row restrictions. -/
+theorem checkBinaryRows_embedding (rows : Array Nat) (n k expected : Nat)
+    (checked : checkBinaryRows rows n k expected = true) :
     Function.Injective (fun i : Fin rows.size => rows[i.val]!) ∧
-      ∃ label : Fin rows.size ≃ powersetCard (Fin n) k, ∀ i,
+      ∃ label : Fin rows.size ↪ powersetCard (Fin n) k, ∀ i,
         rows[i.val]! = exteriorMask (fun a => (powersetCard.ofFinEmbEquiv.symm (label i) a).val) := by
   simp only [checkBinaryRows, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq,
     Array.all_eq_true] at checked
-  obtain ⟨⟨hsize, increasing⟩, valid⟩ := checked
+  obtain ⟨⟨_, increasing⟩, valid⟩ := checked
   have distinct := (increasingMasks_pairwise rows.toList increasing).nodup
   have inj : Function.Injective (fun i : Fin rows.size => rows[i.val]!) := by
     intro i j eq
@@ -90,16 +90,29 @@ theorem checkBinaryRows_layout (rows : Array Nat) (n k : Nat)
   have code (i : Fin rows.size) :
       exteriorMask (fun a => (powersetCard.ofFinEmbEquiv.symm (label i) a).val) =
         rows[i.val]! := rowSet_mask (hr i).1 (hr i).2
+  have labelInj : Function.Injective label := by
+    intro i j eq
+    apply inj
+    change rows[i.val]! = rows[j.val]!
+    rw [← code i, ← code j, eq]
+  exact ⟨inj, ⟨⟨label,labelInj⟩, fun i => (code i).symm⟩⟩
+
+/-- At the full exterior dimension, the validated row labels give a bijection. -/
+theorem checkBinaryRows_layout (rows : Array Nat) (n k : Nat)
+    (checked : checkBinaryRows rows n k (n.choose k) = true) :
+    Function.Injective (fun i : Fin rows.size => rows[i.val]!) ∧
+      ∃ label : Fin rows.size ≃ powersetCard (Fin n) k, ∀ i,
+        rows[i.val]! = exteriorMask (fun a => (powersetCard.ofFinEmbEquiv.symm (label i) a).val) := by
+  obtain ⟨inj, label, mask⟩ := checkBinaryRows_embedding rows n k _ checked
+  have hsize : rows.size = n.choose k := by
+    simp only [checkBinaryRows, Bool.and_eq_true, beq_iff_eq] at checked
+    exact checked.1.1
   have bij : Function.Bijective label := by
     apply (Fintype.bijective_iff_injective_and_card label).mpr
-    refine ⟨?_, ?_⟩
-    · intro i j eq
-      apply inj
-      change rows[i.val]! = rows[j.val]!
-      rw [← code i, ← code j, eq]
-    · rw [Fintype.card_fin, ← Nat.card_eq_fintype_card, Set.powersetCard.card, Nat.card_fin]
-      exact hsize
-  exact ⟨inj, ⟨Equiv.ofBijective label bij, fun i => (code i).symm⟩⟩
+    refine ⟨label.injective, ?_⟩
+    rw [Fintype.card_fin, ← Nat.card_eq_fintype_card, Set.powersetCard.card, Nat.card_fin]
+    exact hsize
+  exact ⟨inj, ⟨Equiv.ofBijective label bij, mask⟩⟩
 
 /-- The arithmetic frame obtained by decoding the binary archive coordinates. -/
 def binaryFrames (q h r : Nat) (points : Array NumericalReplay.Frame) :
@@ -118,6 +131,75 @@ private theorem foldPreserves {α β : Type*} (xs : Array α) (step : β → α 
     intro h
     exact ih _ (h a (List.mem_cons_self ..) s hs) fun t ht => h t (List.mem_cons_of_mem _ ht)
 
+/-- Rank soundness for either replacement recipe, including a projection to
+any distinct row masks. The two span witnesses identify the relevant columns
+of the intended matrix in the packed row order. -/
+theorem binaryGraphRun_rank_le {C : Type*} [Fintype C]
+    (rows : Array Nat) (q n r : Nat) (points : Array NumericalReplay.Frame)
+    (adapted : Bool) (target : Nat) (A : Matrix (Fin rows.size) C (ZMod 2))
+    (distinct : Function.Injective (fun i : Fin rows.size => rows[i.val]!))
+    (axes : Fin rows.size → Fin (q+1) → Nat)
+    (injective : ∀ j, Function.Injective (axes j))
+    (mask : ∀ j, rows[j.val]! = exteriorMask (axes j))
+    (radial : adapted = true → ∀ t : Fin r, ∃ c, ∀ j, A j c =
+      (Matrix.of (fun (i a : Fin (q+1)) => bitValue ((points[t.val]!)[i.val]!.testBit (axes j a)))).det)
+    (replacement : ∀ (t : Fin r) (replaced : Fin (q+1)) (axis : Nat),
+      (if adapted then q+1 else 0) ≤ axis → axis < n → ∃ c, ∀ j, A j c =
+        (Matrix.of (fun (i a : Fin (q+1)) => if i = replaced then bitValue (decide (axis = axes j a))
+          else bitValue ((points[t.val]!)[i.val]!.testBit (axes j a)))).det) :
+    (binaryGraphRun rows (q+1) n r points adapted target).rank ≤ A.rank := by
+  let S := Submodule.span (ZMod 2) (Set.range A.col)
+  let OK (s : BinaryState) := s.SoundAt S ∧ s.indices = (BinaryState.empty rows).indices
+  have initialized : OK (BinaryState.empty rows) := ⟨BinaryState.empty_soundAt rows S, rfl⟩
+  have advance (s : BinaryState) (hs : OK s) (terms : Array Nat) (axis : Option Nat)
+      (column : ∃ c, decodeBinary rows.size (s.packColumn terms axis) = A.col c) :
+      OK (s.push target terms axis) := by
+    refine ⟨BinaryState.push_sound hs.1 _ _ _ ?_, by simpa using hs.2⟩
+    intro _
+    refine ⟨s.packColumn_lt_of_layout rows terms hs.2 hs.1.size_eq axis, ?_⟩
+    obtain ⟨c, eq⟩ := column
+    exact eq ▸ Submodule.subset_span ⟨c, rfl⟩
+  have each (t : Fin r) (s : BinaryState) (hs : OK s) :
+      OK (s.graph target n
+        (Array.ofFn (n := q+1) (fun i => (points[t.val]!)[i.val]!)) adapted) := by
+    let v (i : Fin (q+1)) := (points[t.val]!)[i.val]!
+    let frame := Array.ofFn v
+    have start : OK (if adapted then s.push target (binaryWedge frame) else s) := by
+      split
+      · rename_i h
+        obtain ⟨c, hc⟩ := radial h t
+        apply advance s hs
+        refine ⟨c, ?_⟩
+        funext j
+        exact (pack_radial_det s rows hs.2 hs.1.size_eq distinct j v
+          (axes j) (injective j) (mask j)).trans (hc j).symm
+      · exact hs
+    simp only [BinaryState.graph, Array.size_ofFn]
+    apply foldPreserves _ _ OK _ start
+    intro i hi state stateOK
+    let replaced : Fin (q+1) := ⟨i, by simpa using hi⟩
+    split
+    · exact ⟨⟨stateOK.1.size_eq, stateOK.1.rank_eq, stateOK.1.valid⟩, stateOK.2⟩
+    · apply foldPreserves _ _ OK _ stateOK
+      intro axis ha current currentOK
+      have bounds : (if adapted then q+1 else 0) ≤ axis ∧
+          axis < (if adapted then q+1 else 0) + (n-(if adapted then q+1 else 0)) := by
+        simpa [Array.mem_range'_1] using ha
+      obtain ⟨c, hc⟩ := replacement t replaced axis bounds.1 (by omega)
+      apply advance current currentOK
+      refine ⟨c, ?_⟩
+      funext j
+      exact (pack_replacement_det current rows currentOK.2 currentOK.1.size_eq distinct j
+        v (axes j) axis replaced (injective j) (mask j)).trans (hc j).symm
+  have result : OK ((Array.range r).foldl (fun s i =>
+    s.graph target n (Array.ofFn (n := q+1) (fun j => (points[i]!)[j.val]!)) adapted)
+      (BinaryState.empty rows)) := by
+    apply foldPreserves _ _ OK _ initialized
+    intro t ht s hs
+    exact each ⟨t, by simpa using ht⟩ s hs
+  rw [Matrix.rank_eq_finrank_span_cols]
+  exact result.1.rank_le
+
 /-- Soundness of the direct binary executable on the graph matrix of its typed input. -/
 theorem directRank_sound (rows : Array Nat) (q h r : Nat)
     (points : Array NumericalReplay.Frame)
@@ -125,76 +207,34 @@ theorem directRank_sound (rows : Array Nat) (q h r : Nat)
     directRank rows (q+1) (q+1+h) r points ≤ (graphMatrix (binaryFrames q h r points)).rank := by
   obtain ⟨distinct, label, mask⟩ := checkBinaryRows_layout rows _ _ checked
   let A := (graphMatrix (binaryFrames q h r points)).submatrix label id
-  let S := Submodule.span (ZMod 2) (Set.range A.col)
-  let OK (s : BinaryState) := s.SoundAt S ∧ s.indices = (BinaryState.empty rows).indices
-  have initialized : OK (BinaryState.empty rows) := ⟨BinaryState.empty_soundAt rows S, rfl⟩
-  have advance (s : BinaryState) (hs : OK s) (terms : Array Nat) (axis : Option Nat)
-      (column : s.rank < rows.size → ∃ c, decodeBinary rows.size (s.packColumn terms axis) = A.col c) :
-      OK (s.push rows.size terms axis) := by
-    refine ⟨BinaryState.push_sound hs.1 _ _ _ ?_, by simpa using hs.2⟩
-    intro low
-    refine ⟨s.packColumn_lt_of_layout rows terms hs.2 hs.1.size_eq axis, ?_⟩
-    obtain ⟨c, eq⟩ := column low
-    exact eq ▸ Submodule.subset_span ⟨c, rfl⟩
-  have each (t : Fin r) (s : BinaryState) (hs : OK s) :
-      OK (s.graph rows.size (q+1+h)
-        (Array.ofFn (n := q+1) (fun i => (points[t.val]!)[i.val]!)) true) := by
-    let v (i : Fin (q+1)) := (points[t.val]!)[i.val]!
-    let frame := Array.ofFn v
-    have radial : OK (s.push rows.size (binaryWedge frame)) := by
-      apply advance s hs
-      intro _
-      refine ⟨(t, .inl ()), ?_⟩
-      funext j
-      let axes (a : Fin (q+1)) := (powersetCard.ofFinEmbEquiv.symm (label j) a).val
-      have inj : Function.Injective axes := fun _ _ e =>
-        (powersetCard.ofFinEmbEquiv.symm (label j)).injective (Fin.ext e)
-      exact pack_radial_det s rows hs.2 hs.1.size_eq distinct j v axes inj (mask j)
-    simp only [BinaryState.graph, Array.size_ofFn, ite_true]
-    apply foldPreserves _ _ OK _ radial
-    intro i hi state stateOK
-    have hi' : i < q+1 := by simpa using hi
-    let replaced : Fin (q+1) := ⟨i, hi'⟩
-    split
-    · exact ⟨⟨stateOK.1.size_eq, stateOK.1.rank_eq, stateOK.1.valid⟩, stateOK.2⟩
-    · apply foldPreserves _ _ OK _ stateOK
-      intro axis ha current currentOK
-      have ha' : q+1 ≤ axis ∧ axis < q+1+h := by
-        simpa [Array.mem_range'_1] using ha
-      let jaxis : Fin h := ⟨axis-(q+1), by omega⟩
-      have eqaxis : (jaxis.natAdd (q+1)).val = axis := by
-        change q+1 + (axis-(q+1)) = axis
-        omega
-      apply advance current currentOK
-      intro _
-      refine ⟨(t, .inr (replaced,jaxis)), ?_⟩
-      funext j
-      let axes (a : Fin (q+1)) := (powersetCard.ofFinEmbEquiv.symm (label j) a).val
-      have inj : Function.Injective axes := fun _ _ e =>
-        (powersetCard.ofFinEmbEquiv.symm (label j)).injective (Fin.ext e)
-      rw [decodeBinary, pack_replacement_det current rows currentOK.2 currentOK.1.size_eq
-        distinct j v axes axis replaced inj (mask j)]
-      change _ = (graphMatrix (binaryFrames q h r points)) (label j) (t, .inr (replaced,jaxis))
-      simp only [graphMatrix, Matrix.of_apply, frameMatrix, binaryFrames]
-      congr 1
-      ext i a
-      by_cases ii : i = replaced
-      · simp only [Matrix.of_apply, ii, ite_true, bitValue, decide_eq_true_eq]
-        rw [← eqaxis]
-        have e : ((jaxis.natAdd (q+1)).val = axes a) ↔
-            powersetCard.ofFinEmbEquiv.symm (label j) a = jaxis.natAdd (q+1) :=
-          ⟨fun h => Fin.ext h.symm, fun h => (congrArg Fin.val h).symm⟩
-        simp only [e]
-      · simp [ii, axes, v]
-  have result : OK ((Array.range r).foldl (fun s i =>
-    s.graph rows.size (q+1+h) (Array.ofFn (n := q+1) (fun j => (points[i]!)[j.val]!)) true)
-      (BinaryState.empty rows)) := by
-    apply foldPreserves _ _ OK _ initialized
-    intro t ht s hs
-    exact each ⟨t, by simpa using ht⟩ s hs
-  exact result.1.rank_le.trans (by
-    rw [← Matrix.rank_eq_finrank_span_cols]
-    exact Matrix.rank_submatrix_le _ _ _)
+  let axes (j : Fin rows.size) (a : Fin (q+1)) :=
+    (powersetCard.ofFinEmbEquiv.symm (label j) a).val
+  have inj (j : Fin rows.size) : Function.Injective (axes j) := fun _ _ e =>
+    (powersetCard.ofFinEmbEquiv.symm (label j)).injective (Fin.ext e)
+  refine (binaryGraphRun_rank_le rows q (q+1+h) r points true rows.size A
+    distinct axes inj mask ?_ ?_).trans (Matrix.rank_submatrix_le _ _ _)
+  · intro _ t
+    exact ⟨(t,.inl ()), fun _ => rfl⟩
+  · intro t replaced axis low high
+    have lower : q+1 ≤ axis := low
+    let jaxis : Fin h := ⟨axis-(q+1), by omega⟩
+    have eqaxis : (jaxis.natAdd (q+1)).val = axis := by
+      change q+1 + (axis-(q+1)) = axis
+      omega
+    refine ⟨(t, .inr (replaced,jaxis)), ?_⟩
+    intro j
+    change (graphMatrix (binaryFrames q h r points)) (label j) (t, .inr (replaced,jaxis)) = _
+    simp only [graphMatrix, Matrix.of_apply, frameMatrix, binaryFrames]
+    congr 1
+    ext i a
+    by_cases ii : i = replaced
+    · simp only [Matrix.of_apply, ii, ite_true, bitValue, decide_eq_true_eq]
+      rw [← eqaxis]
+      have e : ((jaxis.natAdd (q+1)).val = axes j a) ↔
+          powersetCard.ofFinEmbEquiv.symm (label j) a = jaxis.natAdd (q+1) :=
+        ⟨fun h => Fin.ext h.symm, fun h => (congrArg Fin.val h).symm⟩
+      simp only [e]
+    · simp [ii, axes]
 
 end
 end BDD.GeneralDegree.ArchivedMatrices

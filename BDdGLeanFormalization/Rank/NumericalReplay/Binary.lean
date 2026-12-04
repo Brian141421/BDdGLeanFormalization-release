@@ -129,11 +129,16 @@ def checkBinaryRows (rows : Array Nat) (n k expected : Nat) : Bool :=
   rows.size == expected && increasingMasks rows.toList &&
     rows.all (fun m => m < 2 ^ n && ((List.finRange n).countP (fun i => m.testBit i.val) == k))
 
+/-- Run full or adapted replacement columns through the same packed elimination. -/
+def binaryGraphRun (rows : Array Nat) (k n r : Nat) (points : Array Frame)
+    (adapted : Bool) (target : Nat) : BinaryState :=
+  (Array.range r).foldl (fun s i =>
+    s.graph target n (Array.ofFn (n := k) (fun j => points[i]![j.val]!)) adapted)
+      (BinaryState.empty rows)
+
 /-- Compute the pivot count for a fixed prefix of binary graph frames. -/
 def directRank (rows : Array Nat) (k n r : Nat) (points : Array Frame) : Nat :=
-  ((Array.range r).foldl (fun s i =>
-    s.graph rows.size n (Array.ofFn (n := k) (fun j => points[i]![j.val]!)) true)
-      (BinaryState.empty rows)).rank
+  (binaryGraphRun rows k n r points true rows.size).rank
 
 def BinaryState.cone (s : BinaryState) (target n : Nat) (frame : Frame)
     (paired : Bool) : BinaryState := Id.run do

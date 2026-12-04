@@ -3,6 +3,7 @@ module
 public import BDdGLeanFormalization.GeneralDegree.CubicAlternative.QuarticMarkedPilot
 public import BDdGLeanFormalization.Rank.Elimination
 public import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.BinaryDirectRegistry
+public import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.BinaryOrdinary
 
 /-! # Verified numerical checker integration -/
 
@@ -148,6 +149,31 @@ theorem classification_of_checked_rectangles_and_direct (K : Type*) [Field K] [C
   classification_of_checked_final_archive K
     (extended_of_checked_rectangles_and_direct rectangles direct original archived seeds)
     replay k d r hk hd
+
+/-- The original rank assertions left after checking the rectangles and ordinary cubics. -/
+def remainingOriginalAfterOrdinary : Prop :=
+  ∀ key : BDD.Computations.ComputationKey,
+    (match key with
+    | .inl .rectangleFour | .inl .rectangleFive
+    | .inl (.ordinaryLower _) | .inl (.ordinaryUpper _) => False
+    | _ => True) → BDD.Computations.rankOK key
+
+/-- Assemble the numerical boundary from 81 checked assertions and 306 explicit rank premises. -/
+theorem extended_of_checked_binary_families
+    (rectangles : checkCubicRectangles = true)
+    (direct : ArchivedMatrices.checkDirectArchive = true)
+    (ordinary : BDD.NumericalReplay.checkOrdinaryArchive = true)
+    (original : remainingOriginalAfterOrdinary) (archived : remainingArchived)
+    (seeds : SeedsOK finishingSeedIds) : ExtendedComputeOK := by
+  apply extended_of_checked_rectangles_and_direct rectangles direct _ archived seeds
+  intro key pending
+  rcases key with key | key
+  · cases key with
+    | rectangleFour | rectangleFive => exact False.elim pending
+    | ordinaryLower i => exact ArchivedMatrices.checkOrdinaryArchive_sound ordinary (.ordinaryLower i) rfl
+    | ordinaryUpper i => exact ArchivedMatrices.checkOrdinaryArchive_sound ordinary (.ordinaryUpper i) rfl
+    | _ => exact original _ trivial
+  · exact original _ trivial
 
 end
 end BDD.GeneralDegree.MatrixCheckIntegration
