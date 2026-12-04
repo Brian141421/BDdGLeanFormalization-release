@@ -106,7 +106,7 @@ def cyclic (input : CyclicInput) (orders : Array Nat) : IO (Nat × Array Nat) :=
     let rows := rowBlocks[i]!
     let mut block := PrimeState.empty rows.size p
     for cofs in seedCof do
-      for col in tangent e rows p k n cofs do block := block.insert col
+      block := block.insertAll (tangent e rows p k n cofs)
     orbitRank := orbitRank+block.rank
     let kept := block.keep
     if !kept.isEmpty then

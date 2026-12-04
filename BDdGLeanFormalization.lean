@@ -121,6 +121,7 @@ public import BDdGLeanFormalization.Rank.Examples
 public import BDdGLeanFormalization.Rank.GraphCertificate
 public import BDdGLeanFormalization.Rank.NumericalReplay.BinarySound
 public import BDdGLeanFormalization.Rank.NumericalReplay.BinaryWedgeSound
+public import BDdGLeanFormalization.Rank.NumericalReplay.PrimeQuotientSound
 public import BDdGLeanFormalization.Rank.TriangularCertificate
 public import BDdGLeanFormalization.Stabilizer
 public import BDdGLeanFormalization.TangentCoordinates

@@ -234,3 +234,36 @@ is an explicit premise.
 `extended_of_checked_binary_and_rectangles` combines the six checker
 acceptances to supply 207 of the 387 rank inequalities. The 59 cyclic and
 121 nested rank propositions remain explicit.
+
+## Soundness of the dense prime-field backend
+
+The cyclic verifier uses `PrimeState.insert` and `PrimeState.project` over
+prime fields. `powMod_cast` identifies its exponentiation with field powers.
+`reduce_clear` identifies both word-width paths with the same linear clearing
+step. The arithmetic proof bounds the intermediate products before reducing
+them modulo the prime.
+
+`primeRank_le` proves that the pivot count is a lower bound for the rank
+of any canonical input matrix over `ZMod p`, for prime `p < 2^32`.
+`PrimeState.project_decode` identifies the compiled residual coordinates
+with a linear map whose kernel is exactly the stored pivot span, by
+`PrimeState.quotientMap_ker`. `PrimeState.rank_add_project_le` proves the
+combined lower bound when further columns are eliminated in those coordinates.
+
+The kernel regressions cover wide-word arithmetic and exact quotient
+coordinates over F₃₁₁. Compiled smoke tests reproduced both rectangular
+ranks and both orders of the cyclic Gr(4,13) witness. To reproduce them
+from the repository root, use the following commands.
+
+```sh
+lake --wfail build leanMatrixReplay
+lake env lean tools/LeanMatrixReplayRegression.lean
+lake env lean tools/PrimeReplaySoundAudit.lean
+python verification/matrix/run_lean.py run --id cubic_rectangular-4 --id cubic_rectangular-5 --id cyclic_gr4_13
+```
+
+The theorem boundary still contains 59 cyclic and 121 nested rank
+propositions. For the cyclic family, the outstanding connection is from
+the stored orbit and frame literals to the actual determinant columns,
+their character blocks, and the concatenation of the projected columns.
+The packed F₃ nested engine has a separate representation.
