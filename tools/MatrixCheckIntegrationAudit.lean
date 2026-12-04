@@ -23,3 +23,10 @@ def main : IO Unit := do
 #print axioms extended_of_checked_binary_families
 #check extended_of_checked_cubic_and_direct
 #print axioms extended_of_checked_cubic_and_direct
+
+#check BDD.GeneralDegree.ArchivedMatrices.coneCheck_sound
+#print axioms BDD.GeneralDegree.ArchivedMatrices.coneCheck_sound
+#check BDD.GeneralDegree.ArchivedMatrices.checkConeArchive_sound
+#print axioms BDD.GeneralDegree.ArchivedMatrices.checkConeArchive_sound
+#check BDD.GeneralDegree.MatrixCheckIntegration.extended_of_checked_cones_and_cubic_and_direct
+#print axioms BDD.GeneralDegree.MatrixCheckIntegration.extended_of_checked_cones_and_cubic_and_direct

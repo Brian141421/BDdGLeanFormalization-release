@@ -150,19 +150,21 @@ def binaryGraphRun (rows : Array Nat) (k n r : Nat) (points : Array Frame)
 def directRank (rows : Array Nat) (k n r : Nat) (points : Array Frame) : Nat :=
   (binaryGraphRun rows k n r points true rows.size).rank
 
+/-- Append each coordinate axis outside the identity chart to a cofactor. -/
+def BinaryState.coneAxes (s : BinaryState) (target start n : Nat)
+    (cofactor : Frame) : BinaryState :=
+  let terms := if s.rank < target then binaryWedge cofactor else #[]
+  (Array.range' start (n-start)).foldl (fun state j => state.push target terms (some j)) s
+
 def BinaryState.cone (s : BinaryState) (target n : Nat) (frame : Frame)
-    (paired : Bool) : BinaryState := Id.run do
+    (paired : Bool) : BinaryState :=
   let k := frame.size
-  let mut s := s
   if paired then
-    s := s.push target (binaryWedge frame)
-    for i in [k-2:k] do
-      let cofactor := if s.rank < target then binaryWedge (without frame i) else #[]
-      for j in [k:n] do s := s.push target cofactor (some j)
+    (Array.range' (k-2) (k-(k-2))).foldl
+      (fun state i => state.coneAxes target k n (without frame i))
+      (s.push target (binaryWedge frame))
   else
-    let terms := if s.rank < target then binaryWedge frame else #[]
-    for j in [k:n] do s := s.push target terms (some j)
-  return s
+    s.coneAxes target k n frame
 
 def BinaryState.cubicSeed (s : BinaryState) (target n : Nat) (tag : String) (frame : Frame) :
     BinaryState :=

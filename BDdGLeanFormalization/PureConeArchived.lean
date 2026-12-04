@@ -17,10 +17,6 @@ namespace PureCone.Archived
 
 @[expose] public section
 
-def openStates : List (ℕ × ℕ) :=
-  ([6,7,8,9,10,11,12,13,14,15,16,17,18,20,24,26,28,32,34,36,40].map
-    (fun h => (4,h))) ++ [(5,5),(6,3)]
-
 abbrev OpenConeKey := {k : ℕ × ℕ // k ∈ openStates}
 
 theorem witnessStates_eq : witnessStates = [(4,3),(4,4),(4,5)] ++ openStates := rfl
@@ -35,12 +31,6 @@ def degree (key : OpenConeKey) := key.val.1-3
 def height (key : OpenConeKey) := key.val.2
 def ambient (key : OpenConeKey) := degree key+3+height key-1
 def target (key : OpenConeKey) := projectedBudget key.val.1 key.val.2
-
-def ordinaryData (q h : ℕ) : Array (Array ℕ) :=
-  ((packed q h).filter fun x => !x.1).map Prod.snd
-
-def pairedData (q h : ℕ) : Array (Array ℕ) :=
-  ((packed q h).filter Prod.fst).map Prod.snd
 
 abbrev ordinaryBlocks (key : OpenConeKey) := ordinaryData key.val.1 key.val.2
 abbrev pairedBlocks (key : OpenConeKey) := pairedData key.val.1 key.val.2

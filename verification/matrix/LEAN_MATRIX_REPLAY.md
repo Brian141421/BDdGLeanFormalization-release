@@ -181,5 +181,33 @@ archive Boolean.
 
 With `extended_of_checked_cubic_and_direct`, compiled acceptance Booleans can
 supply all 116 original cubic assertions and the 20 direct archived assertions.
-The remaining 251 explicit rank premises are the 23 cones, 48 cubic seeds,
+At that stage, the 251 explicit rank premises were the 23 cones, 48 cubic seeds,
 59 cyclic cases, and 121 nested cases.
+
+## Soundness for the pure-cone archive
+
+`checkConeArchive_sound` turns `checkConeArchive = true` into
+`PureCone.Archived.FiniteMatrixRanks`, the 23 auxiliary pure-cone rank premises.
+The checker reads the literal binary frames from `PureConeArchivedData.lean`.
+The proof identifies the ordinary columns, the shared column of each paired
+frame, and the coordinate extensions of both sides with their determinant
+columns in `auxMatrix`. Both sides use the same packed eliminator.
+
+```sh
+lake --wfail build checkConeBinaryArchive
+lake exe checkConeBinaryArchive
+```
+
+For a single witness, pass its degree and height, for example
+`lake exe checkConeBinaryArchive 6 3`. The archive executable evaluates the
+exact Boolean from the soundness theorem. Its acceptance is a compiled Lean
+result. The soundness proof is checked by the Lean kernel.
+
+The compiled archive run accepted all 23 witnesses. The JSON verifier also
+passed the `(4, 6)` and `(6, 3)` regressions. Replacing the `(6, 3)` frames by
+repeated frames of the same type preserved the chart and column census, and
+the verifier rejected the reported bound of 11 against the target of 47.
+
+`extended_of_checked_cones_and_cubic_and_direct` now supplies 159 of the
+387 inequalities from five acceptance Booleans. The 228 explicit rank
+premises are 48 cubic seeds, 59 cyclic cases, and 121 nested cases.

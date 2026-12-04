@@ -4,6 +4,7 @@ public import BDdGLeanFormalization.GeneralDegree.CubicAlternative.QuarticMarked
 public import BDdGLeanFormalization.Rank.Elimination
 public import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.BinaryDirectRegistry
 public import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.BinaryMixed
+public import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.BinaryConeSound
 
 /-! # Verified numerical checker integration -/
 
@@ -192,6 +193,19 @@ theorem extended_of_checked_cubic_and_direct
     | mixed i e => exact ArchivedMatrices.checkMixedArchive_sound mixed (.mixed i e) rfl
     | _ => exact False.elim pending
   · exact cones key
+
+/-- The four binary families and two rectangles supply 159 of the 387 rank
+inequalities. The archived cyclic and nested cases and the cubic seeds remain. -/
+theorem extended_of_checked_cones_and_cubic_and_direct
+    (rectangles : checkCubicRectangles = true)
+    (direct : ArchivedMatrices.checkDirectArchive = true)
+    (ordinary : BDD.NumericalReplay.checkOrdinaryArchive = true)
+    (mixed : ArchivedMatrices.checkMixedArchive = true)
+    (cones : ArchivedMatrices.checkConeArchive = true)
+    (archived : remainingArchived) (seeds : SeedsOK finishingSeedIds) : ExtendedComputeOK :=
+  extended_of_checked_cubic_and_direct rectangles direct ordinary mixed
+    (ArchivedMatrices.checkConeArchive_sound cones) archived seeds
+
 
 end
 end BDD.GeneralDegree.MatrixCheckIntegration

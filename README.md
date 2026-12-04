@@ -76,10 +76,10 @@ Look for `Compiled Lean rank coverage 387/387`. The report is saved to
 `verification/matrix/verification_state_lean/report.json`. To resume an
 interrupted run, reuse the same executable and state directory. Python binds
 the inputs to the registry and schedules the jobs. Lean constructs the
-matrices and computes their ranks. Lean proves end-to-end soundness for
-the 20 direct binary, 59 ordinary cubic, and 55 mixed cubic checks on the literal registry.
-The exact acceptance commands and the remaining soundness obligations
-are documented in the verifier guide.
+matrices and computes rank lower bounds. Separate Boolean checks on the
+literal Lean registry have soundness proofs for 159 inequalities, including
+all 23 auxiliary pure-cone checks. The verifier guide lists the exact
+acceptance commands and remaining soundness obligations.
 [Lean verifier guide](verification/matrix/LEAN_MATRIX_REPLAY.md)
 
 #### Faster alternative: Python/C++ verifier

@@ -1450,5 +1450,15 @@ def packed : Nat → Nat → Array (Bool × Array Nat)
   | 6, 3 => packed_6_3
   | _, _ => #[]
 
+def openStates : List (Nat × Nat) :=
+  ([6,7,8,9,10,11,12,13,14,15,16,17,18,20,24,26,28,32,34,36,40].map
+    (fun h => (4,h))) ++ [(5,5),(6,3)]
+
+def ordinaryData (q h : Nat) : Array (Array Nat) :=
+  ((packed q h).filter fun x => !x.1).map Prod.snd
+
+def pairedData (q h : Nat) : Array (Array Nat) :=
+  ((packed q h).filter Prod.fst).map Prod.snd
+
 end
 end PureCone.Archived
