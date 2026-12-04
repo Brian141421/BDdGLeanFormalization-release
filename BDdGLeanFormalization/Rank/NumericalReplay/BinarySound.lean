@@ -3,6 +3,8 @@ module
 public import BDdGLeanFormalization.Rank.NumericalReplay.Binary
 public import BDdGLeanFormalization.Rank.BinaryChunks
 import Mathlib.LinearAlgebra.Matrix.Block
+import Std.Data.HashMap.Lemmas
+import Std.Data.HashSet.Lemmas
 
 namespace BDD.NumericalReplay
 
@@ -15,6 +17,22 @@ theorem decodeBinary_xor (n x y : Nat) :
   funext i
   exact (congrArg bitValue (Nat.testBit_xor x y i.val)).trans
     (bitValue_xor _ _)
+
+/-- Updating the wedge support adds one to the coefficient of the selected mask over F₂. -/
+theorem toggleMask_contains (support : Std.HashSet Nat) (mask key : Nat) :
+    (toggleMask support mask).contains key = (support.contains key ^^ (mask == key)) := by
+  by_cases equal : mask = key
+  · subst key
+    cases hm : support.contains mask <;>
+      simp [toggleMask, hm]
+  · have hb : (mask == key) = false := by simpa using equal
+    cases hm : support.contains mask <;> simp [toggleMask, hm, hb]
+
+/-- The extension loop starts from exactly the available axes of the new vector. -/
+theorem wedge_available_axis (vector term j : Nat) :
+    (vector ^^^ (vector &&& term)).testBit j = (vector.testBit j && !term.testBit j) := by
+  rw [Nat.testBit_xor, Nat.testBit_and]
+  cases vector.testBit j <;> cases term.testBit j <;> rfl
 
 /-- Assembling machine words preserves every bit at its little-endian index. -/
 theorem assembleWords_testBit (words : Array UInt64) (i : Nat) :
@@ -36,6 +54,208 @@ theorem assembleWords_testBit (words : Array UInt64) (i : Nat) :
       simp only [decide_eq_true high, Bool.true_and, Nat.testBit_lt_two_pow
         (w.toNat_lt.trans_le (Nat.pow_le_pow_right (by decide : 0 < 2) high)), Bool.false_or,
         ih (i - 64), div, List.getElem?_cons_succ, mod]
+
+/-- The runtime limb update sets exactly the requested bit when its limb exists. -/
+theorem markPackedBit_testBit (words : Array UInt64) (i j : Nat) :
+    (assembleWords (markPackedBit words i)).testBit j =
+      ((assembleWords words).testBit j || decide (i = j ∧ i / 64 < words.size)) := by
+  rw [assembleWords_testBit, assembleWords_testBit, markPackedBit, Array.getElem?_modify]
+  by_cases same : i / 64 = j / 64
+  · rw [ite_eq_left same]
+    by_cases inBounds : j / 64 < words.size
+    · rw [getElem?_pos words _ inBounds]
+      have cast : (i % 64).toUInt64.toNat = i % 64 :=
+        UInt64.toNat_ofNat_of_lt' (by change i % 64 < 2 ^ 64; omega)
+      have he : (i % 64 = j % 64) ↔ (i = j ∧ i / 64 < words.size) := by omega
+      simp only [Option.map_some, Option.getD_some, UInt64.toNat_or, UInt64.toNat_shiftLeft,
+        UInt64.toNat_one, cast, Nat.mod_mod, Nat.testBit_or, Nat.testBit_mod_two_pow,
+        decide_eq_true (Nat.mod_lt j (by decide : 0 < 64)), Bool.true_and,
+        Nat.shiftLeft_eq, Nat.one_mul, Nat.testBit_two_pow, he]
+    · have hnot : ¬ (i = j ∧ i / 64 < words.size) := by omega
+      have empty : words[j / 64]? = none := getElem?_neg _ _ inBounds
+      simp [empty, hnot]
+  · have hnot : i ≠ j := by intro h; exact same (congrArg (· / 64) h)
+    simp [same, hnot]
+
+/-- The runtime packing sets a bit precisely when a supplied term resolves
+to that coordinate and its limb is allocated. -/
+theorem BinaryState.packColumn_testBit (s : BinaryState) (terms : Array Nat)
+    (axis : Option Nat) (j : Nat) :
+    (s.packColumn terms axis).testBit j = true ↔
+      (∃ t ∈ terms.toList, s.coordinateIndex axis t = some j) ∧
+        j / 64 < (s.pivots.size + 63) / 64 := by
+  let step (words : Array UInt64) (term : Nat) :=
+    match s.coordinateIndex axis term with
+    | none => words
+    | some i => markPackedBit words i
+  have fold (ts : List Nat) (words : Array UInt64) :
+      (assembleWords (ts.foldl step words)).testBit j = true ↔
+        (assembleWords words).testBit j = true ∨
+          (∃ t ∈ ts, s.coordinateIndex axis t = some j) ∧ j / 64 < words.size := by
+    induction ts generalizing words with
+    | nil => simp
+    | cons t ts ih =>
+      rw [List.foldl_cons, ih]
+      cases hi : s.coordinateIndex axis t with
+      | none =>
+        simp [step, hi]
+      | some i =>
+        have size : (markPackedBit words i).size = words.size := Array.size_modify
+        simp only [step, hi, markPackedBit_testBit, Bool.or_eq_true, decide_eq_true_eq,
+          size, List.mem_cons, exists_eq_or_imp,
+          Option.some.injEq]
+        constructor
+        · rintro ((h | ⟨rfl, h⟩) | ⟨h, hb⟩)
+          · exact Or.inl h
+          · exact Or.inr ⟨Or.inl rfl, h⟩
+          · exact Or.inr ⟨Or.inr h, hb⟩
+        · rintro (h | ⟨(rfl | h), hb⟩)
+          · exact Or.inl (Or.inl h)
+          · exact Or.inl (Or.inr ⟨rfl, hb⟩)
+          · exact Or.inr ⟨h, hb⟩
+  rw [BinaryState.packColumn, ← Array.foldl_toList]
+  change (assembleWords (terms.toList.foldl step _)).testBit j = true ↔ _
+  rw [fold, assembleWords_testBit]
+  by_cases hj : j / 64 < (s.pivots.size + 63) / 64 <;>
+    simp [hj]
+
+/-- Row lookups in range ensure the packed column has zero padding. -/
+theorem BinaryState.packColumn_lt (s : BinaryState) (terms : Array Nat) (axis : Option Nat)
+    (inRange : ∀ t ∈ terms.toList, ∀ j, s.coordinateIndex axis t = some j → j < s.pivots.size) :
+    s.packColumn terms axis < 2 ^ s.pivots.size := by
+  apply Nat.lt_pow_two_of_testBit
+  intro j hj
+  cases h : (s.packColumn terms axis).testBit j with
+  | false => rfl
+  | true =>
+    obtain ⟨⟨t, ht, lookup⟩, _⟩ := (s.packColumn_testBit terms axis j).mp h
+    exact (Nat.not_lt_of_ge hj (inRange t ht j lookup)).elim
+
+/-- A successful lookup in the runtime table names a row carrying the requested mask. -/
+theorem BinaryState.empty_lookup_sound (rows : Array Nat) {mask j : Nat}
+    (h : (BinaryState.empty rows).indices[mask]? = some j) :
+    j < rows.size ∧ rows[j]! = mask := by
+  let step (table : Std.HashMap Nat Nat) (i : Nat) := table.insert rows[i]! i
+  have fold (is : List Nat) (table : Std.HashMap Nat Nat) :
+      (is.foldl step table)[mask]? = some j →
+        table[mask]? = some j ∨ (j ∈ is ∧ rows[j]! = mask) := by
+    induction is generalizing table with
+    | nil => simp
+    | cons i is ih =>
+      intro lookup
+      rcases ih (step table i) lookup with hit | ⟨hi, hm⟩
+      · change (table.insert rows[i]! i)[mask]? = some j at hit
+        simp only [Std.HashMap.getElem?_insert, beq_iff_eq] at hit
+        split at hit
+        · have e := Option.some.inj hit
+          subst i
+          exact Or.inr ⟨List.mem_cons_self .., by assumption⟩
+        · exact Or.inl hit
+      · exact Or.inr ⟨List.mem_cons_of_mem _ hi, hm⟩
+  simp only [BinaryState.empty, ← Array.foldl_toList, Array.toList_range] at h
+  have hit := fold (List.range rows.size) (Std.HashMap.emptyWithCapacity rows.size) h
+  simpa only [Std.HashMap.getElem?_emptyWithCapacity, reduceCtorEq, false_or, List.mem_range] using hit
+
+/-- With distinct row masks, the table is also complete for each row in the array. -/
+theorem BinaryState.empty_lookup_complete (rows : Array Nat)
+    (injective : Function.Injective (fun i : Fin rows.size => rows[i.val]!))
+    (j : Fin rows.size) :
+    (BinaryState.empty rows).indices[rows[j.val]!]? = some j.val := by
+  let step (table : Std.HashMap Nat Nat) (i : Nat) := table.insert rows[i]! i
+  have fold (is : List Nat) (table : Std.HashMap Nat Nat)
+      (bounds : ∀ i ∈ is, i < rows.size)
+      (present : j.val ∈ is ∨ table[rows[j.val]!]? = some j.val) :
+      (is.foldl step table)[rows[j.val]!]? = some j.val := by
+    induction is generalizing table with
+    | nil => simpa using present
+    | cons i is ih =>
+      apply ih (step table i) (fun k hk => bounds k (List.mem_cons_of_mem _ hk))
+      rcases present with hj | saved
+      · rcases List.mem_cons.mp hj with equal | hm
+        · right
+          subst i
+          exact Std.HashMap.getElem?_insert_self
+        · exact Or.inl hm
+      · right
+        change (table.insert rows[i]! i)[rows[j.val]!]? = _
+        simp only [Std.HashMap.getElem?_insert, beq_iff_eq]
+        split
+        · rename_i h
+          have e : (⟨i, bounds i (List.mem_cons_self ..)⟩ : Fin rows.size) = j := injective h
+          exact congrArg (fun k : Fin rows.size => some k.val) e
+        · exact saved
+  simp only [BinaryState.empty, ← Array.foldl_toList, Array.toList_range]
+  exact fold _ _ (fun _ hi => List.mem_range.mp hi) (Or.inl (List.mem_range.mpr j.isLt))
+
+/-- The selected-coordinate packing is exactly the projection onto the
+supplied row enumeration. With no appended axis, a term is copied as is.
+With an axis, terms containing it vanish and the others acquire that bit. -/
+theorem BinaryState.packColumn_entry (s : BinaryState) (rows terms : Array Nat)
+    (indices_eq : s.indices = (BinaryState.empty rows).indices)
+    (size_eq : s.pivots.size = rows.size)
+    (distinct : Function.Injective (fun i : Fin rows.size => rows[i.val]!))
+    (axis : Option Nat) (j : Fin rows.size) :
+    (s.packColumn terms axis).testBit j.val = true ↔
+      ∃ t ∈ terms.toList, match axis with
+      | none => t = rows[j.val]!
+      | some a => t.testBit a = false ∧ t ||| (1 <<< a) = rows[j.val]! := by
+  rw [s.packColumn_testBit, size_eq, and_iff_left (by have := j.isLt; omega)]
+  have lookup (mask : Nat) :
+      (BinaryState.empty rows).indices[mask]? = some j.val ↔ mask = rows[j.val]! := by
+    refine ⟨fun h => (BinaryState.empty_lookup_sound rows h).2.symm, ?_⟩
+    rintro rfl
+    exact BinaryState.empty_lookup_complete rows distinct j
+  apply exists_congr
+  intro t
+  cases axis with
+  | none => simp [BinaryState.coordinateIndex, indices_eq, lookup]
+  | some a =>
+    cases ht : t.testBit a <;> simp [BinaryState.coordinateIndex, indices_eq, ht, lookup]
+
+/-- The runtime row table prevents spurious bits outside the declared rows. -/
+theorem BinaryState.packColumn_lt_of_layout (s : BinaryState) (rows terms : Array Nat)
+    (indices_eq : s.indices = (BinaryState.empty rows).indices)
+    (size_eq : s.pivots.size = rows.size) (axis : Option Nat) :
+    s.packColumn terms axis < 2 ^ rows.size := by
+  rw [← size_eq]
+  apply s.packColumn_lt
+  intro t _ j lookup
+  rw [size_eq]
+  cases axis with
+  | none =>
+    have hit : (BinaryState.empty rows).indices[t]? = some j := by
+      simpa only [BinaryState.coordinateIndex, indices_eq] using lookup
+    exact (BinaryState.empty_lookup_sound rows hit).1
+  | some a =>
+    by_cases included : t.testBit a = true
+    · simp [BinaryState.coordinateIndex, included] at lookup
+    · have hit : (BinaryState.empty rows).indices[t ||| (1 <<< a)]? = some j := by
+        simpa [BinaryState.coordinateIndex, included, indices_eq] using lookup
+      exact (BinaryState.empty_lookup_sound rows hit).1
+
+@[simp] theorem BinaryState.insertPacked_indices (s : BinaryState) (x : Nat) :
+    (s.insertPacked x).indices = s.indices := by
+  unfold BinaryState.insertPacked
+  split <;> rfl
+
+@[simp] theorem BinaryState.insertPacked_size (s : BinaryState) (x : Nat) :
+    (s.insertPacked x).pivots.size = s.pivots.size := by
+  unfold BinaryState.insertPacked
+  split
+  · rfl
+  · exact Array.size_set! ..
+
+@[simp] theorem BinaryState.push_indices (s : BinaryState) (target : Nat)
+    (terms : Array Nat) (axis : Option Nat) :
+    (s.push target terms axis).indices = s.indices := by
+  unfold BinaryState.push
+  split <;> simp
+
+@[simp] theorem BinaryState.push_size (s : BinaryState) (target : Nat)
+    (terms : Array Nat) (axis : Option Nat) :
+    (s.push target terms axis).pivots.size = s.pivots.size := by
+  unfold BinaryState.push
+  split <;> simp
 
 /-- Active leading-bit positions of a packed pivot table. -/
 def occupied (pivots : Array Nat) : Finset Nat :=

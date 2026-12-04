@@ -25,6 +25,10 @@ def masks (n k : Nat) : Array Nat := Id.run do
     mask := next ||| (((mask ^^^ next)/low) >>> 2)
   return result
 
+/-- Add one occurrence of an exterior mask over the binary field. -/
+def toggleMask (support : Std.HashSet Nat) (mask : Nat) : Std.HashSet Nat :=
+  if support.contains mask then support.erase mask else support.insert mask
+
 def binaryWedge (vs : Frame) : Array Nat := Id.run do
   let mut out := #[0]
   for v in vs do
@@ -35,7 +39,7 @@ def binaryWedge (vs : Frame) : Array Nat := Id.run do
         if rest == 0 then break
         let low := 1 <<< (rest ^^^ (rest-1)).log2
         let t := a ||| low
-        next := if next.contains t then next.erase t else next.insert t
+        next := toggleMask next t
         rest := rest-low
     out := next.toArray
   return out
@@ -47,10 +51,8 @@ structure BinaryState where
   count : Nat := 0
 
 def BinaryState.empty (rows : Array Nat) : BinaryState :=
-  let indices := Id.run do
-    let mut indices := Std.HashMap.emptyWithCapacity rows.size
-    for i in [:rows.size] do indices := indices.insert rows[i]! i
-    return indices
+  let indices := (Array.range rows.size).foldl
+    (fun indices i => indices.insert rows[i]! i) (Std.HashMap.emptyWithCapacity rows.size)
   ⟨indices, Array.replicate rows.size 0, 0, 0⟩
 
 /-- Reduce a packed column against the occupied leading-bit pivots. -/
@@ -73,18 +75,25 @@ def BinaryState.insertPacked (s : BinaryState) (x : Nat) : BinaryState :=
 def assembleWords (words : Array UInt64) : Nat :=
   words.foldr (fun word high => word.toNat ||| (high <<< 64)) 0
 
+/-- Resolve an exterior term to its row in the selected coordinate system. -/
+def BinaryState.coordinateIndex (s : BinaryState) (axis : Option Nat) (term : Nat) :
+    Option Nat :=
+  match axis with
+  | none => s.indices[term]?
+  | some j => if term.testBit j then none else s.indices[term ||| (1 <<< j)]?
+
+/-- Set the indicated bit in the array of little-endian limbs. -/
+def markPackedBit (words : Array UInt64) (i : Nat) : Array UInt64 :=
+  words.modify (i / 64) (· ||| (1 <<< (i % 64).toUInt64))
+
 /-- Pack the selected exterior coordinates into the binary pivot routine's input. -/
 def BinaryState.packColumn (s : BinaryState) (terms : Array Nat)
-    (axis : Option Nat := none) : Nat := Id.run do
-  let mut words : Array UInt64 := Array.replicate ((s.pivots.size+63)/64) 0
-  for term in terms do
-    let mut term := term
-    if let some j := axis then
-      if term.testBit j then continue
-      term := term ||| (1 <<< j)
-    if let some i := s.indices[term]? then
-      words := words.modify (i/64) (· ||| (1 <<< (i%64).toUInt64))
-  return assembleWords words
+    (axis : Option Nat := none) : Nat :=
+  let words := Array.replicate ((s.pivots.size + 63) / 64) (0 : UInt64)
+  assembleWords (terms.foldl (fun words term =>
+    match s.coordinateIndex axis term with
+    | none => words
+    | some i => markPackedBit words i) words)
 
 def BinaryState.push (s : BinaryState) (target : Nat) (terms : Array Nat)
     (axis : Option Nat := none) : BinaryState :=

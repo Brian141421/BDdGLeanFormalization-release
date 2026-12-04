@@ -68,18 +68,25 @@ requested target. `packed_elimination_rank_le` gives the matrix-rank
 consequence for a list of packed columns with the specified width and
 entrywise decoding.
 
-The remaining direct-binary obligation is to identify each packed
-column generated from an archived graph frame with the corresponding
-column of `ArchivedMatrices.Spec.matrix` over `ZMod 2`. This requires
-identifying the enumeration `masks n k` with the exterior row index and
-showing that `binaryWedge` and `packColumn` produce the radial determinant
-and signed replacement columns in that enumeration. The JSON witness
-binding and the executable's accepted prefixes must then be connected
-to the fixed Lean registry. The 20 direct assertions remain rank
+`BinaryState.packColumn_entry` now identifies the runtime packed
+coordinates with a distinct row-mask table. It covers both copying a
+radial term and appending an axis while discarding repetitions.
+`BinaryState.packColumn_lt_of_layout` proves that this table leaves all
+padding bits zero. The elimination updates preserve the row table and
+its size.
+
+The remaining direct-binary obligation is to show that `masks n k`
+enumerates the exterior row index without repetition and that
+`binaryWedge` produces precisely those masks with odd determinant
+coefficient. The local support toggle and the initial exclusion of
+repeated axes are proved. The parity theorem for the complete extension
+loop and its identification with the radial and replacement determinants
+remain open. The JSON witness binding and the executable's accepted
+prefixes must then be connected to the fixed Lean registry. The 20 direct assertions remain rank
 premises in the classification. The rebuilt executable passed all 20 direct assertions in 11 jobs. The
-largest direct job took 1.98 seconds on the Linux development runner.
+largest direct job took 2.05 seconds on the Linux development runner.
 A modified witness with a damaged identity chart was rejected before
-any rank result was emitted. All three audited soundness results use
+any rank result was emitted. The audited soundness results use
 only `propext`, `Classical.choice`, and `Quot.sound`.
 
 Use a fresh state directory for the rebuilt executable so the original
