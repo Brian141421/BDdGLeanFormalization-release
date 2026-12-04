@@ -1,8 +1,6 @@
 module
 
-public import BDdGLeanFormalization.GeneralDegree.CubicAlternative.PacketData.Types
-
-import Mathlib.Tactic
+public import BDdGLeanFormalization.GeneralDegree.CubicAlternative.PacketData.SeedLiteral
 
 namespace BDD.GeneralDegree.CubicAlternative.PacketData
 @[expose] public section

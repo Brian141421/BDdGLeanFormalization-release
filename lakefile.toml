@@ -34,3 +34,8 @@ srcDir = "tools"
 name = "checkConeBinaryArchive"
 root = "CheckConeBinaryArchive"
 srcDir = "tools"
+
+[[lean_exe]]
+name = "checkSeedBinaryArchive"
+root = "CheckSeedBinaryArchive"
+srcDir = "tools"

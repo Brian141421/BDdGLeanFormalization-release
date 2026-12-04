@@ -131,6 +131,69 @@ private theorem foldPreserves {α β : Type*} (xs : Array α) (step : β → α 
     intro h
     exact ih _ (h a (List.mem_cons_self ..) s hs) fun t ht => h t (List.mem_cons_of_mem _ ht)
 
+def BinaryInSpan {C : Type*} (rows : Array Nat)
+    (A : Matrix (Fin rows.size) C (ZMod 2)) (s : BinaryState) : Prop :=
+  s.SoundAt (Submodule.span (ZMod 2) (Set.range A.col)) ∧
+    s.indices = (BinaryState.empty rows).indices
+
+theorem push_inSpan {C : Type*} {rows : Array Nat}
+    {A : Matrix (Fin rows.size) C (ZMod 2)} {s : BinaryState}
+    (hs : BinaryInSpan rows A s) (target : Nat) (terms : Array Nat) (axis : Option Nat)
+    (column : s.rank < target → ∃ c, decodeBinary rows.size (s.packColumn terms axis) = A.col c) :
+    BinaryInSpan rows A (s.push target terms axis) := by
+  refine ⟨BinaryState.push_sound hs.1 _ _ _ ?_, by simpa using hs.2⟩
+  intro active
+  obtain ⟨c, eq⟩ := column active
+  exact ⟨s.packColumn_lt_of_layout rows terms hs.2 hs.1.size_eq axis,
+    eq ▸ Submodule.subset_span ⟨c, rfl⟩⟩
+
+/-- The adapted or unrestricted graph generator preserves a column-span witness. -/
+theorem graph_inSpan {C : Type*} {rows : Array Nat}
+    {A : Matrix (Fin rows.size) C (ZMod 2)} {s : BinaryState}
+    (hs : BinaryInSpan rows A s) (target n q : Nat)
+    (v : Fin (q+1) → Nat) (adapted : Bool)
+    (distinct : Function.Injective (fun i : Fin rows.size => rows[i.val]!))
+    (axes : Fin rows.size → Fin (q+1) → Nat)
+    (injective : ∀ j, Function.Injective (axes j))
+    (mask : ∀ j, rows[j.val]! = exteriorMask (axes j))
+    (radial : adapted = true → ∃ c, ∀ j, A j c =
+      (Matrix.of (fun (i a : Fin (q+1)) => bitValue ((v i).testBit (axes j a)))).det)
+    (replacement : ∀ (replaced : Fin (q+1)) (axis : Nat),
+      (if adapted then q+1 else 0) ≤ axis → axis < n → ∃ c, ∀ j, A j c =
+        (Matrix.of (fun (i a : Fin (q+1)) => if i = replaced then bitValue (decide (axis = axes j a))
+          else bitValue ((v i).testBit (axes j a)))).det) :
+    BinaryInSpan rows A (s.graph target n (Array.ofFn v) adapted) := by
+  let frame := Array.ofFn v
+  have start : BinaryInSpan rows A (if adapted then s.push target (binaryWedge frame) else s) := by
+    split
+    · rename_i h
+      obtain ⟨c, hc⟩ := radial h
+      apply push_inSpan hs
+      intro _
+      refine ⟨c, ?_⟩
+      funext j
+      exact (pack_radial_det s rows hs.2 hs.1.size_eq distinct j v
+        (axes j) (injective j) (mask j)).trans (hc j).symm
+    · exact hs
+  simp only [BinaryState.graph, Array.size_ofFn]
+  apply foldPreserves _ _ (BinaryInSpan rows A) _ start
+  intro i hi state stateOK
+  let replaced : Fin (q+1) := ⟨i, by simpa using hi⟩
+  split
+  · exact ⟨⟨stateOK.1.size_eq, stateOK.1.rank_eq, stateOK.1.valid⟩, stateOK.2⟩
+  · apply foldPreserves _ _ (BinaryInSpan rows A) _ stateOK
+    intro axis ha current currentOK
+    have bounds : (if adapted then q+1 else 0) ≤ axis ∧
+        axis < (if adapted then q+1 else 0) + (n-(if adapted then q+1 else 0)) := by
+      simpa [Array.mem_range'_1] using ha
+    obtain ⟨c, hc⟩ := replacement replaced axis bounds.1 (by omega)
+    apply push_inSpan currentOK
+    intro _
+    refine ⟨c, ?_⟩
+    funext j
+    exact (pack_replacement_det current rows currentOK.2 currentOK.1.size_eq distinct j
+      v (axes j) axis replaced (injective j) (mask j)).trans (hc j).symm
+
 /-- Rank soundness for either replacement recipe, including a projection to
 any distinct row masks. The two span witnesses identify the relevant columns
 of the intended matrix in the packed row order. -/
@@ -148,55 +211,16 @@ theorem binaryGraphRun_rank_le {C : Type*} [Fintype C]
         (Matrix.of (fun (i a : Fin (q+1)) => if i = replaced then bitValue (decide (axis = axes j a))
           else bitValue ((points[t.val]!)[i.val]!.testBit (axes j a)))).det) :
     (binaryGraphRun rows (q+1) n r points adapted target).rank ≤ A.rank := by
-  let S := Submodule.span (ZMod 2) (Set.range A.col)
-  let OK (s : BinaryState) := s.SoundAt S ∧ s.indices = (BinaryState.empty rows).indices
-  have initialized : OK (BinaryState.empty rows) := ⟨BinaryState.empty_soundAt rows S, rfl⟩
-  have advance (s : BinaryState) (hs : OK s) (terms : Array Nat) (axis : Option Nat)
-      (column : ∃ c, decodeBinary rows.size (s.packColumn terms axis) = A.col c) :
-      OK (s.push target terms axis) := by
-    refine ⟨BinaryState.push_sound hs.1 _ _ _ ?_, by simpa using hs.2⟩
-    intro _
-    refine ⟨s.packColumn_lt_of_layout rows terms hs.2 hs.1.size_eq axis, ?_⟩
-    obtain ⟨c, eq⟩ := column
-    exact eq ▸ Submodule.subset_span ⟨c, rfl⟩
-  have each (t : Fin r) (s : BinaryState) (hs : OK s) :
-      OK (s.graph target n
-        (Array.ofFn (n := q+1) (fun i => (points[t.val]!)[i.val]!)) adapted) := by
-    let v (i : Fin (q+1)) := (points[t.val]!)[i.val]!
-    let frame := Array.ofFn v
-    have start : OK (if adapted then s.push target (binaryWedge frame) else s) := by
-      split
-      · rename_i h
-        obtain ⟨c, hc⟩ := radial h t
-        apply advance s hs
-        refine ⟨c, ?_⟩
-        funext j
-        exact (pack_radial_det s rows hs.2 hs.1.size_eq distinct j v
-          (axes j) (injective j) (mask j)).trans (hc j).symm
-      · exact hs
-    simp only [BinaryState.graph, Array.size_ofFn]
-    apply foldPreserves _ _ OK _ start
-    intro i hi state stateOK
-    let replaced : Fin (q+1) := ⟨i, by simpa using hi⟩
-    split
-    · exact ⟨⟨stateOK.1.size_eq, stateOK.1.rank_eq, stateOK.1.valid⟩, stateOK.2⟩
-    · apply foldPreserves _ _ OK _ stateOK
-      intro axis ha current currentOK
-      have bounds : (if adapted then q+1 else 0) ≤ axis ∧
-          axis < (if adapted then q+1 else 0) + (n-(if adapted then q+1 else 0)) := by
-        simpa [Array.mem_range'_1] using ha
-      obtain ⟨c, hc⟩ := replacement t replaced axis bounds.1 (by omega)
-      apply advance current currentOK
-      refine ⟨c, ?_⟩
-      funext j
-      exact (pack_replacement_det current rows currentOK.2 currentOK.1.size_eq distinct j
-        v (axes j) axis replaced (injective j) (mask j)).trans (hc j).symm
-  have result : OK ((Array.range r).foldl (fun s i =>
+  have initialized : BinaryInSpan rows A (BinaryState.empty rows) :=
+    ⟨BinaryState.empty_soundAt rows _, rfl⟩
+  have result : BinaryInSpan rows A ((Array.range r).foldl (fun s i =>
     s.graph target n (Array.ofFn (n := q+1) (fun j => (points[i]!)[j.val]!)) adapted)
       (BinaryState.empty rows)) := by
-    apply foldPreserves _ _ OK _ initialized
+    apply foldPreserves _ _ (BinaryInSpan rows A) _ initialized
     intro t ht s hs
-    exact each ⟨t, by simpa using ht⟩ s hs
+    let i : Fin r := ⟨t, by simpa using ht⟩
+    exact graph_inSpan hs target n q _ adapted distinct axes injective mask
+      (fun h => radial h i) (replacement i)
   rw [Matrix.rank_eq_finrank_span_cols]
   exact result.1.rank_le
 

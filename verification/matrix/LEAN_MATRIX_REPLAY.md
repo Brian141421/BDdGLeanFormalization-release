@@ -211,3 +211,26 @@ the verifier rejected the reported bound of 11 against the target of 47.
 `extended_of_checked_cones_and_cubic_and_direct` now supplies 159 of the
 387 inequalities from five acceptance Booleans. The 228 explicit rank
 premises are 48 cubic seeds, 59 cyclic cases, and 121 nested cases.
+
+## Soundness for the cubic seed archive
+
+`seedCheck_sound` proves that acceptance implies the rank lower bound for
+`seedMatrixInt` reduced over F₂. The proof uses the existing packed elimination
+invariant and identifies the tangent, cone, cofactor, and extra coordinate
+columns with the signed matrix entries. `checkSeedArchive_sound` applies
+this one theorem to each of the 48 existing `finishingSeedIds`.
+
+```sh
+lake --wfail build checkSeedBinaryArchive
+lake exe checkSeedBinaryArchive
+```
+
+Pass a seed ID to check a single witness. The compiled literal checker
+passed seeds 0, 52 and 53, and rejected ID 34 outside the finishing registry.
+A regression with repeated cone frames in seed 0 also failed its rank target.
+These are representative runs of this entry point. The whole archive Boolean
+is an explicit premise.
+
+`extended_of_checked_binary_and_rectangles` combines the six checker
+acceptances to supply 207 of the 387 rank inequalities. The 59 cyclic and
+121 nested rank propositions remain explicit.

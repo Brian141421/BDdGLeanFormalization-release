@@ -30,3 +30,10 @@ def main : IO Unit := do
 #print axioms BDD.GeneralDegree.ArchivedMatrices.checkConeArchive_sound
 #check BDD.GeneralDegree.MatrixCheckIntegration.extended_of_checked_cones_and_cubic_and_direct
 #print axioms BDD.GeneralDegree.MatrixCheckIntegration.extended_of_checked_cones_and_cubic_and_direct
+
+#check BDD.GeneralDegree.ArchivedMatrices.seedCheck_sound
+#print axioms BDD.GeneralDegree.ArchivedMatrices.seedCheck_sound
+#check BDD.GeneralDegree.ArchivedMatrices.checkSeedArchive_sound
+#print axioms BDD.GeneralDegree.ArchivedMatrices.checkSeedArchive_sound
+#check BDD.GeneralDegree.MatrixCheckIntegration.extended_of_checked_binary_and_rectangles
+#print axioms BDD.GeneralDegree.MatrixCheckIntegration.extended_of_checked_binary_and_rectangles

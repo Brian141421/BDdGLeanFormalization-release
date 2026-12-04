@@ -10,31 +10,15 @@ namespace BDD.GeneralDegree.ArchivedMatrices
 
 open BDD.NumericalReplay PureCone.Archived Set RankCertificate
 
-private def InSpan {C : Type*} (rows : Array Nat)
-    (A : Matrix (Fin rows.size) C (ZMod 2)) (s : BinaryState) : Prop :=
-  s.SoundAt (Submodule.span (ZMod 2) (Set.range A.col)) ∧
-    s.indices = (BinaryState.empty rows).indices
-
-private theorem push_inSpan {C : Type*} {rows : Array Nat}
+theorem coneAxes_inSpan {C : Type*} {rows : Array Nat}
     {A : Matrix (Fin rows.size) C (ZMod 2)} {s : BinaryState}
-    (hs : InSpan rows A s) (target : Nat) (terms : Array Nat) (axis : Option Nat)
-    (column : s.rank < target → ∃ c, decodeBinary rows.size (s.packColumn terms axis) = A.col c) :
-    InSpan rows A (s.push target terms axis) := by
-  refine ⟨BinaryState.push_sound hs.1 _ _ _ ?_, by simpa using hs.2⟩
-  intro active
-  obtain ⟨c, eq⟩ := column active
-  exact ⟨s.packColumn_lt_of_layout rows terms hs.2 hs.1.size_eq axis,
-    eq ▸ Submodule.subset_span ⟨c, rfl⟩⟩
-
-private theorem coneAxes_inSpan {C : Type*} {rows : Array Nat}
-    {A : Matrix (Fin rows.size) C (ZMod 2)} {s : BinaryState}
-    (hs : InSpan rows A s) (target start n : Nat) (cofactor : NumericalReplay.Frame)
-    (column : ∀ (u : BinaryState), InSpan rows A u → ∀ axis, start ≤ axis → axis < n →
+    (hs : BinaryInSpan rows A s) (target start n : Nat) (cofactor : NumericalReplay.Frame)
+    (column : ∀ (u : BinaryState), BinaryInSpan rows A u → ∀ axis, start ≤ axis → axis < n →
       ∃ c, decodeBinary rows.size (u.packColumn (binaryWedge cofactor) (some axis)) = A.col c) :
-    InSpan rows A (s.coneAxes target start n cofactor) := by
+    BinaryInSpan rows A (s.coneAxes target start n cofactor) := by
   unfold BinaryState.coneAxes
   split
-  · apply Array.foldl_induction (fun _ u => InSpan rows A u) hs
+  · apply Array.foldl_induction (fun _ u => BinaryInSpan rows A u) hs
     intro i u hu
     have mem := Array.getElem_mem (xs := Array.range' start (n-start)) i.isLt
     have bounds : start ≤ (Array.range' start (n-start))[i] ∧
@@ -43,11 +27,11 @@ private theorem coneAxes_inSpan {C : Type*} {rows : Array Nat}
     exact push_inSpan hu _ _ _ (fun _ => column _ hu _ bounds.1 (by omega))
   · rename_i inactive
     have done : target ≤ s.rank := by omega
-    suffices h : InSpan rows A
+    suffices h : BinaryInSpan rows A
         ((Array.range' start (n-start)).foldl (fun u j => u.push target #[] (some j)) s) ∧
         target ≤ ((Array.range' start (n-start)).foldl
           (fun u j => u.push target #[] (some j)) s).rank from h.1
-    apply Array.foldl_induction (fun _ u => InSpan rows A u ∧ target ≤ u.rank) ⟨hs, done⟩
+    apply Array.foldl_induction (fun _ u => BinaryInSpan rows A u ∧ target ≤ u.rank) ⟨hs, done⟩
     intro i u hu
     exact ⟨push_inSpan hu.1 _ _ _ (fun active => False.elim (by omega)), by
       simp [BinaryState.push, hu.2]⟩
@@ -71,7 +55,7 @@ private theorem auxMatrix_apply (key : OpenConeKey) (r) (c : Columns key) :
   exact (RingHom.map_det (Int.castRingHom (ZMod 2))
     (Matrix.of fun i j => columnFrame key c i (powersetCard.ofFinEmbEquiv.symm r j)))
 
-private theorem bitValue_append_axis {k : Nat} (v : Fin k → Nat) (axis t : Nat)
+theorem bitValue_append_axis {k : Nat} (v : Fin k → Nat) (axis t : Nat)
     (i : Fin (k+1)) :
     bitValue ((Fin.lastCases (motive := fun _ => Nat) (1 <<< axis) v i).testBit t) =
       Fin.snoc (α := fun _ => ZMod 2) (fun j => bitValue ((v j).testBit t)) (bitValue (decide (t = axis))) i := by
@@ -129,16 +113,16 @@ private theorem coneRun_rank_le (key : OpenConeKey) (rows : Array Nat)
     (powersetCard.ofFinEmbEquiv.symm (label j) r).val
   have inj (j : Fin rows.size) : Function.Injective (axes j) := fun _ _ e =>
     (powersetCard.ofFinEmbEquiv.symm (label j)).injective (Fin.ext e)
-  have initialized : InSpan rows A (BinaryState.empty rows) := ⟨BinaryState.empty_soundAt rows _, rfl⟩
-  have ordinary : InSpan rows A ((ordinaryBlocks key).foldl
+  have initialized : BinaryInSpan rows A (BinaryState.empty rows) := ⟨BinaryState.empty_soundAt rows _, rfl⟩
+  have ordinary : BinaryInSpan rows A ((ordinaryBlocks key).foldl
       (fun state words => state.cone (target key) (ambient key) words false)
       (BinaryState.empty rows)) := by
-    apply Array.foldl_induction (fun _ s => InSpan rows A s) initialized
+    apply Array.foldl_induction (fun _ s => BinaryInSpan rows A s) initialized
     intro i s hs
     let words := (ordinaryBlocks key)[i]
     have size : words.size = degree key+1 :=
       ordinarySize _ (by simp [words])
-    change InSpan rows A (s.cone _ _ words false)
+    change BinaryInSpan rows A (s.cone _ _ words false)
     simp only [BinaryState.cone, Bool.false_eq_true, ite_false, size]
     apply coneAxes_inSpan hs
     intro u hu axis low high
@@ -159,19 +143,19 @@ private theorem coneRun_rank_le (key : OpenConeKey) (rows : Array Nat)
     refine Fin.lastCases ?_ (fun a => ?_) t
     · simp [columnFrame, eqaxis, coordinate, bitValue, axes, Fin.snoc_last]
     · simp [columnFrame, frame, castBitEntry, v, words, axes]
-  have result : InSpan rows A (coneRun rows (ambient key) (target key)
+  have result : BinaryInSpan rows A (coneRun rows (ambient key) (target key)
       (ordinaryBlocks key) (pairedBlocks key)) := by
     unfold coneRun
-    apply Array.foldl_induction (fun _ s => InSpan rows A s) ordinary
+    apply Array.foldl_induction (fun _ s => BinaryInSpan rows A s) ordinary
     intro i s hs
     let words := (pairedBlocks key)[i]
     have size : words.size = degree key+2 :=
       pairedSize _ (by simp [words])
     let v (r : Fin (degree key+2)) := words[r.val]!
     have words_eq : Array.ofFn v = words := array_ofFn_words words size
-    change InSpan rows A (s.cone _ _ words true)
+    change BinaryInSpan rows A (s.cone _ _ words true)
     simp only [BinaryState.cone, ite_true, size]
-    have radial : InSpan rows A (s.push (target key) (binaryWedge words) none) := by
+    have radial : BinaryInSpan rows A (s.push (target key) (binaryWedge words) none) := by
       apply push_inSpan hs
       intro _
       refine ⟨.inr (i,.inl ()), ?_⟩
@@ -183,7 +167,7 @@ private theorem coneRun_rank_le (key : OpenConeKey) (rows : Array Nat)
       congr 1
       ext t r
       simp [columnFrame, frame, castBitEntry, v, words, axes]
-    apply Array.foldl_induction (fun _ u => InSpan rows A u) radial
+    apply Array.foldl_induction (fun _ u => BinaryInSpan rows A u) radial
     intro j u hu
     let omitted := (Array.range' (degree key+2-2) (degree key+2-(degree key+2-2)))[j]
     have mem := Array.getElem_mem
@@ -198,7 +182,7 @@ private theorem coneRun_rank_le (key : OpenConeKey) (rows : Array Nat)
       · simp [replaced, b, h]
       · have last : degree key+1 = omitted := by omega
         simp [replaced, b, h, last]
-    change InSpan rows A (u.coneAxes _ _ _ (without words omitted))
+    change BinaryInSpan rows A (u.coneAxes _ _ _ (without words omitted))
     apply coneAxes_inSpan hu
     intro s' hs' axis low high
     let jaxis : Fin (height key) := ⟨axis-(degree key+2), by

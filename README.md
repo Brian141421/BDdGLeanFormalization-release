@@ -77,8 +77,8 @@ Look for `Compiled Lean rank coverage 387/387`. The report is saved to
 interrupted run, reuse the same executable and state directory. Python binds
 the inputs to the registry and schedules the jobs. Lean constructs the
 matrices and computes rank lower bounds. Separate Boolean checks on the
-literal Lean registry have soundness proofs for 159 inequalities, including
-all 23 auxiliary pure-cone checks. The verifier guide lists the exact
+literal Lean registry have soundness proofs for 207 inequalities, including
+all 48 cubic seed checks. The verifier guide lists the exact
 acceptance commands and remaining soundness obligations.
 [Lean verifier guide](verification/matrix/LEAN_MATRIX_REPLAY.md)
 

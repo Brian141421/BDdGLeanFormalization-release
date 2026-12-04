@@ -80,7 +80,7 @@ def AdaptedColumn.full {s : SeedLiteral} : AdaptedColumn s → SeedColumn s
   | .inr (.inl c) => .inr (.inl c)
   | .inr (.inr b) => .inr (.inr (.inl b))
 
-private theorem adaptedEntry (s : SeedLiteral) (t : SeedRow s) (i : AdaptedColumn s) :
+theorem adaptedEntry (s : SeedLiteral) (t : SeedRow s) (i : AdaptedColumn s) :
     seedEntry s t i.full =
       detEntry (adaptedFrame s i 0) (adaptedFrame s i 1) (adaptedFrame s i 2)
         t.val.1.val t.val.2.1.val t.val.2.2.val := by

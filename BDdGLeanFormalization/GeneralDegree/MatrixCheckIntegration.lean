@@ -4,7 +4,7 @@ public import BDdGLeanFormalization.GeneralDegree.CubicAlternative.QuarticMarked
 public import BDdGLeanFormalization.Rank.Elimination
 public import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.BinaryDirectRegistry
 public import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.BinaryMixed
-public import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.BinaryConeSound
+public import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.BinarySeedSound
 
 /-! # Verified numerical checker integration -/
 
@@ -205,6 +205,19 @@ theorem extended_of_checked_cones_and_cubic_and_direct
     (archived : remainingArchived) (seeds : SeedsOK finishingSeedIds) : ExtendedComputeOK :=
   extended_of_checked_cubic_and_direct rectangles direct ordinary mixed
     (ArchivedMatrices.checkConeArchive_sound cones) archived seeds
+
+/-- All 207 rectangle and binary rank premises follow from the corresponding
+checks. Only the cyclic and nested archived rank propositions remain. -/
+theorem extended_of_checked_binary_and_rectangles
+    (rectangles : checkCubicRectangles = true)
+    (direct : ArchivedMatrices.checkDirectArchive = true)
+    (ordinary : BDD.NumericalReplay.checkOrdinaryArchive = true)
+    (mixed : ArchivedMatrices.checkMixedArchive = true)
+    (cones : ArchivedMatrices.checkConeArchive = true)
+    (seeds : ArchivedMatrices.checkSeedArchive = true)
+    (archived : remainingArchived) : ExtendedComputeOK :=
+  extended_of_checked_cones_and_cubic_and_direct rectangles direct ordinary mixed cones archived
+    (ArchivedMatrices.checkSeedArchive_sound seeds)
 
 
 end
