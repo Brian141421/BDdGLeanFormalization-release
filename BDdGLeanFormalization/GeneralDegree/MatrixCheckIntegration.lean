@@ -3,7 +3,7 @@ module
 public import BDdGLeanFormalization.GeneralDegree.CubicAlternative.QuarticMarkedPilot
 public import BDdGLeanFormalization.Rank.Elimination
 public import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.BinaryDirectRegistry
-public import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.BinaryOrdinary
+public import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.BinaryMixed
 
 /-! # Verified numerical checker integration -/
 
@@ -174,6 +174,24 @@ theorem extended_of_checked_binary_families
     | ordinaryUpper i => exact ArchivedMatrices.checkOrdinaryArchive_sound ordinary (.ordinaryUpper i) rfl
     | _ => exact original _ trivial
   · exact original _ trivial
+
+/-- All 116 original cubic assertions and the 20 direct archive assertions
+are provided by Boolean checks. The remaining 251 are explicit. -/
+theorem extended_of_checked_cubic_and_direct
+    (rectangles : checkCubicRectangles = true)
+    (direct : ArchivedMatrices.checkDirectArchive = true)
+    (ordinary : BDD.NumericalReplay.checkOrdinaryArchive = true)
+    (mixed : ArchivedMatrices.checkMixedArchive = true)
+    (cones : PureCone.Archived.FiniteMatrixRanks) (archived : remainingArchived)
+    (seeds : SeedsOK finishingSeedIds) : ExtendedComputeOK := by
+  apply extended_of_checked_binary_families rectangles direct ordinary _ archived seeds
+  intro key pending
+  rcases key with key | key
+  · cases key with
+    | monitored => exact ArchivedMatrices.checkMixedArchive_sound mixed .monitored rfl
+    | mixed i e => exact ArchivedMatrices.checkMixedArchive_sound mixed (.mixed i e) rfl
+    | _ => exact False.elim pending
+  · exact cones key
 
 end
 end BDD.GeneralDegree.MatrixCheckIntegration

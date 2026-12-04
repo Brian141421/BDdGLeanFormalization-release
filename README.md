@@ -77,7 +77,7 @@ Look for `Compiled Lean rank coverage 387/387`. The report is saved to
 interrupted run, reuse the same executable and state directory. Python binds
 the inputs to the registry and schedules the jobs. Lean constructs the
 matrices and computes their ranks. Lean proves end-to-end soundness for
-the 20 direct binary and 59 ordinary cubic checks on the literal registry.
+the 20 direct binary, 59 ordinary cubic, and 55 mixed cubic checks on the literal registry.
 The exact acceptance commands and the remaining soundness obligations
 are documented in the verifier guide.
 [Lean verifier guide](verification/matrix/LEAN_MATRIX_REPLAY.md)

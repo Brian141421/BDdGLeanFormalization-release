@@ -24,3 +24,8 @@ srcDir = "tools"
 name = "checkOrdinaryBinaryArchive"
 root = "CheckOrdinaryBinaryArchive"
 srcDir = "tools"
+
+[[lean_exe]]
+name = "checkMixedBinaryArchive"
+root = "CheckMixedBinaryArchive"
+srcDir = "tools"

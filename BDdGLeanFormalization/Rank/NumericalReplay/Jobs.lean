@@ -90,7 +90,7 @@ private def originalCubic (data : Json) (group : String) (key : Json)
   checkThat (p == 2 && n ≥ 14 && n ≤ 57) "invalid original cubic header"
   let mut frames : Array Frame := #[]
   let mut rows := masks n 3
-  let mask : Nat := (1 <<< 27)-1
+  let mask := cubicLeftMask
   if group == "cubic_ordinary" then
     let nk : Array Nat ← fromJson? key
     let all : Array Frame ← field data "points"
@@ -112,7 +112,7 @@ private def originalCubic (data : Json) (group : String) (key : Json)
           "unexpected monitored cubic label"
         frames := frames.push (← chartAt pts[i]! n (if i < 40 then 27 else 0)
           (if i < 40 then mask else if i < 80 then mask <<< 27 else 0))
-      rows := rows.filter fun m => m &&& mask != 0 && m &&& (mask <<< 27) != 0
+      rows := mixedRows n true
     else
       let nk : Array Nat ← fromJson? key
       let r := nk[1]!
@@ -130,7 +130,7 @@ private def originalCubic (data : Json) (group : String) (key : Json)
         let f ← chartAt x n (if special then 27 else 0) (if special then mask else 0)
         if special then restricted := restricted.push f else general := general.push f
       frames := restricted.extract 0 (left+r) ++ general
-      rows := rows.filter fun m => m &&& mask != 0
+      rows := mixedRows n false
   counts a rows.size (frames.size*3*n) 2
   let state := binaryGraphRun rows 3 n frames.size frames false a.target
   checkThat (state.count == a.columns) "original cubic column census"

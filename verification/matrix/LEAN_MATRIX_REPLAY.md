@@ -151,3 +151,30 @@ the cyclic and nested executable soundness proofs remain open.
 The compiled ordinary checker accepted all 59 literal registry entries.
 The JSON runner also reproduced the small ordinary and mixed cubic
 regressions and rejected a dependent ordinary witness.
+
+## End-to-end soundness for the mixed cubic archive
+
+`row_inter` identifies the packed bitwise intersections with the required
+support of an exterior coordinate. The one-block checks keep rows meeting
+the first 27 axes. The monitored check keeps rows meeting both blocks of 27.
+The normalization theorem enforces the registered zero pattern and identity
+chart. The point-order proofs identify the one-block optional final restricted
+frame and the monitored 40/40/81 frame groups. These results let the same
+replacement-column proof handle all the restricted matrices.
+
+`checkMixedArchive_sound` turns `checkMixedArchive = true` into all 55 original
+mixed cubic assertions. The exact check uses literal registry frames and the
+same row validator and packed rank routine as the JSON verifier. Its default
+executable evaluates the full Boolean. Giving a dimension from 31 through 57
+checks both orders of that dimension. Giving `monitored` checks the two-block
+witness. These independent jobs can be run in parallel.
+
+```sh
+lake --wfail build checkMixedBinaryArchive
+lake exe checkMixedBinaryArchive
+```
+
+With `extended_of_checked_cubic_and_direct`, compiled acceptance Booleans can
+supply all 116 original cubic assertions and the 20 direct archived assertions.
+The remaining 251 explicit rank premises are the 23 cones, 48 cubic seeds,
+59 cyclic cases, and 121 nested cases.

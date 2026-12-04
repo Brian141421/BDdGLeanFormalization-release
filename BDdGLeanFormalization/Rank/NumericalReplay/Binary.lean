@@ -25,6 +25,16 @@ def masks (n k : Nat) : Array Nat := Id.run do
     mask := next ||| (((mask ^^^ next)/low) >>> 2)
   return result
 
+/-- The number of exterior cube coordinates, computed without expanding a row list. -/
+def ordinaryRowCount (n : Nat) : Nat := n*(n-1)*(n-2)/6
+
+def cubicLeftMask : Nat := (1 <<< 27) - 1
+def cubicRightMask : Nat := cubicLeftMask <<< 27
+
+def mixedRows (n : Nat) (both : Bool) : Array Nat :=
+  (masks n 3).filter (fun m => m &&& cubicLeftMask != 0 &&
+    (!both || m &&& cubicRightMask != 0))
+
 /-- Add one occurrence of an exterior mask over the binary field. -/
 def toggleMask (support : Std.HashSet Nat) (mask : Nat) : Std.HashSet Nat :=
   if support.contains mask then support.erase mask else support.insert mask

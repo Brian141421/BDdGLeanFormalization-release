@@ -21,3 +21,5 @@ def main : IO Unit := do
 #print axioms classification_of_checked_rectangles_and_direct
 #check extended_of_checked_binary_families
 #print axioms extended_of_checked_binary_families
+#check extended_of_checked_cubic_and_direct
+#print axioms extended_of_checked_cubic_and_direct
