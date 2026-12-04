@@ -14,3 +14,8 @@ def main : IO Unit := do
   unless checkCubicRectangles do
     throw (IO.userError "cubic rectangle rank check failed")
   IO.println s!"Both cubic rectangle checks passed in {(← IO.monoMsNow) - start} ms."
+
+#check extended_of_checked_rectangles_and_direct
+#print axioms extended_of_checked_rectangles_and_direct
+#check classification_of_checked_rectangles_and_direct
+#print axioms classification_of_checked_rectangles_and_direct

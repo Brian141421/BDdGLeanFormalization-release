@@ -45,19 +45,16 @@ private def direct (data : Json) (entries : Array Assertion) : Except String (Ar
   let points : Array Frame ← field data "points"
   checkThat (p == 2 && k > 0 && k ≤ n && n ≤ 67) "invalid binary graph header"
   let rows := masks n k
-  let mut state := BinaryState.empty rows
+  checkThat (checkBinaryRows rows n k rows.size) "invalid exterior row enumeration"
   let mut used := 0
   let mut ranks := #[]
   for a in entries do
     checkThat (used ≤ a.order && a.order ≤ points.size) "invalid graph prefix order"
     counts a rows.size (a.order*(k*(n-k)+1)) 2
     for i in [used:a.order] do
-      let f := points[i]!
-      checkThat (bitChart f k n) "invalid binary graph chart"
-      state := state.graph rows.size n f true
+      checkThat (bitChart points[i]! k n) "invalid binary graph chart"
     used := a.order
-    checkThat (state.count == a.columns) "graph column census"
-    ranks := ranks.push state.rank
+    ranks := ranks.push (directRank rows k n a.order points)
   return ranks
 
 private def seed (data : Json) (a : Assertion) : Except String Nat := do

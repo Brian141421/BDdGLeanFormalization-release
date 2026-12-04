@@ -107,15 +107,33 @@ def without (xs : Array α) (i : Nat) : Array α :=
   xs.extract 0 i ++ xs.extract (i+1) xs.size
 
 def BinaryState.graph (s : BinaryState) (target n : Nat) (frame : Frame)
-    (adapted : Bool) : BinaryState := Id.run do
+    (adapted : Bool) : BinaryState :=
   let k := frame.size
-  let mut s := s
-  if adapted then s := s.push target (binaryWedge frame)
-  for i in [:k] do
-    let cofactor := if s.rank < target then binaryWedge (without frame i) else #[]
-    for j in [if adapted then k else 0:n] do
-      s := s.push target cofactor (some j)
-  return s
+  let start := if adapted then k else 0
+  let state := if adapted then s.push target (binaryWedge frame) else s
+  (Array.range k).foldl (fun state i =>
+    if target ≤ state.rank then { state with count := state.count + (n-start) }
+    else
+      let cofactor := binaryWedge (without frame i)
+      (Array.range' start (n-start)).foldl
+        (fun state j => state.push target cofactor (some j)) state) state
+
+
+/-- The runtime colex enumeration is checked by adjacent comparisons. -/
+def increasingMasks : List Nat → Bool
+  | a :: b :: rest => (a < b) && increasingMasks (b :: rest)
+  | _ => true
+
+/-- Validate the size and coordinate masks of an exterior-row enumeration. -/
+def checkBinaryRows (rows : Array Nat) (n k expected : Nat) : Bool :=
+  rows.size == expected && increasingMasks rows.toList &&
+    rows.all (fun m => m < 2 ^ n && ((List.finRange n).countP (fun i => m.testBit i.val) == k))
+
+/-- Compute the pivot count for a fixed prefix of binary graph frames. -/
+def directRank (rows : Array Nat) (k n r : Nat) (points : Array Frame) : Nat :=
+  ((Array.range r).foldl (fun s i =>
+    s.graph rows.size n (Array.ofFn (n := k) (fun j => points[i]![j.val]!)) true)
+      (BinaryState.empty rows)).rank
 
 def BinaryState.cone (s : BinaryState) (target n : Nat) (frame : Frame)
     (paired : Bool) : BinaryState := Id.run do

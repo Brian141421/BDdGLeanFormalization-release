@@ -2,8 +2,9 @@ module
 
 public import BDdGLeanFormalization.GeneralDegree.CubicAlternative.QuarticMarkedPilot
 public import BDdGLeanFormalization.Rank.Elimination
+public import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.BinaryDirectRegistry
 
-/-! # Verified numerical checker integration for the two cubic rectangles -/
+/-! # Verified numerical checker integration -/
 
 namespace BDD.GeneralDegree.MatrixCheckIntegration
 
@@ -115,6 +116,38 @@ theorem projective_chart_of_checked_rectangles (K : Type*) [Field K] [CharZero K
       expectedRank k d r :=
   projective_chart_of_checked_final_archive K
     ⟨original_of_checked_rectangles rectangles original, archived, seeds⟩ replay hk hd hr t
+
+/-- The archived inequalities whose encodings use the cyclic or nested backend. -/
+def remainingArchived : Prop :=
+  ∀ key : ArchivedMatrices.ArchivedMatrixKey,
+    (ArchivedMatrices.archivedSpec key).spec.isDirect = false → ArchivedMatrices.archivedRankOK key
+
+/-- Assemble the exact numerical boundary from the 22 checked inequalities
+and the 365 remaining rank propositions. -/
+theorem extended_of_checked_rectangles_and_direct
+    (rectangles : checkCubicRectangles = true)
+    (direct : ArchivedMatrices.checkDirectArchive = true)
+    (original : remainingOriginal) (archived : remainingArchived)
+    (seeds : SeedsOK finishingSeedIds) : ExtendedComputeOK := by
+  refine ⟨original_of_checked_rectangles rectangles original, ?_, seeds⟩
+  intro key
+  cases h : (ArchivedMatrices.archivedSpec key).spec.isDirect
+  · exact archived key h
+  · exact ArchivedMatrices.checkDirectArchive_sound direct key h
+
+/-- Classification using the two verified numerical checkers for their
+respective families and explicit rank premises for the remaining families. -/
+theorem classification_of_checked_rectangles_and_direct (K : Type*) [Field K] [CharZero K]
+    (rectangles : checkCubicRectangles = true)
+    (direct : ArchivedMatrices.checkDirectArchive = true)
+    (original : remainingOriginal) (archived : remainingArchived) (seeds : SeedsOK finishingSeedIds)
+    {plans : Array PacketData.PlanLiteral} {routes : List FiniteRoute}
+    (replay : checkFiniteArchiveWithQuarticPilot plans routes = true)
+    (k d r : ℕ) (hk : 3 ≤ k) (hd : 3 ≤ d) :
+    fullGenericRank K (k-1) (k+d) r = expectedRank k d r :=
+  classification_of_checked_final_archive K
+    (extended_of_checked_rectangles_and_direct rectangles direct original archived seeds)
+    replay k d r hk hd
 
 end
 end BDD.GeneralDegree.MatrixCheckIntegration

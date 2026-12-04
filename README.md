@@ -76,8 +76,12 @@ Look for `Compiled Lean rank coverage 387/387`. The report is saved to
 `verification/matrix/verification_state_lean/report.json`. To resume an
 interrupted run, reuse the same executable and state directory. Python binds
 the inputs to the registry and schedules the jobs. Lean constructs the
-matrices and computes their ranks. The full optimized executable's
-soundness proof is still in progress. [Lean verifier guide](verification/matrix/LEAN_MATRIX_REPLAY.md)
+matrices and computes their ranks. The direct binary family has an
+end-to-end Lean soundness theorem for all 20 literal registry entries.
+Run its exact acceptance check with
+`lake env lean --run tools/CheckDirectBinaryArchive.lean`.
+The other optimized backends remain under soundness development.
+[Lean verifier guide](verification/matrix/LEAN_MATRIX_REPLAY.md)
 
 #### Faster alternative: Python/C++ verifier
 

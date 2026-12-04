@@ -83,17 +83,33 @@ masks. `pack_radial_det` and `pack_replacement_det` compose this result
 with coordinate packing to identify both kinds of graph-matrix entry
 for any correctly labeled row.
 
-The remaining direct-binary work is to certify the row enumeration
-`masks n k` as a bijection with the size-`k` subsets of the ambient axes,
-then connect the graph and prefix loops to the fixed Lean registry. In
-particular, the row bijection must send each packed index to the subset
-whose characteristic mask equals the array entry at that index.
-The 20 direct assertions remain rank
-premises in the classification. The rebuilt executable passed all 20 direct assertions in 11 jobs. The
-largest direct job took 2.80 seconds on the Linux development runner.
-A modified witness with a damaged identity chart was rejected before
-any rank result was emitted. The audited soundness results use
-only `propext`, `Classical.choice`, and `Quot.sound`.
+## End-to-end soundness for the direct binary archive
+
+`checkBinaryRows_layout` proves that the direct backend's row checks give
+a bijection between packed row indices and the exterior coordinate subsets.
+`directRank_sound` combines this with the radial and replacement determinant
+proofs and the pivot invariant. `CheckedSpec.checkDirect_sound` specializes
+the result to the matrix named by its Lean archive entry.
+
+The theorem `checkDirectArchive_sound` takes the exact Boolean
+`checkDirectArchive = true` and supplies every direct rank assertion.
+`directArchiveKeys_length` kernel-checks that this selector covers exactly
+20 entries. Run the Boolean on the literal registry with:
+
+```sh
+lake env lean --run tools/CheckDirectBinaryArchive.lean
+```
+
+This command reads its inputs from the Lean registry. The JSON launcher
+uses the same row validator and rank routine with independently bound source
+files. The literal-registry command gives the precise acceptance used by
+the theorem, and its execution is recorded separately from the JSON run.
+The equality `checkDirectArchive = true` remains a computational premise.
+The rank proofs and the acceptance check run separately from the main proof.
+
+`extended_of_checked_rectangles_and_direct` now assembles `ExtendedComputeOK`
+from this acceptance, the separately verified rectangle Boolean, and the
+remaining 365 rank propositions.
 
 Use a fresh state directory for the rebuilt executable so the original
 387-case ledger is preserved.
