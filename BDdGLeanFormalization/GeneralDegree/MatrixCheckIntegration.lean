@@ -1,0 +1,120 @@
+module
+
+public import BDdGLeanFormalization.GeneralDegree.CubicAlternative.QuarticMarkedPilot
+public import BDdGLeanFormalization.Rank.Elimination
+
+/-! # Verified numerical checker integration for the two cubic rectangles -/
+
+namespace BDD.GeneralDegree.MatrixCheckIntegration
+
+open Trivector Trivector.Archived RankCertificate CubicAlternative
+
+@[expose] public section
+
+/-- Reference elimination with materialized columns. -/
+def countPivots {K : Type*} [Field K] [DecidableEq K] {n : ℕ} :
+    ℕ → List (Vector K n) → ℕ
+  | 0, _ | _+1, [] => 0
+  | fuel+1, x :: xs =>
+    match (List.finRange n).find? (fun i => decide (x.get i ≠ 0)) with
+    | none => countPivots fuel xs
+    | some i =>
+      let inverse := (x.get i)⁻¹
+      let pivot := Vector.ofFn (fun j => inverse * x.get j)
+      1 + countPivots fuel (xs.map fun y =>
+        let coefficient := y.get i
+        Vector.ofFn (fun j => y.get j - coefficient * pivot.get j))
+
+private theorem countPivots_eq {K : Type*} [Field K] [DecidableEq K] {n : ℕ}
+    (fuel : ℕ) (xs : List (Vector K n)) :
+    countPivots fuel xs =
+      (eliminateAux (List.finRange n) fuel (xs.map Vector.get)).pivots.length := by
+  induction fuel generalizing xs with
+  | zero => rfl
+  | succ fuel ih =>
+    cases xs with
+    | nil => rfl
+    | cons x xs =>
+      rw [countPivots, List.map_cons, eliminateAux]
+      cases (List.finRange n).find? (fun i => decide (x.get i ≠ 0)) with
+      | none => exact ih xs
+      | some i =>
+        dsimp only
+        rw [ih, List.map_map, List.map_map]
+        have he : (fun y : Vector K n => (Vector.ofFn (fun j => y.get j - y.get i *
+            (Vector.ofFn (fun j => (x.get i)⁻¹ * x.get j)).get j)).get) =
+            fun y => clear x.get i y.get := by
+          funext y j
+          simp [Vector.get, clear_apply]
+          rfl
+        simp only [Function.comp_def, he, List.length_cons, Nat.add_comm]
+
+/-- Boolean rank check on a matrix with finite ordinal indices. -/
+def checkRank {K : Type*} [Field K] [DecidableEq K] {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) K) (target : ℕ) : Bool :=
+  decide (target ≤ countPivots n ((List.finRange n).map (fun i => Vector.ofFn (A.col i))))
+
+theorem checkRank_eq_true_iff {K : Type*} [Field K] [DecidableEq K] {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) K) (target : ℕ) :
+    checkRank A target = true ↔ target ≤ A.rank := by
+  rw [checkRank, decide_eq_true_eq, countPivots_eq, List.map_map]
+  have hc : Vector.get ∘ (fun i => Vector.ofFn (A.col i)) = A.col := by
+    funext i j
+    simp [Vector.get]
+    rfl
+  rw [hc, ← eliminate_matrix_rank A (List.finRange m) (List.finRange n)
+    (fun _ => by simp) (fun _ => by simp), eliminate, List.length_map, List.length_finRange]
+
+/-- Check the two literal matrices in the original numerical registry. -/
+def checkCubicRectangles : Bool :=
+  checkRank (rectangleMatrix (d := 4) (by decide)) (rectWidth 4) &&
+    checkRank (rectangleMatrix (d := 5) (by decide)) (rectWidth 5)
+
+/-- The remaining original obligations, after removing the two rectangles. -/
+def remainingOriginal : Prop :=
+  ∀ key : BDD.Computations.ComputationKey,
+    (match key with
+    | .inl .rectangleFour | .inl .rectangleFive => False
+    | _ => True) → BDD.Computations.rankOK key
+
+theorem original_of_checked_rectangles (checked : checkCubicRectangles = true)
+    (remaining : remainingOriginal) : BDD.Computations.ComputeOK := by
+  have h := Bool.and_eq_true_iff.mp checked
+  intro key
+  rcases key with key | key
+  · cases key with
+    | rectangleFour => exact (checkRank_eq_true_iff _ _).mp h.1
+    | rectangleFive => exact (checkRank_eq_true_iff _ _).mp h.2
+    | _ => exact remaining _ trivial
+  · exact remaining _ trivial
+
+/-- Classification with the rectangle ranks supplied by their Boolean checker.
+The other matrix premises and the replay premise are still explicit. -/
+theorem classification_of_checked_rectangles (K : Type*) [Field K] [CharZero K]
+    (rectangles : checkCubicRectangles = true) (original : remainingOriginal)
+    (archived : ArchivedMatrices.ArchivedRanksOK) (seeds : SeedsOK finishingSeedIds)
+    {plans : Array PacketData.PlanLiteral} {routes : List FiniteRoute}
+    (replay : checkFiniteArchiveWithQuarticPilot plans routes = true)
+    (k d r : ℕ) (hk : 3 ≤ k) (hd : 3 ≤ d) :
+    fullGenericRank K (k-1) (k+d) r = expectedRank k d r :=
+  classification_of_checked_final_archive K
+    ⟨original_of_checked_rectangles rectangles original, archived, seeds⟩ replay k d r hk hd
+
+open BDD.Geometry in
+/-- Projective secant dimension with the same checked rectangle premises. -/
+theorem projective_chart_of_checked_rectangles (K : Type*) [Field K] [CharZero K]
+    (rectangles : checkCubicRectangles = true) (original : remainingOriginal)
+    (archived : ArchivedMatrices.ArchivedRanksOK) (seeds : SeedsOK finishingSeedIds)
+    {plans : Array PacketData.PlanLiteral} {routes : List FiniteRoute}
+    (replay : checkFiniteArchiveWithQuarticPilot plans routes = true)
+    {k d r : ℕ} (hk : 3 ≤ k) (hd : 3 ≤ d) (hr : 0 < r)
+    (t : Set.powersetCard (Fin (k+d)) (k-1+1)) :
+    ringKrullDim (MvPolynomial (Set.powersetCard (Fin (k+d)) (k-1+1)) K ⧸
+      pointIdeal (projectiveChartImage
+        (projectiveClosure (projectivize (affineSecantPoints K (k-1) (k+d) r))) t)) + 1 =
+      expectedRank k d r :=
+  projective_chart_of_checked_final_archive K
+    ⟨original_of_checked_rectangles rectangles original, archived, seeds⟩ replay hk hd hr t
+
+end
+end BDD.GeneralDegree.MatrixCheckIntegration

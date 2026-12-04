@@ -1,0 +1,16 @@
+import BDdGLeanFormalization.GeneralDegree.MatrixCheckIntegration
+
+open BDD.GeneralDegree.MatrixCheckIntegration
+
+#check classification_of_checked_rectangles
+#check projective_chart_of_checked_rectangles
+#print axioms checkRank_eq_true_iff
+#print axioms original_of_checked_rectangles
+#print axioms classification_of_checked_rectangles
+#print axioms projective_chart_of_checked_rectangles
+
+def main : IO Unit := do
+  let start ← IO.monoMsNow
+  unless checkCubicRectangles do
+    throw (IO.userError "cubic rectangle rank check failed")
+  IO.println s!"Both cubic rectangle checks passed in {(← IO.monoMsNow) - start} ms."

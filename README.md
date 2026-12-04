@@ -29,7 +29,7 @@ The recorded tools and model versions are **ChatGPT with GPT-6 Pro and GPT-6.2**
 
 1. **Lean mathematics.** The formal development proves the uniform results, the exceptional ranks, the soundness of the local replay rules, and the final implication for every order. The [classification theorem and dimension corollaries](BDdGLeanFormalization/GeneralDegree/CubicAlternative/QuarticMarkedPilot.lean) are kernel-checked under the two explicit computational premises below. The [proof map](FINAL_PROOF_MAP.md) locates the arguments, and the [elaborated audit](FINAL_REPLAY_LEAN_AUDIT.txt) records their hypotheses and axiom dependencies.
 2. **Lean replay.** The executable replays the finite specialization records and checks coverage of all **71,961 ordinary finite keys**, using the cases already proved in Lean where available. Its acceptance supplies the premise `checkFinalReplay records = true`.
-3. **Exact matrix ranks.** The independent numerical verifier establishes the **387 explicit rank inequalities** in `ExtendedComputeOK`. The registry comprises 139 original inequalities, 200 archived matrix inequalities, and 48 cubic seed inequalities. The verifier uses Python and C++ with exact finite-field arithmetic. [Lean rank registry](BDdGLeanFormalization/GeneralDegree/FiniteCompletion.lean)
+3. **Exact matrix ranks.** Two independent implementations verify the **387 explicit rank inequalities** in `ExtendedComputeOK`. The registry comprises 139 original inequalities, 200 archived matrix inequalities, and 48 cubic seed inequalities. The recommended verifier performs the exact finite-field arithmetic in compiled Lean. A faster Python/C++ verifier is also available. [Lean rank registry](BDdGLeanFormalization/GeneralDegree/FiniteCompletion.lean)
 
 The two executions provide external computational evidence for the two premises. The Lean kernel checks their mathematical consequences. The full archive acceptance equality and all 387 rank inequalities remain computational premises of the released Lean theorem.
 
@@ -62,6 +62,28 @@ lake env lean --run tools/ExportFiniteReplayKeys.lean --test-coverage
 A fresh clone of `v1.0` reproduced this result on Linux x86-64. The cached project build took 6.8 s, and the single replay took 25 min 13 s. [Replay inputs and verification record](data/release-replay/README.md#reproduction-on-a-fresh-clone)
 
 ### 3. Verify the 387 rank inequalities
+
+#### Recommended: compiled Lean verifier
+
+From the repository root, with Python 3.10 or later:
+
+```sh
+lake --wfail build leanMatrixReplay
+python verification/matrix/run_lean.py run --workers 4
+```
+
+Look for `Compiled Lean rank coverage 387/387`. The report is saved to
+`verification/matrix/verification_state_lean/report.json`. To resume an
+interrupted run, reuse the same executable and state directory. Python binds
+the inputs to the registry and schedules the jobs. Lean constructs the
+matrices and computes their ranks. The full optimized executable's
+soundness proof is still in progress. [Lean verifier guide](verification/matrix/LEAN_MATRIX_REPLAY.md)
+
+#### Faster alternative: Python/C++ verifier
+
+This implementation checks the same 387 inequalities with exact finite-field
+arithmetic. Its implementation has no Lean soundness proof. It can also
+serve as an independent cross-check.
 
 The repository includes the [matrix verifier and all input data](verification/matrix/README.md).
 From the repository root, run these setup commands with 64-bit Python 3.10 or later.

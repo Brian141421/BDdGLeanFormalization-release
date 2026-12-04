@@ -35,3 +35,24 @@ Selecting a single assertion runs its entire source job. For cyclic and nested j
 The new runner requires a matching result from compiled Lean for every selected assertion. Several binary paths stop increasing the lower bound once the requested target is reached. The report therefore records lower bounds, even where an algorithm computed the exact rank. Source binding and expected counts are inherited from the release registry. The original C++/Python verification commands are still available for independent comparison.
 
 The new executable and its ledger are computational evidence for the 387 inequalities. The proof connecting the efficient executable end to end to `ExtendedComputeOK` remains open. In particular it must connect each literal matrix construction, the finite-field elimination, and the cyclic and nested quotient implementations to the semantic rank definitions. No acceptance result from this runner is imported into the main theorem.
+
+## First soundness integration
+
+`MatrixCheckIntegration.checkCubicRectangles` uses a verified reference
+eliminator with cached columns. It reads the two literal matrices in
+`BDD.Computations.cubicRankOK`. The theorem `checkRank_eq_true_iff`
+relates the pivot count to Mathlib matrix rank. The classification and
+projective chart wrappers consume this Boolean premise and pass the
+resulting rank bounds to the existing theorems. They still take the other
+385 rank assertions and the finite replay acceptance as premises.
+
+This checker provides a verified path for those two matrices. Equivalence
+with the separate fast executable used for the 387-case run remains open.
+The 387-case compiled executable has completed on Linux and Windows.
+
+```sh
+lake env lean --run tools/MatrixCheckIntegrationAudit.lean
+```
+
+The audit prints the actual wrapper signatures, checks their axiom
+dependencies, and evaluates the two rectangle checks outside the kernel.
