@@ -45,5 +45,11 @@ def checkOneBlock (n e : Nat) : Bool :=
   let defect := ((9*n*n-3*n)/2+5)%81
   checkMixedRank n false (mixedPoints n e) (if e == 0 then size-defect else size)
 
+/-- Evaluate the monitored check and both one-block orders for each dimension.
+The verified archive uses the monitored dimension 54 and dimensions 31 through 57. -/
+def checkMixedBatch (monitoredDimension : Nat) (dimensions : List Nat) : Bool :=
+  checkMixedRank monitoredDimension true monitoredPoints 18954 &&
+    dimensions.all (fun n => checkOneBlock n 0 && checkOneBlock n 1)
+
 end
 end BDD.NumericalReplay

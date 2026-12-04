@@ -13,9 +13,6 @@ def checkOrdinaryRank (n r expected target : Nat) : Bool :=
     decide (target ≤ (binaryGraphRun rows 3 n r (Trivector.ArchivedCubicData.ordinary[n-14]!)
       false target).rank)
 
-/-- The number of exterior cube coordinates, computed without expanding a row list. -/
-def ordinaryRowCount (n : Nat) : Nat := n*(n-1)*(n-2)/6
-
 def checkOrdinaryLower (i : Nat) : Bool :=
   let n := i + 14
   let size := ordinaryRowCount n

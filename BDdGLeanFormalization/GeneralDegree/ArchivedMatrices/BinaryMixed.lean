@@ -259,7 +259,7 @@ theorem checkOneBlock_sound {n : Nat} (e : Fin 2) (hi : n ≤ 57)
     unfold checkOneBlock at accepted
     rw [← htarget]
     exact accepted
-  exact checkMixedRank_sound false _ _ (keepF n) _ 
+  exact checkMixedRank_sound false _ _ (keepF n) _
     (fun t => finSumFinEquiv.symm (Fin.cast (mixedPoints_size n e.val) t))
     (mixedPoints_match n e) (fun s m code mem => filteredRow_left s m code (left_filter mem)) ok
 
@@ -281,8 +281,7 @@ def CubicKey.isMixed : CubicKey → Bool
 
 /-- The Boolean boundary for the mixed cubic archive. -/
 def checkMixedArchive : Bool :=
-  checkMixedRank 54 true monitoredPoints 18954 && (List.range' 31 27).all
-    (fun n => checkOneBlock n 0 && checkOneBlock n 1)
+  checkMixedBatch 54 (List.range' 31 27)
 
 theorem checkMixedArchive_sound (accepted : checkMixedArchive = true)
     (key : CubicKey) (used : CubicKey.isMixed key = true) : cubicRankOK key := by

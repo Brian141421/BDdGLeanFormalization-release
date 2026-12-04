@@ -4,8 +4,7 @@ open BDD.NumericalReplay
 
 def main (args : List String) : IO Unit := do
   let accepted ← match args with
-    | [] => pure (checkMixedRank 54 true monitoredPoints 18954 &&
-        (List.range' 31 27).all (fun n => checkOneBlock n 0 && checkOneBlock n 1))
+    | [] => pure (checkMixedBatch 54 (List.range' 31 27))
     | ["monitored"] => pure (checkMixedRank 54 true monitoredPoints 18954)
     | [dimension] =>
       let some n := dimension.toNat?
