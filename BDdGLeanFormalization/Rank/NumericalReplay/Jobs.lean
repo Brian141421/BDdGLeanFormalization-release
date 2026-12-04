@@ -215,7 +215,7 @@ private def nestedInput (data : Json) : Except String NestedPilot.Input := do
   checkThat (p == 3) "nested field must be F3"
   return ⟨k,n,g,weights,seeds⟩
 
-private def cyclicInput (data : Json) : Except String CyclicInput := do
+def decodeCyclicInput (data : Json) : Except String CyclicInput := do
   let n ← field data "n"
   let g : Nat := (field data "group_order").toOption.getD n
   return ⟨n, ← field data "k", ← field data "p",g, ← field data "zeta",
@@ -241,7 +241,7 @@ def verify (family : String) (data config : Json) (entries : Array Assertion) :
       if a.order == result.upperOrder then return result.upperRank
       throw (IO.userError "nested order is outside the checked checkpoints")
   | "cyclic" =>
-    let input ← lift (cyclicInput data)
+    let input ← lift (decodeCyclicInput data)
     for a in entries do
       lift (counts a (choose input.n input.k) (a.order*(input.k*(input.n-input.k)+1)) input.p)
     let (rows,ranks) ← cyclic input (entries.map (·.order))

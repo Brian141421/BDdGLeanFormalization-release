@@ -1,27 +1,9 @@
-import BDdGLeanFormalization.Rank.NumericalReplay.Prime
+import BDdGLeanFormalization.Rank.NumericalReplay.CyclicInput
 import BDdGLeanFormalization.Rank.NestedPilot.Compute
 
 namespace BDD.NumericalReplay
 
 open NestedPilot
-
-abbrev Graph := Array (Array Nat)
-
-def chart (frame : Graph) (k n p : Nat) : Bool :=
-  frame.size == k && (Array.range k).all fun i =>
-    let row := frame[i]!
-    row.size == n && row.all (· < p) &&
-      (Array.range k).all fun j => row[j]! == (if i == j then 1 else 0)
-
-def sameOrbit (frame : Graph) (orbit : Array Graph) (weights : Array Nat)
-    (powers : Array Nat) (p : Nat) : Bool :=
-  let n := weights.size
-  orbit.size == n && (Array.range n).all fun t =>
-    let point := orbit[t]!
-    point.size == frame.size && (Array.range frame.size).all fun i =>
-      point[i]!.size == n && (Array.range n).all fun j =>
-        let character := (weights[j]!+n-weights[i]!)%n
-        point[i]![j]! == (frame[i]![j]! * powers[t*character%n]!)%p
 
 private def wedge (e : Exterior) (p : Nat) (frame : Graph) : Dense := Id.run do
   let mut previous : Dense := #[1]
@@ -66,26 +48,11 @@ private def tangent (e : Exterior) (rows : Array Nat) (p k n : Nat)
         columns := columns.set! (col*rows.size+r) v
   return (Array.range d).map fun i => columns.extract (i*rows.size) ((i+1)*rows.size)
 
-structure CyclicInput where
-  n : Nat
-  k : Nat
-  p : Nat
-  groupOrder : Nat
-  zeta : Nat
-  weights : Array Nat
-  seeds : Array Graph
-  points : Array Graph
-  orbits : Array (Array Graph)
-
 def cyclic (input : CyclicInput) (orders : Array Nat) : IO (Nat × Array Nat) := do
-  let {n,k,p,groupOrder,zeta,weights,seeds,points,orbits} := input
-  unless groupOrder == n && k > 0 && k ≤ 10 && k < n && n < 63 &&
-      p < 32768 && primeField p && n%p != 0 && weights.size == n && weights.all (· < n) &&
-      zeta < p && powMod zeta n p == 1 &&
-      (Array.range n).all (fun i => i == 0 || powMod zeta i p != 1) &&
-      seeds.size == orbits.size && (seeds ++ points).all (chart · k n p) do
+  let {n,k,p,groupOrder := _,zeta,weights,seeds,points,orbits} := input
+  unless input.headerOK do
     throw (IO.userError "invalid cyclic header or graph chart")
-  let powers := (Array.range n).map fun i => powMod zeta i p
+  let powers := cyclicPowers n p zeta
   for i in [:seeds.size] do
     unless sameOrbit seeds[i]! orbits[i]! weights powers p do
       throw (IO.userError s!"cyclic orbit {i} does not match the stored points")

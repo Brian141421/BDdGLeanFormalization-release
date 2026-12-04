@@ -267,3 +267,34 @@ propositions. For the cyclic family, the outstanding connection is from
 the stored orbit and frame literals to the actual determinant columns,
 their character blocks, and the concatenation of the projected columns.
 The packed F₃ nested engine has a separate representation.
+
+## Cyclic orbit and packed input soundness
+
+`cyclicRootOK_sound` proves that the accepted root has the required order.
+`sameOrbit_sound` identifies each accepted explicit orbit frame with its
+diagonal transform in the normalized chart. `graphColumnVector_diagonal`
+matches the radial and replacement determinant columns to their coordinate
+characters, up to invertible column scalars. The compiled tangent routine
+appends the replacement axis to the cofactor rows.
+`graphColumnVector_append_replacement` identifies the sign incurred when
+moving that row back to its original position.
+
+`packedCyclic_span` identifies the entire packed registry matrix's column
+span as the sum of the orbit span and the ordinary prefix span.
+`rank_add_cyclicOrbit` proves that local pivot counts and the rank of the
+ordinary columns in the assembled quotient give a lower bound for this
+sum. Its local kernels may be any proved subspaces of the restricted seed
+spans.
+
+```sh
+lake --wfail build leanMatrixReplay
+lake env lean --run tools/CyclicInputRegression.lean
+lake env lean tools/CyclicReplaySoundAudit.lean
+```
+
+The input regression accepted all 59 cyclic entries against the literal
+Lean registry in about 8 seconds, and rejected an altered Gr(4,13) orbit.
+It checks scalar data, charts, orbit coordinates, and both endpoints of
+each available packed prefix. The 59 cyclic rank premises remain explicit.
+The remaining link is the executable exterior and cofactor tables and the
+concatenation of the projected columns.
