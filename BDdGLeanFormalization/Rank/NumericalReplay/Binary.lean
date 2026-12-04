@@ -1,6 +1,9 @@
-import Std.Data.HashSet
+module
+
+public import Std.Data.HashSet
 
 namespace BDD.NumericalReplay
+@[expose] public section
 
 abbrev Frame := Array Nat
 
@@ -22,7 +25,7 @@ def masks (n k : Nat) : Array Nat := Id.run do
     mask := next ||| (((mask ^^^ next)/low) >>> 2)
   return result
 
-private def wedge (vs : Frame) : Array Nat := Id.run do
+def binaryWedge (vs : Frame) : Array Nat := Id.run do
   let mut out := #[0]
   for v in vs do
     let mut next : Std.HashSet Nat := {}
@@ -43,15 +46,36 @@ structure BinaryState where
   rank : Nat := 0
   count : Nat := 0
 
-def BinaryState.empty (rows : Array Nat) : BinaryState := Id.run do
-  let mut indices := Std.HashMap.emptyWithCapacity rows.size
-  for i in [:rows.size] do indices := indices.insert rows[i]! i
-  return ⟨indices, Array.replicate rows.size 0, 0, 0⟩
+def BinaryState.empty (rows : Array Nat) : BinaryState :=
+  let indices := Id.run do
+    let mut indices := Std.HashMap.emptyWithCapacity rows.size
+    for i in [:rows.size] do indices := indices.insert rows[i]! i
+    return indices
+  ⟨indices, Array.replicate rows.size 0, 0, 0⟩
 
-def BinaryState.push (s : BinaryState) (target : Nat) (terms : Array Nat)
-    (axis : Option Nat := none) : BinaryState := Id.run do
-  let s := { s with count := s.count+1 }
-  if s.rank >= target then return s
+/-- Reduce a packed column against the occupied leading-bit pivots. -/
+def findPackedPivot (pivots : @& Array Nat) : Nat → Nat → Option (Nat × Nat)
+  | 0, _ => none
+  | fuel+1, x =>
+    if x == 0 then none
+    else
+      let p := x.log2
+      let old := pivots[p]!
+      if old == 0 then some (p, x) else findPackedPivot pivots fuel (x ^^^ old)
+
+/-- Insert a packed column into the pivot table, if it supplies a new pivot. -/
+def BinaryState.insertPacked (s : BinaryState) (x : Nat) : BinaryState :=
+  match findPackedPivot s.pivots s.pivots.size x with
+  | none => s
+  | some (p, y) => { s with pivots := s.pivots.set! p y, rank := s.rank+1 }
+
+/-- Assemble little-endian 64-bit limbs into one arbitrary-width binary column. -/
+def assembleWords (words : Array UInt64) : Nat :=
+  words.foldr (fun word high => word.toNat ||| (high <<< 64)) 0
+
+/-- Pack the selected exterior coordinates into the binary pivot routine's input. -/
+def BinaryState.packColumn (s : BinaryState) (terms : Array Nat)
+    (axis : Option Nat := none) : Nat := Id.run do
   let mut words : Array UInt64 := Array.replicate ((s.pivots.size+63)/64) 0
   for term in terms do
     let mut term := term
@@ -60,16 +84,13 @@ def BinaryState.push (s : BinaryState) (target : Nat) (terms : Array Nat)
       term := term ||| (1 <<< j)
     if let some i := s.indices[term]? then
       words := words.modify (i/64) (· ||| (1 <<< (i%64).toUInt64))
-  let mut x := 0
-  for i in [:words.size] do x := (x <<< 64) ||| words[words.size-1-i]!.toNat
-  for _ in [:s.pivots.size] do
-    if x == 0 then break
-    let p := x.log2
-    let old := s.pivots[p]!
-    if old == 0 then
-      return { s with pivots := s.pivots.set! p x, rank := s.rank+1 }
-    x := x ^^^ old
-  return s
+  return assembleWords words
+
+def BinaryState.push (s : BinaryState) (target : Nat) (terms : Array Nat)
+    (axis : Option Nat := none) : BinaryState :=
+  let next := { s with count := s.count+1 }
+  if s.rank >= target then next
+  else next.insertPacked (s.packColumn terms axis)
 
 def without (xs : Array α) (i : Nat) : Array α :=
   xs.extract 0 i ++ xs.extract (i+1) xs.size
@@ -78,9 +99,9 @@ def BinaryState.graph (s : BinaryState) (target n : Nat) (frame : Frame)
     (adapted : Bool) : BinaryState := Id.run do
   let k := frame.size
   let mut s := s
-  if adapted then s := s.push target (wedge frame)
+  if adapted then s := s.push target (binaryWedge frame)
   for i in [:k] do
-    let cofactor := if s.rank < target then wedge (without frame i) else #[]
+    let cofactor := if s.rank < target then binaryWedge (without frame i) else #[]
     for j in [if adapted then k else 0:n] do
       s := s.push target cofactor (some j)
   return s
@@ -90,12 +111,12 @@ def BinaryState.cone (s : BinaryState) (target n : Nat) (frame : Frame)
   let k := frame.size
   let mut s := s
   if paired then
-    s := s.push target (wedge frame)
+    s := s.push target (binaryWedge frame)
     for i in [k-2:k] do
-      let cofactor := if s.rank < target then wedge (without frame i) else #[]
+      let cofactor := if s.rank < target then binaryWedge (without frame i) else #[]
       for j in [k:n] do s := s.push target cofactor (some j)
   else
-    let terms := if s.rank < target then wedge frame else #[]
+    let terms := if s.rank < target then binaryWedge frame else #[]
     for j in [k:n] do s := s.push target terms (some j)
   return s
 
@@ -104,7 +125,8 @@ def BinaryState.cubicSeed (s : BinaryState) (target n : Nat) (tag : String) (fra
   match tag with
   | "A" => s.cone target n frame false
   | "B" => (Array.range 4).foldl
-      (fun state i => state.push target (if state.rank < target then wedge (without frame i) else #[])) s
+      (fun state i => state.push target (if state.rank < target then binaryWedge (without frame i) else #[])) s
   | _ => s.graph target n frame true
 
+end
 end BDD.NumericalReplay

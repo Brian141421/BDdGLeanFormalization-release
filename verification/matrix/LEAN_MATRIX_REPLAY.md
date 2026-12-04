@@ -56,3 +56,37 @@ lake env lean --run tools/MatrixCheckIntegrationAudit.lean
 
 The audit prints the actual wrapper signatures, checks their axiom
 dependencies, and evaluates the two rectangle checks outside the kernel.
+
+## Packed binary elimination soundness
+
+The executable's packed binary path calls `assembleWords` and
+`BinaryState.insertPacked` from the byte-packing and pivot loops.
+`assembleWords_testBit` proves the exact bit position of every limb.
+`BinaryState.push_sound` proves that the actual push operation preserves
+the pivot count and span invariant, including when it stops at the
+requested target. `packed_elimination_rank_le` gives the matrix-rank
+consequence for a list of packed columns with the specified width and
+entrywise decoding.
+
+The remaining direct-binary obligation is to identify each packed
+column generated from an archived graph frame with the corresponding
+column of `ArchivedMatrices.Spec.matrix` over `ZMod 2`. This requires
+identifying the enumeration `masks n k` with the exterior row index and
+showing that `binaryWedge` and `packColumn` produce the radial determinant
+and signed replacement columns in that enumeration. The JSON witness
+binding and the executable's accepted prefixes must then be connected
+to the fixed Lean registry. The 20 direct assertions remain rank
+premises in the classification. The rebuilt executable passed all 20 direct assertions in 11 jobs. The
+largest direct job took 1.98 seconds on the Linux development runner.
+A modified witness with a damaged identity chart was rejected before
+any rank result was emitted. All three audited soundness results use
+only `propext`, `Classical.choice`, and `Quot.sound`.
+
+Use a fresh state directory for the rebuilt executable so the original
+387-case ledger is preserved.
+
+```sh
+lake env lean tools/BinaryReplaySoundAudit.lean
+lake env lean tools/LeanMatrixReplayRegression.lean
+python verification/matrix/run_lean.py run --family direct --workers 4 --state verification/matrix/verification_state_lean/direct-recheck
+```
