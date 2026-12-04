@@ -29,20 +29,22 @@ def masks (n k : Nat) : Array Nat := Id.run do
 def toggleMask (support : Std.HashSet Nat) (mask : Nat) : Std.HashSet Nat :=
   if support.contains mask then support.erase mask else support.insert mask
 
-def binaryWedge (vs : Frame) : Array Nat := Id.run do
-  let mut out := #[0]
-  for v in vs do
-    let mut next : Std.HashSet Nat := {}
-    for a in out do
-      let mut rest := v ^^^ (v &&& a)
-      for _ in [:v.log2+1] do
-        if rest == 0 then break
-        let low := 1 <<< (rest ^^^ (rest-1)).log2
-        let t := a ||| low
-        next := toggleMask next t
-        rest := rest-low
-    out := next.toArray
-  return out
+/-- Whether a vector supplies an axis which is absent from the existing mask. -/
+def wedgeEligible (vector term axis : Nat) : Bool :=
+  vector.testBit axis && !term.testBit axis
+
+/-- Add all terms obtained by extending one existing mask. -/
+def extendMask (vector term : Nat) (support : Std.HashSet Nat) : Std.HashSet Nat :=
+  (Array.range (vector.log2 + 1)).foldl (fun next axis =>
+    if wedgeEligible vector term axis then toggleMask next (term ||| (1 <<< axis)) else next)
+    support
+
+/-- Compute one exterior multiplication in sparse binary coordinates. -/
+def wedgeStep (terms : Array Nat) (vector : Nat) : Array Nat :=
+  (terms.foldl (fun next term => extendMask vector term next) (∅ : Std.HashSet Nat)).toArray
+
+def binaryWedge (vs : Frame) : Array Nat :=
+  vs.foldl wedgeStep #[0]
 
 structure BinaryState where
   indices : Std.HashMap Nat Nat

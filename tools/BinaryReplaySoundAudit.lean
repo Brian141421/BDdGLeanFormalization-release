@@ -1,4 +1,4 @@
-import BDdGLeanFormalization.Rank.NumericalReplay.BinarySound
+import BDdGLeanFormalization.Rank.NumericalReplay.BinaryWedgeSound
 
 open BDD.NumericalReplay
 
@@ -16,3 +16,12 @@ open BDD.NumericalReplay
 #print axioms BinaryState.packColumn_lt_of_layout
 #print axioms BinaryState.push_sound
 #print axioms packed_elimination_rank_le
+
+#check binaryWedge_det
+#check pack_radial_det
+#check pack_axis_det
+#check pack_replacement_det
+#print axioms binaryWedge_det
+#print axioms pack_radial_det
+#print axioms pack_axis_det
+#print axioms pack_replacement_det

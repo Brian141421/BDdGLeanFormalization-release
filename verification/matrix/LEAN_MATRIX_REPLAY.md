@@ -75,16 +75,22 @@ radial term and appending an axis while discarding repetitions.
 padding bits zero. The elimination updates preserve the row table and
 its size.
 
-The remaining direct-binary obligation is to show that `masks n k`
-enumerates the exterior row index without repetition and that
-`binaryWedge` produces precisely those masks with odd determinant
-coefficient. The local support toggle and the initial exclusion of
-repeated axes are proved. The parity theorem for the complete extension
-loop and its identification with the radial and replacement determinants
-remain open. The JSON witness binding and the executable's accepted
-prefixes must then be connected to the fixed Lean registry. The 20 direct assertions remain rank
+`binaryWedge_det` proves that the executable's sparse wedge support
+is exactly the determinant coefficient over `ZMod 2` for any set of
+distinct axes. The proof uses the unsigned Laplace recurrence. The
+extension loop now scans the bounded axis range and toggles the eligible
+masks. `pack_radial_det` and `pack_replacement_det` compose this result
+with coordinate packing to identify both kinds of graph-matrix entry
+for any correctly labeled row.
+
+The remaining direct-binary work is to certify the row enumeration
+`masks n k` as a bijection with the size-`k` subsets of the ambient axes,
+then connect the graph and prefix loops to the fixed Lean registry. In
+particular, the row bijection must send each packed index to the subset
+whose characteristic mask equals the array entry at that index.
+The 20 direct assertions remain rank
 premises in the classification. The rebuilt executable passed all 20 direct assertions in 11 jobs. The
-largest direct job took 2.05 seconds on the Linux development runner.
+largest direct job took 2.80 seconds on the Linux development runner.
 A modified witness with a damaged identity chart was rejected before
 any rank result was emitted. The audited soundness results use
 only `propext`, `Classical.choice`, and `Quot.sound`.
