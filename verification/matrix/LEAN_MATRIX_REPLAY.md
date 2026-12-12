@@ -263,9 +263,8 @@ python verification/matrix/run_lean.py run --id cubic_rectangular-4 --id cubic_r
 ```
 
 The theorem boundary still contains 59 cyclic and 121 nested rank
-propositions. For the cyclic family, the outstanding connection is from
-the stored orbit and frame literals to the actual determinant columns,
-their character blocks, and the concatenation of the projected columns.
+propositions. For the cyclic family, the remaining work includes joining the
+projected columns across characters and verifying the prefix ranks.
 The packed F₃ nested engine has a separate representation.
 
 ## Cyclic orbit and packed input soundness
@@ -318,8 +317,35 @@ the new table checks in that regression.
   entry with the graph columns over the prime field. The latter has the
   fixed column sign from appending the axis.
 
-The correspondence between that sum and the sparse array writes in
-`tangent` remains open. Further work must connect the row blocks, pivot
-tables, concatenated quotient columns and prefix processing to the rank
-lower bound and registry. Both Gr(4,13) assertions passed the revised
-compiled executable. End-to-end proof coverage remains 207/387.
+### Cyclic tangent columns and seed blocks
+
+The executable caches a matching deletion per external axis and row in
+each character block. This replaces the previous scatter writes. It scans
+the row labels once per character and retains only one block's lookup
+table at a time.
+
+* `cofactorEntry_sound` proves that selecting the unique matching term
+  gives the full signed sum, including zero when the axis is absent.
+* `tangent_sound` proves canonical residues and identifies the graph
+  column and sign at every output index, independently of the block.
+* `characterRows_layout` gives a bijection from the selected rows to
+  the character fibre. `seedBlock_sound` proves the pivot invariant for
+  the executable fold over all seed frames.
+* `characterBlock_sound` combines these results to establish the two
+  local premises of `rank_add_cyclicOrbit`. The quotient kernel lies in
+  the restricted seed span and has dimension equal to the pivot count.
+  This uses the checked row and parent tables, matching weights, a prime
+  below 2^32, positive height and the seed frame sizes.
+
+The revised compiled checker passed three assertions across Gr(4,13)
+and Gr(4,23). To reproduce this small run from the project root, use a
+fresh state directory.
+
+```sh
+python verification/matrix/run_lean.py run --id cyclic_gr4_13 --id cyclic_gr4_23 --state tangent-smoke
+```
+
+The remaining steps include proving that concatenation of projected
+ordinary columns agrees with the assembled quotient, validating the
+ordered prefixes, and linking acceptance to the registry. End-to-end
+proof coverage remains 207/387.

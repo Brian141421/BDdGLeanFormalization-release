@@ -1,35 +1,9 @@
-import BDdGLeanFormalization.Rank.NumericalReplay.CyclicWedge
+import BDdGLeanFormalization.Rank.NumericalReplay.CyclicTangent
 import BDdGLeanFormalization.Rank.NestedPilot.Compute
 
 namespace BDD.NumericalReplay
 
 open NestedPilot
-
-private structure Cofactors where
-  radial : Dense
-  omitRows : Array Dense
-  deriving Inhabited
-
-private def cofactors (e : Exterior) (p : Nat) (frame : Graph) : Cofactors :=
-  ⟨cyclicWedge e p frame, (Array.range frame.size).map (fun i => cyclicWedge e p (without frame i))⟩
-
-private def tangent (e : Exterior) (rows : Array Nat) (p k n : Nat)
-    (c : Cofactors) : Array Dense := Id.run do
-  let d := k*(n-k)+1
-  let terms := e.terms[k]!
-  let mut columns := Array.replicate (rows.size*d) 0
-  for r in [:rows.size] do
-    let i := rows[r]!
-    columns := columns.set! r c.radial[i]!
-    for j in [:k] do
-      let t := terms[i*k+j]!
-      if t.axis < k then continue
-      for omitted in [:k] do
-        let v := c.omitRows[omitted]![t.parent]!
-        let v := signedCofactor p t.negative v
-        let col := 1+omitted*(n-k)+t.axis-k
-        columns := columns.set! (col*rows.size+r) v
-  return (Array.range d).map fun i => columns.extract (i*rows.size) ((i+1)*rows.size)
 
 def cyclic (input : CyclicInput) (orders : Array Nat) : IO (Nat × Array Nat) := do
   let {n,k,p,groupOrder := _,zeta,weights,seeds,points,orbits} := input
@@ -48,22 +22,18 @@ def cyclic (input : CyclicInput) (orders : Array Nat) : IO (Nat × Array Nat) :=
   unless checkCyclicRows e n k (choose n k) weights do throw (IO.userError "invalid cyclic rows")
   let seedCof := seeds.map (cofactors e p)
   let pointCof := (points.extract 0 (maximum-orbitPoints)).map (cofactors e p)
-  let mut rowBlocks : Array (Array Nat) := Array.replicate n #[]
-  for i in [:e.characters.size] do
-    rowBlocks := rowBlocks.modify e.characters[i]! (·.push i)
   let d := k*(n-k)+1
   let mut orbitRank := 0
   let mut residual : Array Dense := Array.replicate ((maximum-orbitPoints)*d) #[]
   for i in [:n] do
-    let rows := rowBlocks[i]!
-    let mut block := PrimeState.empty rows.size p
-    for cofs in seedCof do
-      block := block.insertAll (tangent e rows p k n cofs)
+    let rows := characterRows e k i
+    let table := axisTable e rows k (n-k)
+    let block := seedBlock table rows p k (n-k) seedCof
     orbitRank := orbitRank+block.rank
     let kept := block.keep
     if !kept.isEmpty then
       for j in [:pointCof.size] do
-        let cols := tangent e rows p k n pointCof[j]!
+        let cols := tangent table rows p k (n-k) pointCof[j]!
         for a in [:cols.size] do
           let column := block.project kept cols[a]!
           residual := residual.modify (j*d+a) (· ++ column)

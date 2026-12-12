@@ -1,4 +1,4 @@
-import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.CyclicRows
+import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.CyclicTangentSound
 
 open RankCertificate BDD.GeneralDegree.ArchivedMatrices
 
@@ -41,3 +41,18 @@ open BDD.NumericalReplay
 #check cyclicWedge_replacement
 #print axioms cyclicWedge_replacement
 #print axioms replay_choose_eq
+
+#check cofactorEntry_sound
+#print axioms cofactorEntry_sound
+
+#check tangent_sound
+#print axioms tangent_sound
+
+#check seedBlock_sound
+#print axioms seedBlock_sound
+
+#check characterRows_layout
+#print axioms characterRows_layout
+
+#check characterBlock_sound
+#print axioms characterBlock_sound
