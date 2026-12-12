@@ -34,12 +34,9 @@ Selecting a single assertion runs its entire source job. For cyclic and nested j
 
 The new runner requires a matching result from compiled Lean for every selected assertion. Several binary paths stop increasing the lower bound once the requested target is reached. The report therefore records lower bounds, even where an algorithm computed the exact rank. Source binding and expected counts are inherited from the release registry. The original C++/Python verification commands are still available for independent comparison.
 
-The report for 387 assertions records computational evidence. The separate Lean
-acceptance predicates now imply 266 of the 387 inequalities. The 121
-nested sign-orbit inequalities remain explicit premises. No result from
-the Python ledger is imported into the main theorem. The following
-sections trace the integration stages. See [cyclic registry acceptance](#cyclic-registry-acceptance)
-for the current theorem and the direct cyclic test.
+The report for 387 assertions records computational evidence. Lean does
+not import the Python ledger. The following sections trace successive
+stages of the proof, ending with [complete rank checker soundness](#complete-rank-checker-soundness).
 
 ## First soundness integration
 
@@ -426,6 +423,54 @@ For entry 068, Gr(5,16) at order 78, the first four groups of order 16
 passed the 3,584 lower-bound check. The regression rejects a changed XOR
 label and an attempt to include a group of order 8 in that batch. This is
 a compiled Boolean evaluation. The full target is 4,368. The remaining
-groups have orders 8, 4, 1 and 1. Their projected columns, successive
-quotient coordinates and total increments still need to be connected to
-the executable checker. No complete nested assertion is counted yet.
+groups have orders 8, 4, 1 and 1. The next stage handles all of them.
+
+## Complete rank checker soundness
+
+In [MatrixCheckIntegration.lean](../../BDdGLeanFormalization/GeneralDegree/MatrixCheckIntegration.lean),
+`checkAllRanks_sound` proves that acceptance of eight checks implies
+`ExtendedComputeOK`. The checks cover rectangles, direct, ordinary, mixed,
+cone, seed, cyclic and nested entries. They use the literal Lean registry.
+The cyclic and nested witness functions supply auxiliary data whose
+validity is checked. No assumption about the generators is needed.
+
+The three theorems `classification_of_checked_archives`,
+`secant_cone_of_checked_archives` and `projective_chart_of_checked_archives`
+take exactly two computational premises.
+
+```lean
+(ranks : checkAllRanks cw nw = true)
+(replay : checkFiniteArchiveWithQuarticPilot plans routes = true)
+```
+
+They apply over characteristic-zero fields for degree and codimension
+at least three. The projective statement also requires positive order
+and a chart index. Neither equality is proved here. In particular,
+`run_lean.py` uses packed arithmetic for nested jobs. Its 387/387
+report does not evaluate the dense reference checker in this theorem.
+
+### Nested registry tests
+
+`Spec.checkNested_sound` connects the executable lower bound to the
+archived matrix over the field of three elements. At each orbit the
+checker eliminates projected columns in each character block, retains
+quotient coordinates for later columns and combines pairs of blocks
+when the subgroup shrinks. The proof bounds the sum of pivot counts
+by the original rank. An incomplete orbit contributes nothing.
+`checkNestedArchive_sound` applies this proof to all 121 nested entries.
+
+Run from the repository root after building.
+
+```sh
+python tools/check_nested_archive.py nested_gr5_16 nested_gr5_17
+python tools/check_nested_batch.py
+lake env lean tools/NestedShapeRegression.lean
+lake env lean tools/NestedReplaySoundAudit.lean
+```
+
+The first command passed orders 78, 101 and 102 in 393, 959 and 1247 ms
+respectively on the development machine, excluding startup. Omitting
+the names requests all 121 checks and may be expensive. The second
+command includes negative tests for a changed XOR label and mixed group
+sizes. The shape regression kernel-checks that all 121 requested prefixes
+end at whole orbits with nonincreasing power-of-two sizes. These pilots do not constitute a full archive run.

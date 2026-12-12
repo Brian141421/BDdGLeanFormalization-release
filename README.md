@@ -76,11 +76,14 @@ Look for `Compiled Lean rank coverage 387/387`. The report is saved to
 `verification/matrix/verification_state_lean/report.json`. To resume an
 interrupted run, reuse the same executable and state directory. Python binds
 the inputs to the registry and schedules the jobs. Lean constructs the
-matrices and computes rank lower bounds. Separate Boolean checks on the
-literal Lean registry have soundness proofs for 266 inequalities, including
-all 59 cyclic cases. The remaining 121 use nested sign orbits. The verifier guide lists the exact
-acceptance commands and remaining soundness obligations.
-[Lean verifier guide](verification/matrix/LEAN_MATRIX_REPLAY.md)
+matrices and computes rank lower bounds. Lean also proves that the separate Boolean
+`checkAllRanks cw nw = true` implies all **387** inequalities. Together with
+`checkFiniteArchiveWithQuarticPilot plans routes = true`, this suffices for
+the [classification and dimension theorems](BDdGLeanFormalization/GeneralDegree/MatrixCheckIntegration.lean).
+The fast runner uses different algorithms in some families. Its report
+does not establish this new Boolean equality. See the
+[checker soundness guide](verification/matrix/LEAN_MATRIX_REPLAY.md#complete-rank-checker-soundness)
+for the distinction and test commands.
 
 #### Faster alternative: Python/C++ verifier
 

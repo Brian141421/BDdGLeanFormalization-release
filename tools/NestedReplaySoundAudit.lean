@@ -1,4 +1,4 @@
-import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.NestedBatch
+import BDdGLeanFormalization.GeneralDegree.MatrixCheckIntegration
 
 open RankCertificate BDD.GeneralDegree.ArchivedMatrices
 
@@ -55,3 +55,50 @@ open RankCertificate BDD.GeneralDegree.ArchivedMatrices
 
 #check nestedSpan_projected_step
 #print axioms nestedSpan_projected_step
+
+open BDD.GeneralDegree.MatrixCheckIntegration BDD.GeneralDegree.ArchivedMatrices.SignDescent
+
+#check withTable_eq
+#print axioms withTable_eq
+
+#check initial_valid
+#print axioms initial_valid
+
+#check merge_valid
+#print axioms merge_valid
+
+#check valid_after
+#print axioms valid_after
+
+#check pivot_sound
+#print axioms pivot_sound
+
+#check rank_step
+#print axioms rank_step
+
+#check descent_le
+#print axioms descent_le
+
+#check nestedRank_le
+#print axioms nestedRank_le
+
+#check Spec.checkNested_sound
+#print axioms Spec.checkNested_sound
+
+#check nestedArchiveKeys_length
+#print axioms nestedArchiveKeys_length
+
+#check checkNestedArchive_sound
+#print axioms checkNestedArchive_sound
+
+#check checkAllRanks_sound
+#print axioms checkAllRanks_sound
+
+#check classification_of_checked_archives
+#print axioms classification_of_checked_archives
+
+#check secant_cone_of_checked_archives
+#print axioms secant_cone_of_checked_archives
+
+#check projective_chart_of_checked_archives
+#print axioms projective_chart_of_checked_archives

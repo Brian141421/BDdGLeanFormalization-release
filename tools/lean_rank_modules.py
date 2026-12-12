@@ -19,6 +19,8 @@ def run_rank_tool(backend, script, args=()):
         f"NumericalReplay_{part}" for part in
         ("Binary", "Prime", "CyclicInput", "CyclicWedge", "CyclicTangent", backend)
     ]
+    if backend == "NestedDescent":
+        names.insert(-1, "NumericalReplay_NestedRows")
     flags = []
     for name in names:
         stem = f"BDdGLeanFormalization_BDdGLeanFormalization_Rank_{name}"

@@ -2,6 +2,7 @@ module
 
 public import BDdGLeanFormalization.GeneralDegree.CubicAlternative.QuarticMarkedPilot
 public import BDdGLeanFormalization.Rank.Elimination
+public import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.NestedRegistry
 public import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.CyclicRegistry
 public import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.BinaryDirectRegistry
 public import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.BinaryMixed
@@ -248,6 +249,48 @@ theorem extended_of_checked_binary_rectangles_and_cyclic
   cases h : (archivedSpec key).spec.isCyclic
   · exact nested key other h
   · exact checkCyclicArchive_sound cyclic key h
+
+/-- One acceptance predicate for the complete 387-inequality registry.
+The cyclic input and both exterior tables are untrusted witnesses. -/
+def checkAllRanks (cw : ArchivedMatrixKey → CyclicWitness)
+    (nw : ArchivedMatrixKey → NestedWitness) : Bool :=
+  checkCubicRectangles && checkDirectArchive && BDD.NumericalReplay.checkOrdinaryArchive &&
+    checkMixedArchive && checkConeArchive && checkSeedArchive &&
+    checkCyclicArchive cw && checkNestedArchive nw
+
+variable {cw : ArchivedMatrixKey → CyclicWitness} {nw : ArchivedMatrixKey → NestedWitness}
+
+theorem checkAllRanks_sound (accepted : checkAllRanks cw nw = true) : ExtendedComputeOK := by
+  simp only [checkAllRanks, Bool.and_eq_true] at accepted
+  obtain ⟨⟨⟨⟨⟨⟨⟨rectangles, direct⟩, ordinary⟩, mixed⟩, cones⟩, seeds⟩, cyclic⟩, nested⟩ := accepted
+  exact extended_of_checked_binary_rectangles_and_cyclic rectangles direct ordinary mixed cones seeds
+    cyclic (checkNestedArchive_sound nested)
+
+variable (K : Type*) [Field K] [CharZero K]
+    {plans : Array PacketData.PlanLiteral} {routes : List FiniteRoute}
+
+theorem classification_of_checked_archives (ranks : checkAllRanks cw nw = true)
+    (replay : checkFiniteArchiveWithQuarticPilot plans routes = true)
+    (k d r : ℕ) (hk : 3 ≤ k) (hd : 3 ≤ d) :
+    fullGenericRank K (k-1) (k+d) r = expectedRank k d r :=
+  classification_of_checked_final_archive K (checkAllRanks_sound ranks) replay k d r hk hd
+
+theorem secant_cone_of_checked_archives (ranks : checkAllRanks cw nw = true)
+    (replay : checkFiniteArchiveWithQuarticPilot plans routes = true)
+    (k d r : ℕ) (hk : 3 ≤ k) (hd : 3 ≤ d) :
+    ringKrullDim (BDD.Geometry.secantConeCoordinateRing K (k-1) (k+d) r) = expectedRank k d r :=
+  secant_cone_of_checked_final_archive K (checkAllRanks_sound ranks) replay k d r hk hd
+
+open BDD.Geometry in
+theorem projective_chart_of_checked_archives (ranks : checkAllRanks cw nw = true)
+    (replay : checkFiniteArchiveWithQuarticPilot plans routes = true)
+    {k d r : ℕ} (hk : 3 ≤ k) (hd : 3 ≤ d) (hr : 0 < r)
+    (t : Set.powersetCard (Fin (k+d)) (k-1+1)) :
+    ringKrullDim (MvPolynomial (Set.powersetCard (Fin (k+d)) (k-1+1)) K ⧸
+      pointIdeal (projectiveChartImage
+        (projectiveClosure (projectivize (affineSecantPoints K (k-1) (k+d) r))) t)) + 1 =
+      expectedRank k d r :=
+  projective_chart_of_checked_final_archive K (checkAllRanks_sound ranks) replay hk hd hr t
 
 end
 end BDD.GeneralDegree.MatrixCheckIntegration
