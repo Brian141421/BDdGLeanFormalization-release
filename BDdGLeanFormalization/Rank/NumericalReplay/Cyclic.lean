@@ -1,26 +1,9 @@
-import BDdGLeanFormalization.Rank.NumericalReplay.CyclicInput
+import BDdGLeanFormalization.Rank.NumericalReplay.CyclicWedge
 import BDdGLeanFormalization.Rank.NestedPilot.Compute
 
 namespace BDD.NumericalReplay
 
 open NestedPilot
-
-private def wedge (e : Exterior) (p : Nat) (frame : Graph) : Dense := Id.run do
-  let mut previous : Dense := #[1]
-  let mut deg := 0
-  for v in frame do
-    deg := deg+1
-    let terms := e.terms[deg]!
-    let mut next := Array.emptyWithCapacity (terms.size/deg)
-    for i in [:terms.size/deg] do
-      let mut sum := 0
-      for j in [:deg] do
-        let t := terms[i*deg+j]!
-        let val := (v[t.axis]! * previous[t.parent]!.toNat)%p
-        sum := sum + (if t.negative then p-val else val)
-      next := next.push (sum%p).toUInt32
-    previous := next
-  return previous
 
 private structure Cofactors where
   radial : Dense
@@ -28,7 +11,7 @@ private structure Cofactors where
   deriving Inhabited
 
 private def cofactors (e : Exterior) (p : Nat) (frame : Graph) : Cofactors :=
-  ⟨wedge e p frame, (Array.range frame.size).map (fun i => wedge e p (without frame i))⟩
+  ⟨cyclicWedge e p frame, (Array.range frame.size).map (fun i => cyclicWedge e p (without frame i))⟩
 
 private def tangent (e : Exterior) (rows : Array Nat) (p k n : Nat)
     (c : Cofactors) : Array Dense := Id.run do
@@ -43,7 +26,7 @@ private def tangent (e : Exterior) (rows : Array Nat) (p k n : Nat)
       if t.axis < k then continue
       for omitted in [:k] do
         let v := c.omitRows[omitted]![t.parent]!
-        let v := if t.negative && v != 0 then p.toUInt32-v else v
+        let v := signedCofactor p t.negative v
         let col := 1+omitted*(n-k)+t.axis-k
         columns := columns.set! (col*rows.size+r) v
   return (Array.range d).map fun i => columns.extract (i*rows.size) ((i+1)*rows.size)
@@ -61,6 +44,8 @@ def cyclic (input : CyclicInput) (orders : Array Nat) : IO (Nat × Array Nat) :=
   unless !orders.isEmpty && orders.all (fun r => orbitPoints ≤ r && r ≤ orbitPoints+points.size) do
     throw (IO.userError "invalid cyclic prefix")
   let e := Exterior.make ⟨k,n,n,weights,#[]⟩ true
+  unless checkParents e k do throw (IO.userError "invalid exterior recurrence")
+  unless checkCyclicRows e n k (choose n k) weights do throw (IO.userError "invalid cyclic rows")
   let seedCof := seeds.map (cofactors e p)
   let pointCof := (points.extract 0 (maximum-orbitPoints)).map (cofactors e p)
   let mut rowBlocks : Array (Array Nat) := Array.replicate n #[]

@@ -29,6 +29,16 @@ def main : IO Unit := do
         input.packedPrefixOK s.order bits packed do
       throw (IO.userError s!"{name}, order {s.order}: packed prefix")
     if n == 13 then
+      let e := BDD.NestedPilot.Exterior.make ⟨k,n,n,input.weights,#[]⟩ true
+      let valid := fun t => checkCyclicRows t n k (choose n k) input.weights
+      unless checkParents e k && valid e do
+        throw (IO.userError "rejected Gr(4,13) exterior table")
+      let alter := fun f => { e with terms := e.terms.modify k (fun ts => ts.modify 0 f) }
+      if checkParents (alter (fun t => {t with negative := !t.negative})) k ||
+          checkParents (alter (fun t => {t with parent := t.parent+1})) k ||
+          valid (alter (fun t => {t with axis := n})) ||
+          valid {e with characters := e.characters.modify 0 (· + 1)} then
+        throw (IO.userError "accepted corrupted Gr(4,13) exterior table")
       let first := input.orbits[0]!
       let changed := first.modify 0 (fun f => f.modify 0 (fun row => row.set! 0 0))
       let corrupt := { input with orbits := input.orbits.set! 0 changed }

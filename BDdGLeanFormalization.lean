@@ -95,6 +95,7 @@ public import BDdGLeanFormalization.GeneralDegree.Multiway.Proxy
 public import BDdGLeanFormalization.GeneralDegree.Multiway.SemanticPilots
 public import BDdGLeanFormalization.GeneralDegree.Multiway.SplitModels
 public import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.CyclicInputSound
+public import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.CyclicRows
 public import BDdGLeanFormalization.GeneralDegree.MatrixCheckIntegration
 public import BDdGLeanFormalization.GeneralDegree.Multiway.MarkedGraph
 public import BDdGLeanFormalization.GeneralDegree.Multiway.NormalForms

@@ -296,5 +296,30 @@ The input regression accepted all 59 cyclic entries against the literal
 Lean registry in about 8 seconds, and rejected an altered Gr(4,13) orbit.
 It checks scalar data, charts, orbit coordinates, and both endpoints of
 each available packed prefix. The 59 cyclic rank premises remain explicit.
-The remaining link is the executable exterior and cofactor tables and the
-concatenation of the projected columns.
+
+### Cyclic exterior coordinates
+
+The executable now validates deletion pointers and alternating signs with
+`checkParents`. It validates the top supports, their count, and character
+labels with `checkCyclicRows`. The Gr(4,13) regression above also rejects a
+changed parent, sign, axis and character. Only this small format exercises
+the new table checks in that regression.
+
+* `checkParents_sound` identifies each predecessor as the ordered submatrix
+  obtained by removing the last row and the selected column.
+* `wedgePrefix_sound` proves that every computed entry is a canonical
+  residue and decodes to the corresponding determinant for moduli strictly
+  between 1 and 2^32.
+* `checkCyclicRows_layout` gives a bijection with the mathematical exterior
+  basis, preserving the character computed from the supplied weights.
+  `replay_choose_eq` proves the runtime binomial count.
+* `cyclicWedge_radial` and `cyclicWedge_replacement` identify the radial
+  entry and the sum of signed cofactor contributions to a replacement
+  entry with the graph columns over the prime field. The latter has the
+  fixed column sign from appending the axis.
+
+The correspondence between that sum and the sparse array writes in
+`tangent` remains open. Further work must connect the row blocks, pivot
+tables, concatenated quotient columns and prefix processing to the rank
+lower bound and registry. Both Gr(4,13) assertions passed the revised
+compiled executable. End-to-end proof coverage remains 207/387.

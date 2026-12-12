@@ -1,4 +1,4 @@
-import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.CyclicInputSound
+import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.CyclicRows
 
 open RankCertificate BDD.GeneralDegree.ArchivedMatrices
 
@@ -25,3 +25,19 @@ open RankCertificate BDD.GeneralDegree.ArchivedMatrices
 
 #check graphColumnVector_append_replacement
 #print axioms graphColumnVector_append_replacement
+
+open BDD.NumericalReplay
+
+#check checkParents_sound
+#print axioms checkParents_sound
+#check wedgePrefix_sound
+#print axioms wedgePrefix_sound
+#check checkCyclicRows_layout
+#print axioms checkCyclicRows_layout
+#check cyclicWedge_radial
+#print axioms cyclicWedge_radial
+#check signedCofactor_cast
+#print axioms signedCofactor_cast
+#check cyclicWedge_replacement
+#print axioms cyclicWedge_replacement
+#print axioms replay_choose_eq

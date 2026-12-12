@@ -1,3 +1,4 @@
+import BDdGLeanFormalization.Rank.NestedPilot.Table
 import Init.Data.UInt.Log2
 
 namespace BDD.NestedPilot
@@ -128,18 +129,6 @@ private def Level.project (level : Level) (columns : Array (Array Words)) :
     next := next.push (lc.mapIdx fun col x =>
       b.project right rc[col]! (a.project left x empty 0) left.size)
   return next
-
-structure Term where
-  parent : Nat
-  axis : Nat
-  negative : Bool
-  deriving Inhabited
-
-structure Exterior where
-  terms : Array (Array Term)
-  characters : Array Nat
-  positions : Array Nat
-  sizes : Array Nat
 
 def Exterior.make (input : Input) (cyclic : Bool := false) : Exterior := Id.run do
   let n := input.dimension
