@@ -34,7 +34,12 @@ Selecting a single assertion runs its entire source job. For cyclic and nested j
 
 The new runner requires a matching result from compiled Lean for every selected assertion. Several binary paths stop increasing the lower bound once the requested target is reached. The report therefore records lower bounds, even where an algorithm computed the exact rank. Source binding and expected counts are inherited from the release registry. The original C++/Python verification commands are still available for independent comparison.
 
-The new executable and its ledger are computational evidence for the 387 inequalities. The proof connecting the efficient executable end to end to `ExtendedComputeOK` remains open. In particular it must connect each literal matrix construction, the finite-field elimination, and the cyclic and nested quotient implementations to the semantic rank definitions. No acceptance result from this runner is imported into the main theorem.
+The report for 387 assertions records computational evidence. The separate Lean
+acceptance predicates now imply 266 of the 387 inequalities. The 121
+nested sign-orbit inequalities remain explicit premises. No result from
+the Python ledger is imported into the main theorem. The following
+sections trace the integration stages. See [cyclic registry acceptance](#cyclic-registry-acceptance)
+for the current theorem and the direct cyclic test.
 
 ## First soundness integration
 
@@ -145,8 +150,7 @@ lake exe checkOrdinaryBinaryArchive
 (rectangles, direct binary, and ordinary cubic) and the remaining
 306 explicit rank propositions. The three accepted families cover
 81 assertions. Their acceptance equalities remain computational
-premises. The mixed cubic, cone, and seed coordinate bindings and
-the cyclic and nested executable soundness proofs remain open.
+premises. Later stages below add the mixed cubic, cone, seed and cyclic checks.
 
 The compiled ordinary checker accepted all 59 literal registry entries.
 The JSON runner also reproduced the small ordinary and mixed cubic
@@ -262,9 +266,9 @@ lake env lean tools/PrimeReplaySoundAudit.lean
 python verification/matrix/run_lean.py run --id cubic_rectangular-4 --id cubic_rectangular-5 --id cyclic_gr4_13
 ```
 
-The theorem boundary still contains 59 cyclic and 121 nested rank
-propositions. For the cyclic family, the remaining work includes joining the
-projected columns across characters and verifying the prefix ranks.
+At this stage the theorem still takes 59 cyclic and 121 nested rank
+propositions. The cyclic registry theorem below discharges the cyclic
+propositions from checker acceptance.
 The packed F₃ nested engine has a separate representation.
 
 ## Cyclic orbit and packed input soundness
@@ -294,7 +298,7 @@ lake env lean tools/CyclicReplaySoundAudit.lean
 The input regression accepted all 59 cyclic entries against the literal
 Lean registry in about 8 seconds, and rejected an altered Gr(4,13) orbit.
 It checks scalar data, charts, orbit coordinates, and both endpoints of
-each available packed prefix. The 59 cyclic rank premises remain explicit.
+each available packed prefix. These tests alone do not compute ranks.
 
 ### Cyclic exterior coordinates
 
@@ -345,7 +349,46 @@ fresh state directory.
 python verification/matrix/run_lean.py run --id cyclic_gr4_13 --id cyclic_gr4_23 --state tangent-smoke
 ```
 
-The remaining steps include proving that concatenation of projected
-ordinary columns agrees with the assembled quotient, validating the
-ordered prefixes, and linking acceptance to the registry. End-to-end
-proof coverage remains 207/387.
+## Cyclic registry acceptance
+
+`MatrixCheckIntegration.extended_of_checked_binary_rectangles_and_cyclic`
+derives `ExtendedComputeOK` from the six earlier Boolean acceptances,
+`checkCyclicArchive w = true` and `remainingNested`. The latter quantifies
+over exactly 121 registry keys. The kernel checks the counts with
+`cyclicArchiveKeys_length` and `nested_count`. This is a conditional
+soundness theorem. No historical execution log supplies a Lean equality.
+
+The witness function supplies decoded inputs and generated exterior tables.
+`Spec.checkCyclic_sound` works for any such witness. The Boolean checks the
+header, primitive root, graph frames, orbit coordinates, packed prefix,
+table structure, row labels and numerical lower bound against the archived
+prime, dimensions and order. The proof uses the registry's primality proof.
+It needs no correctness hypothesis about the JSON parser or table generator.
+
+`projected_column` proves that every character projects the same signed
+graph column, including blocks with zero residual width. `joinChunks_decode`
+constructs one linear coordinate map for all concatenated columns.
+`joinChunks_rank_le` bounds elimination on any prefix by the dimension of
+the corresponding quotient image. `cyclicAssembly_rank_le` adds the seed
+pivots and applies the cyclic orbit theorem. Finally `packedCyclic_span`
+identifies the resulting space with the literal matrix column span.
+
+Run the exact per-entry Boolean on a small selection from the repository root.
+
+```sh
+python tools/check_cyclic_archive.py cyclic_gr4_13 cyclic_gr4_23
+lake env lean tools/CyclicReplaySoundAudit.lean
+```
+
+Omit the format arguments to evaluate all 59 entries. This can take
+considerable time. The wrapper builds and loads the compiled Lean
+arithmetic modules, then calls `tools/CheckCyclicArchive.lean`. Tested on
+Linux. The portable fallback `lake env lean --run tools/CheckCyclicArchive.lean cyclic_gr4_13`
+interprets the arithmetic and can be much slower.
+
+This runner checks each order separately. The faster `run_lean.py` path
+shares work between orders using the same chunk and elimination routines.
+`insertSlice_add` proves that continuing a prefix agrees with processing
+the combined slice. The Python report and the IO scheduling logic are
+outside the formal acceptance predicate. The revised shared routine emits
+job-level results without per-character progress lines.

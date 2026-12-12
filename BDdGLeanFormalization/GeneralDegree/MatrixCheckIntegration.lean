@@ -2,6 +2,7 @@ module
 
 public import BDdGLeanFormalization.GeneralDegree.CubicAlternative.QuarticMarkedPilot
 public import BDdGLeanFormalization.Rank.Elimination
+public import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.CyclicRegistry
 public import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.BinaryDirectRegistry
 public import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.BinaryMixed
 public import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.BinarySeedSound
@@ -219,6 +220,34 @@ theorem extended_of_checked_binary_and_rectangles
   extended_of_checked_cones_and_cubic_and_direct rectangles direct ordinary mixed cones archived
     (ArchivedMatrices.checkSeedArchive_sound seeds)
 
+
+open ArchivedMatrices
+
+/-- Only the 121 nested sign-orbit assertions remain as matrix inequalities. -/
+def remainingNested : Prop :=
+  ∀ key : ArchivedMatrixKey, (archivedSpec key).spec.isDirect = false →
+    (archivedSpec key).spec.isCyclic = false → archivedRankOK key
+
+theorem nested_count :
+    ((List.finRange 200).filter (fun key =>
+      !(archivedSpec key).spec.isDirect && !(archivedSpec key).spec.isCyclic)).length = 121 := by
+  decide +kernel
+
+/-- Acceptance supplies 266 matrix inequalities, including all cyclic cases. -/
+theorem extended_of_checked_binary_rectangles_and_cyclic
+    (rectangles : checkCubicRectangles = true)
+    (direct : checkDirectArchive = true)
+    (ordinary : BDD.NumericalReplay.checkOrdinaryArchive = true)
+    (mixed : checkMixedArchive = true)
+    (cones : checkConeArchive = true)
+    (seeds : checkSeedArchive = true)
+    {w : ArchivedMatrixKey → CyclicWitness} (cyclic : checkCyclicArchive w = true)
+    (nested : remainingNested) : ExtendedComputeOK := by
+  apply extended_of_checked_binary_and_rectangles rectangles direct ordinary mixed cones seeds
+  intro key other
+  cases h : (archivedSpec key).spec.isCyclic
+  · exact nested key other h
+  · exact checkCyclicArchive_sound cyclic key h
 
 end
 end BDD.GeneralDegree.MatrixCheckIntegration

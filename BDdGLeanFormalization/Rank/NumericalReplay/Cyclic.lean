@@ -1,4 +1,4 @@
-import BDdGLeanFormalization.Rank.NumericalReplay.CyclicTangent
+import BDdGLeanFormalization.Rank.NumericalReplay.CyclicAssembly
 import BDdGLeanFormalization.Rank.NestedPilot.Compute
 
 namespace BDD.NumericalReplay
@@ -23,22 +23,12 @@ def cyclic (input : CyclicInput) (orders : Array Nat) : IO (Nat × Array Nat) :=
   let seedCof := seeds.map (cofactors e p)
   let pointCof := (points.extract 0 (maximum-orbitPoints)).map (cofactors e p)
   let d := k*(n-k)+1
-  let mut orbitRank := 0
-  let mut residual : Array Dense := Array.replicate ((maximum-orbitPoints)*d) #[]
-  for i in [:n] do
-    let rows := characterRows e k i
-    let table := axisTable e rows k (n-k)
-    let block := seedBlock table rows p k (n-k) seedCof
-    orbitRank := orbitRank+block.rank
-    let kept := block.keep
-    if !kept.isEmpty then
-      for j in [:pointCof.size] do
-        let cols := tangent table rows p k (n-k) pointCof[j]!
-        for a in [:cols.size] do
-          let column := block.project kept cols[a]!
-          residual := residual.modify (j*d+a) (· ++ column)
-    IO.println s!"character {i+1}/{n}, rank {block.rank}, residual {kept.size}"
-  let size := e.characters.size-orbitRank
+  let assembled := joinChunks (pointCof.size*d) (cyclicChunk e p k (n-k) seedCof pointCof) n
+  let orbitRank := assembled.rank
+  let residual := assembled.columns
+  let size := assembled.width
+  unless size + orbitRank == e.characters.size do
+    throw (IO.userError "cyclic rank and quotient width")
   unless residual.all (·.size == size) do
     throw (IO.userError "cyclic quotient dimensions")
   let mut state := PrimeState.empty size p
@@ -47,7 +37,7 @@ def cyclic (input : CyclicInput) (orders : Array Nat) : IO (Nat × Array Nat) :=
   for r in orders do
     let limit := (r-orbitPoints)*d
     unless used ≤ limit do throw (IO.userError "cyclic prefixes must be ordered")
-    for j in [used:limit] do state := state.insert residual[j]!
+    state := insertSlice residual used (limit-used) state
     used := limit
     ranks := ranks.push (orbitRank+state.rank)
   return (e.characters.size, ranks)

@@ -1,3 +1,4 @@
+import BDdGLeanFormalization.GeneralDegree.MatrixCheckIntegration
 import BDdGLeanFormalization.GeneralDegree.ArchivedMatrices.CyclicTangentSound
 
 open RankCertificate BDD.GeneralDegree.ArchivedMatrices
@@ -56,3 +57,46 @@ open BDD.NumericalReplay
 
 #check characterBlock_sound
 #print axioms characterBlock_sound
+open BDD.GeneralDegree.MatrixCheckIntegration
+
+#check canonical_append
+#print axioms canonical_append
+
+#check joinChunks_rank
+#print axioms joinChunks_rank
+
+#check joinChunks_decode
+#print axioms joinChunks_decode
+
+#check insertSlice_add
+#print axioms insertSlice_add
+
+#check insertSlice_sound
+#print axioms insertSlice_sound
+
+#check joinChunks_rank_le
+#print axioms joinChunks_rank_le
+
+#check projected_column
+#print axioms projected_column
+
+#check pointColumn_mem
+#print axioms pointColumn_mem
+
+#check cyclicAssembly_rank_le
+#print axioms cyclicAssembly_rank_le
+
+#check Spec.checkCyclic_sound
+#print axioms Spec.checkCyclic_sound
+
+#check cyclicArchiveKeys_length
+#print axioms cyclicArchiveKeys_length
+
+#check checkCyclicArchive_sound
+#print axioms checkCyclicArchive_sound
+
+#check nested_count
+#print axioms nested_count
+
+#check extended_of_checked_binary_rectangles_and_cyclic
+#print axioms extended_of_checked_binary_rectangles_and_cyclic
