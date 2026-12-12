@@ -392,3 +392,40 @@ shares work between orders using the same chunk and elimination routines.
 the combined slice. The Python report and the IO scheduling logic are
 outside the formal acceptance predicate. The revised shared routine emits
 job-level results without per-character progress lines.
+
+## Nested sign batches
+
+The dense reference path uses the existing prime-field elimination proof
+at p = 3. It reads the literal Lean registry. The fast packed nested
+runner in `run_lean.py` has a separate implementation.
+
+* `nested_matrix_rank` identifies the archived matrix rank with the span of
+  its sign frames. `diagonalSign_cast` matches the integer sign convention
+  even for weights with bits above the active subgroup. `nestedSpan_cons`
+  peels one complete orbit and leaves the exact remaining prefix.
+* `signRows_layout` identifies the checked XOR row filter with the exterior
+  character fibre. `signCharacter_drop` describes restriction to the next
+  subgroup. The cyclic and sign paths share the support and pivot proofs.
+* `Spec.checkNestedBatch_sound` turns acceptance into a rank lower bound
+  over the archived prime. It requires the first selected seeds to have a
+  common power-of-two group order, checks they fit within the requested
+  prefix, and only counts their pivots.
+* `nestedSpan_projected_step` adds the dimensions of local quotient kernels
+  to a bound on the coarsened remainder. It requires each kernel to lie in
+  the corresponding projected seed span. Earlier projections can be
+  arbitrary linear maps on the character fibres.
+
+Reproduce the initial batch and the theorem audit after building the project.
+
+```sh
+python tools/check_nested_batch.py
+lake env lean tools/NestedReplaySoundAudit.lean
+```
+
+For entry 068, Gr(5,16) at order 78, the first four groups of order 16
+passed the 3,584 lower-bound check. The regression rejects a changed XOR
+label and an attempt to include a group of order 8 in that batch. This is
+a compiled Boolean evaluation. The full target is 4,368. The remaining
+groups have orders 8, 4, 1 and 1. Their projected columns, successive
+quotient coordinates and total increments still need to be connected to
+the executable checker. No complete nested assertion is counted yet.

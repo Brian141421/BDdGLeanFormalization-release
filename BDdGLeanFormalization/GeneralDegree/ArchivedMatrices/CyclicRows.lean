@@ -36,15 +36,13 @@ variable {e : Exterior} {q h : Nat} {weights : Array Nat}
 /-- Every top row occurs exactly once and has the archived character.
 The proof only needs the checked coordinates, regardless of how the
 generator enumerated the lower levels. -/
-theorem checkCyclicRows_layout
-    (checked : checkCyclicRows e (q+1+h) (q+1) (choose (q+1+h) (q+1)) weights = true)
-    (w : Fin (q+1+h) → Fin (q+1+h))
-    (hw : ∀ a, weights[a.val]! = (w a).val) :
+theorem checkExteriorRows_layout {code : Nat → Nat}
+    (checked : checkExteriorRows e (q+1+h) (q+1) (choose (q+1+h) (q+1)) code = true) :
     ∃ label : Fin (levelSize e (q+1)) ≃ powersetCard (Fin (q+1+h)) (q+1), ∀ i,
       (∀ j : Fin (q+1), (termAt e (q+1) i.val j.val).axis =
         (powersetCard.ofFinEmbEquiv.symm (label i) j).val) ∧
-      e.characters[i.val]! = (graphCharacter (q := q) w (by omega) (label i)).val := by
-  simp only [checkCyclicRows, replay_choose_eq, Bool.and_eq_true, beq_iff_eq,
+      e.characters[i.val]! = code i.val := by
+  simp only [checkExteriorRows, replay_choose_eq, Bool.and_eq_true, beq_iff_eq,
     ← Array.all_toList, Array.toList_range, List.all_eq_true, List.mem_range,
     Bool.or_eq_true, decide_eq_true_eq] at checked
   obtain ⟨⟨size,_⟩, rows⟩ := checked
@@ -73,11 +71,24 @@ theorem checkCyclicRows_layout
     exact ⟨inj, size⟩
   refine ⟨Equiv.ofBijective label bij, fun i => ⟨fun j => ?_, ?_⟩⟩
   · exact congrArg Fin.val (axes i j).symm
-  · rw [(rows i.val i.isLt).2, sumTerms_eq]
-    congr 1
-    apply Finset.sum_congr rfl
-    intro j _
-    exact (hw (axis i j)).trans (congrArg (fun a => (w a).val) (axes i j).symm)
+  · exact (rows i.val i.isLt).2
+
+theorem checkCyclicRows_layout
+    (checked : checkCyclicRows e (q+1+h) (q+1) (choose (q+1+h) (q+1)) weights = true)
+    (w : Fin (q+1+h) → Fin (q+1+h))
+    (hw : ∀ a, weights[a.val]! = (w a).val) :
+    ∃ label : Fin (levelSize e (q+1)) ≃ powersetCard (Fin (q+1+h)) (q+1), ∀ i,
+      (∀ j : Fin (q+1), (termAt e (q+1) i.val j.val).axis =
+        (powersetCard.ofFinEmbEquiv.symm (label i) j).val) ∧
+      e.characters[i.val]! = (graphCharacter (q := q) w (by omega) (label i)).val := by
+  obtain ⟨L, spec⟩ := checkExteriorRows_layout checked
+  refine ⟨L, fun i => ⟨(spec i).1, ?_⟩⟩
+  rw [(spec i).2, sumTerms_eq]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [(spec i).1]
+  exact hw _
 
 /-- The executable radial cofactor is the actual graph column. -/
 theorem cyclicWedge_radial {p : Nat} (hp : 1 < p) (bound : p < 2^32)

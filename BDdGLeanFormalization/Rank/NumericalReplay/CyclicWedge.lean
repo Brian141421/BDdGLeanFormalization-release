@@ -38,14 +38,17 @@ def supportCode (e : Exterior) (k i : Nat) : Nat :=
 
 /-- Check the top-level coordinates independently of the colex generator.
 Strict increase of the codes excludes duplicate supports. -/
-def checkCyclicRows (e : Exterior) (n k expected : Nat) (weights : Array Nat) : Bool :=
+def checkExteriorRows (e : Exterior) (n k expected : Nat) (code : Nat → Nat) : Bool :=
   levelSize e k == expected && e.characters.size == expected &&
   (Array.range (levelSize e k)).all fun i =>
     ((Array.range k).all fun j =>
       let a := (termAt e k i j).axis
       a < n && (j+1 == k || a < (termAt e k i (j+1)).axis)) &&
     (i+1 == levelSize e k || supportCode e k i < supportCode e k (i+1)) &&
-    e.characters[i]! == (sumTerms (fun j => weights[(termAt e k i j).axis]!) k)%n
+    e.characters[i]! == code i
+
+def checkCyclicRows (e : Exterior) (n k expected : Nat) (weights : Array Nat) : Bool :=
+  checkExteriorRows e n k expected fun i => (sumTerms (fun j => weights[(termAt e k i j).axis]!) k)%n
 
 def wedgePrefix (e : Exterior) (p : Nat) (frame : Graph) : Nat → Dense
   | 0 => #[1]

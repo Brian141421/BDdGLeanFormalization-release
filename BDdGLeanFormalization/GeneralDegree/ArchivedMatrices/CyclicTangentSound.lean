@@ -162,22 +162,23 @@ theorem seedBlock_sound (bound : p < 2^32) (ok : checkParents e (q+1) = true)
 
 /-- The runtime row filter selects each coordinate of the indicated
 mathematical character fibre exactly once. -/
-theorem characterRows_layout {weights : Array Nat}
-    (checked : checkCyclicRows e (q+1+h) (q+1) (choose (q+1+h) (q+1)) weights = true)
-    (w : Fin (q+1+h) → Fin (q+1+h))
-    (hw : ∀ a, weights[a.val]! = (w a).val) (c : Fin (q+1+h)) :
-    let rs := characterRows e (q+1) c.val
-    ∃ idx : Fin rs.size ≃ {s // graphCharacter (q := q) w (by omega) s = c},
+theorem characterRows_of_layout {C : Type} (χ : powersetCard (Fin (q+1+h)) (q+1) → C)
+    (c : C) (code : Nat)
+    (L : Fin (levelSize e (q+1)) ≃ powersetCard (Fin (q+1+h)) (q+1))
+    (spec : ∀ i, (∀ j : Fin (q+1), (termAt e (q+1) i.val j.val).axis =
+      (powersetCard.ofFinEmbEquiv.symm (L i) j).val) ∧
+      (e.characters[i.val]! = code ↔ χ (L i) = c)) :
+    let rs := characterRows e (q+1) code
+    ∃ idx : Fin rs.size ≃ {s // χ s = c},
       BlockRows e q h rs (fun b => (idx b).val) := by
-  obtain ⟨L, spec⟩ := checkCyclicRows_layout checked w hw
-  let rs := characterRows e (q+1) c.val
-  have mem (r : Nat) : r ∈ rs ↔ r < levelSize e (q+1) ∧ e.characters[r]! = c.val := by
+  let rs := characterRows e (q+1) code
+  have mem (r : Nat) : r ∈ rs ↔ r < levelSize e (q+1) ∧ e.characters[r]! = code := by
     simp only [rs, characterRows, Array.mem_filter, Array.mem_range, beq_iff_eq]
   have atRow (b : Fin rs.size) := (mem rs[b.val]!).mp
     (by rw [getElem!_pos rs b.val b.isLt]; exact Array.getElem_mem b.isLt)
   let row (b : Fin rs.size) : Fin (levelSize e (q+1)) := ⟨_,(atRow b).1⟩
-  let idx (b : Fin rs.size) : {s // graphCharacter (q := q) w (by omega) s = c} :=
-    ⟨L (row b), Fin.ext ((spec (row b)).2.symm.trans (atRow b).2)⟩
+  let idx (b : Fin rs.size) : {s // χ s = c} :=
+    ⟨L (row b), (spec (row b)).2.mp (atRow b).2⟩
   have bij : Function.Bijective idx := by
     constructor
     · intro a b eq
@@ -200,7 +201,57 @@ theorem characterRows_layout {weights : Array Nat}
       exact (congrArg L roweq).trans eq
   exact ⟨Equiv.ofBijective idx bij, fun b => (atRow b).1, fun b => (spec (row b)).1⟩
 
+theorem characterRows_layout {weights : Array Nat}
+    (checked : checkCyclicRows e (q+1+h) (q+1) (choose (q+1+h) (q+1)) weights = true)
+    (w : Fin (q+1+h) → Fin (q+1+h))
+    (hw : ∀ a, weights[a.val]! = (w a).val) (c : Fin (q+1+h)) :
+    let rs := characterRows e (q+1) c.val
+    ∃ idx : Fin rs.size ≃ {s // graphCharacter (q := q) w (by omega) s = c},
+      BlockRows e q h rs (fun b => (idx b).val) := by
+  obtain ⟨L, spec⟩ := checkCyclicRows_layout checked w hw
+  apply characterRows_of_layout (graphCharacter (q := q) w (by omega)) c c.val L
+  intro i
+  exact ⟨(spec i).1, by rw [(spec i).2, Fin.ext_iff]⟩
+
 open RankCertificate
+
+/-- The pivot kernel bound depends only on the row labelling. -/
+theorem labelledBlock_sound {C : Type} (χ : powersetCard (Fin (q+1+h)) (q+1) → C)
+    (c : C) (rs : Array Nat)
+    (layoutOK : ∃ idx : Fin rs.size ≃ {s // χ s = c},
+      BlockRows e q h rs (fun b => (idx b).val))
+    (bound : p < 2^32) (ok : checkParents e (q+1) = true)
+    (hh : 0 < h) (seeds : Array Graph)
+    (sizes : ∀ i : Fin seeds.size, (seeds[i.val]!).size = q+1) :
+    let block := seedBlock (axisTable e rs (q+1) h) rs p (q+1) h (seeds.map (cofactors e p))
+    let v := fun a : Fin seeds.size × GraphColumn q h =>
+      graphColumnVector (cyclicFrame p q h seeds[a.1.val]!) a.2
+    ∃ (idx : Fin rs.size ≃ {s // χ s = c}) (dim : block.size = rs.size),
+      let E := LinearEquiv.funCongrLeft (ZMod p) (ZMod p) idx
+      let Q := (block.quotientMap p rs.size dim).comp E.toLinearMap
+      BlockRows e q h rs (fun b => (idx b).val) ∧
+      Q.ker ≤ Submodule.span (ZMod p) (range (restrictBlock χ c ∘ v)) ∧
+      block.rank = Module.finrank (ZMod p) Q.ker := by
+  intro block v
+  obtain ⟨idx, layout⟩ := layoutOK
+  have sound := seedBlock_sound bound ok layout hh seeds sizes
+  refine ⟨idx, sound.dimension, ?_⟩
+  intro E Q
+  let S := Submodule.span (ZMod p) (range (restrictBlock χ c ∘ v))
+  have mapped : Q.ker.map E.toLinearMap = block.pivotSpan p rs.size := by
+    unfold Q
+    rw [LinearMap.ker_comp, Submodule.map_comap_eq_of_surjective E.surjective,
+      PrimeState.quotientMap_ker sound]
+  refine ⟨layout, ?_, ?_⟩
+  · have le : Q.ker.map E.toLinearMap ≤ S.map E.toLinearMap := by
+      rw [mapped]
+      apply le_trans sound.pivotSpan_le
+      apply Submodule.span_le.mpr
+      rintro _ ⟨a,rfl⟩
+      exact ⟨(restrictBlock χ c ∘ v) a, Submodule.subset_span ⟨a,rfl⟩, rfl⟩
+    exact (Submodule.map_le_map_iff_of_injective E.injective _ _).mp le
+  · rw [← E.finrank_map_eq Q.ker, mapped]
+    exact sound.rank_eq_finrank_pivotSpan
 
 /-- Both local hypotheses of rank_add_cyclicOrbit, with the block and
 quotient map computed by the executable, transported to character coordinates. -/
@@ -222,26 +273,8 @@ theorem characterBlock_sound {weights : Array Nat}
       BlockRows e q h rs (fun b => (idx b).val) ∧
       Q.ker ≤ Submodule.span (ZMod p) (range (restrictBlock χ c ∘ v)) ∧
       block.rank = Module.finrank (ZMod p) Q.ker := by
-  intro rs block χ v
-  obtain ⟨idx, layout⟩ := characterRows_layout checked w hw c
-  have sound := seedBlock_sound bound ok layout hh seeds sizes
-  refine ⟨idx, sound.dimension, ?_⟩
-  intro E Q
-  let S := Submodule.span (ZMod p) (range (restrictBlock χ c ∘ v))
-  have mapped : Q.ker.map E.toLinearMap = block.pivotSpan p rs.size := by
-    unfold Q
-    rw [LinearMap.ker_comp, Submodule.map_comap_eq_of_surjective E.surjective,
-      PrimeState.quotientMap_ker sound]
-  refine ⟨layout, ?_, ?_⟩
-  · have le : Q.ker.map E.toLinearMap ≤ S.map E.toLinearMap := by
-      rw [mapped]
-      apply le_trans sound.pivotSpan_le
-      apply Submodule.span_le.mpr
-      rintro _ ⟨a,rfl⟩
-      exact ⟨(restrictBlock χ c ∘ v) a, Submodule.subset_span ⟨a,rfl⟩, rfl⟩
-    exact (Submodule.map_le_map_iff_of_injective E.injective _ _).mp le
-  · rw [← E.finrank_map_eq Q.ker, mapped]
-    exact sound.rank_eq_finrank_pivotSpan
+  exact labelledBlock_sound _ c _ (characterRows_layout checked w hw c)
+    bound ok hh seeds sizes
 
 end
 end BDD.GeneralDegree.ArchivedMatrices
