@@ -27,5 +27,6 @@ def main (args : List String) : IO Unit := do
       throw (IO.userError s!"{name} order {s.order} rejected")
     count := count+1
     IO.println s!"{name} order {s.order} PASS ({(← IO.monoMsNow)-start} ms)"
+    (← IO.getStdout).flush
   unless pending.isEmpty do throw (IO.userError s!"unknown formats: {pending}")
   IO.println s!"Accepted {count}/{cyclicArchiveKeys.length} cyclic rank assertions."

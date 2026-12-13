@@ -383,6 +383,19 @@ arithmetic modules, then calls `tools/CheckCyclicArchive.lean`. Tested on
 Linux. The portable fallback `lake env lean --run tools/CheckCyclicArchive.lean cyclic_gr4_13`
 interprets the arithmetic and can be much slower.
 
+The checker stores projected columns once per character block. Earlier
+compiled code regenerated the whole table on each lookup. To reproduce
+the performance test, run
+
+```sh
+python tools/check_cyclic_archive.py cyclic_gr4_13 cyclic_gr4_14 cyclic_gr4_23 cyclic_gr4_25
+```
+
+All seven assertions passed in the development environment. The two
+Gr(4,25) checks took 74 and 46 seconds, excluding startup. Timings depend
+on machine load. Each order is printed and flushed separately. To repeat
+an interrupted format, pass its name again. There is no automatic resume.
+
 This runner checks each order separately. The faster `run_lean.py` path
 shares work between orders using the same chunk and elimination routines.
 `insertSlice_add` proves that continuing a prefix agrees with processing

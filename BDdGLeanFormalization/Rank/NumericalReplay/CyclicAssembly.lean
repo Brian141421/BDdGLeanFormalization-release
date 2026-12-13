@@ -11,18 +11,22 @@ open NestedPilot
 structure QuotientChunk where
   rank : Nat
   width : Nat
-  column : Nat → Dense
+  stride : Nat
+  projected : Array (Array Dense)
+
+/-- Keep the projections in the chunk. A function-valued field can cause the
+compiler to project every point again on every column lookup. -/
+def QuotientChunk.column (chunk : QuotientChunk) (j : Nat) : Dense :=
+  if chunk.width == 0 then #[]
+  else (chunk.projected[j/chunk.stride]!)[j%chunk.stride]!
 
 /-- Only the projected columns need to survive the elimination of a character. -/
 def projectChunk (table : Array (Array (Option Term))) (rows : Array Nat)
     (p k h : Nat) (block : PrimeState) (points : Array Cofactors) : QuotientChunk :=
   let kept := block.keep
-  let d := k*h+1
-  ⟨block.rank, kept.size, if kept.size == 0 then fun _ => #[]
-  else
-    let projected := points.map fun point =>
-      (tangent table rows p k h point).map (block.project kept)
-    fun j => (projected[j/d]!)[j%d]!⟩
+  ⟨block.rank, kept.size, k*h+1, if kept.size == 0 then #[]
+    else points.map fun point =>
+      (tangent table rows p k h point).map (block.project kept)⟩
 
 def cyclicChunk (e : Exterior) (p k h : Nat) (seeds points : Array Cofactors)
     (i : Nat) : QuotientChunk :=

@@ -22,7 +22,7 @@ private theorem projectChunk_column (table : Array (Array (Option Term))) (rows 
   intro d frame
   have hj : j.val/d < points.size := (Nat.div_lt_iff_lt_mul (by unfold d; omega)).mpr j.isLt
   have ha := Nat.mod_lt j.val (show 0 < d by unfold d; omega)
-  simp only [projectChunk]
+  simp only [QuotientChunk.column, projectChunk]
   split
   · rename_i hz
     have empty : block.keep = #[] := Array.eq_empty_of_size_eq_zero (beq_iff_eq.mp hz)

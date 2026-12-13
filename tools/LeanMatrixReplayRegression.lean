@@ -1,4 +1,4 @@
-import BDdGLeanFormalization.Rank.NumericalReplay.Prime
+import BDdGLeanFormalization.Rank.NumericalReplay.CyclicAssembly
 
 open BDD.NumericalReplay
 
@@ -22,3 +22,12 @@ example :
   let t := s.push 3 #[64, 1]
   unless t.rank == 2 && (t.push 3 #[0, 1]).rank == 2 do
     throw (IO.userError "binary limb-boundary regression")
+
+-- Cross a point boundary and concatenate with a fully eliminated block.
+-- The latter has no cached points and must never index its empty table.
+example :
+    let a : QuotientChunk := ⟨0, 1, 2, #[#[#[1], #[2]], #[#[3], #[4]]]⟩
+    let b : QuotientChunk := ⟨1, 0, 2, #[]⟩
+    let t := joinChunks 4 (fun i => if i == 0 then a else b) 2
+    t.rank = 1 ∧ t.width = 1 ∧ t.columns = #[#[1], #[2], #[3], #[4]] := by
+  decide +kernel
