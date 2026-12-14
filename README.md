@@ -6,7 +6,7 @@
 
 [Read the proof (PDF)](proof/baur-draisma-de-graaf-proof.pdf) · [Read the Markdown source](proof/baur-draisma-de-graaf-proof.md) · [Verify the result](#verify-the-result) · [Read about the eight-day experiment](proof/AI_RESEARCH_EXPERIMENT.md)
 
-This repository contains a Lean 4 formalization of a computer-assisted proof of the Baur–Draisma–de Graaf dimension formula for secant varieties of Grassmannians. For plane dimension `k ≥ 3` and codimension `d ≥ 3`, the generic affine tangent rank at order `r` is the minimum of `r(kd + 1)` and the dimension of the exterior power, with four exceptions. For positive order the corresponding projective secant dimension is the affine rank minus one.
+This repository contains a Lean 4 formalization of a computer-assisted proof of the Baur–Draisma–de Graaf dimension formula for secant varieties of Grassmannians. Over a characteristic-zero field, for plane dimension `k ≥ 3` and codimension `d ≥ 3`, the generic affine tangent rank at order `r` is the minimum of `r(kd + 1)` and the dimension of the exterior power, with four exceptions. For positive order the corresponding projective secant dimension is the affine rank minus one.
 
 | Grassmannian | Order | Ordinary affine rank | Exceptional affine rank |
 |---|---:|---:|---:|
@@ -27,11 +27,18 @@ The recorded tools and model versions are **ChatGPT with GPT-6 Pro and GPT-6.2**
 
 ## The three parts of the proof
 
-1. **Lean mathematics.** The formal development proves the uniform results, the exceptional ranks, the soundness of the local replay rules, and the final implication for every order. The [classification theorem and dimension corollaries](BDdGLeanFormalization/GeneralDegree/CubicAlternative/QuarticMarkedPilot.lean) are kernel-checked under the two explicit computational premises below. The [proof map](FINAL_PROOF_MAP.md) locates the arguments, and the [elaborated audit](FINAL_REPLAY_LEAN_AUDIT.txt) records their hypotheses and axiom dependencies.
+1. **Lean mathematics.** The formal development proves the uniform results, the exceptional ranks, the soundness of the local replay rules, and the final implication for every order. The [classification theorem and dimension corollaries](BDdGLeanFormalization/GeneralDegree/MatrixCheckIntegration.lean#L298) are kernel-checked under the two explicit computational premises below. The [proof map](FINAL_PROOF_MAP.md) locates the arguments, and the [elaborated audit](FINAL_RELEASE_LEAN_AUDIT.txt) records their hypotheses and axiom dependencies.
 2. **Lean replay.** The executable replays the finite specialization records and checks coverage of all **71,961 ordinary finite keys**, using the cases already proved in Lean where available. Its acceptance supplies the premise `checkFinalReplay records = true`.
-3. **Exact matrix ranks.** Two independent implementations verify the **387 explicit rank inequalities** in `ExtendedComputeOK`. The registry comprises 139 original inequalities, 200 archived matrix inequalities, and 48 cubic seed inequalities. The recommended verifier performs the exact finite-field arithmetic in compiled Lean. A faster Python/C++ verifier is also available. [Lean rank registry](BDdGLeanFormalization/GeneralDegree/FiniteCompletion.lean)
+3. **Exact matrix ranks.** The Lean theorem `checkAllRanks_sound` proves that acceptance of eight groups of checks implies all **387 rank inequalities** in [`ExtendedComputeOK`](BDdGLeanFormalization/GeneralDegree/FiniteCompletion.lean). These comprise 139 original, 200 archived and 48 cubic seed inequalities.
 
-The two executions provide external computational evidence for the two premises. The Lean kernel checks their mathematical consequences. The full archive acceptance equality and all 387 rank inequalities remain computational premises of the released Lean theorem.
+**What v2.0 verifies.** The release theorem `classification_of_checked_release` has two computational premises.
+
+```lean
+(ranks : checkAllRanks cw nw = true)
+(replay : checkFinalReplay records = true)
+```
+
+Both checks have passed by execution. Lean proves the mathematical consequences of acceptance for any inputs that pass, including the cyclic and nested witness data supplied by `cw` and `nw`. The two large computations run outside the kernel. Reproducing the result relies on correct execution of the programs. The build alone checks the conditional proof.
 
 ## Verify the result
 
@@ -43,7 +50,7 @@ Install [elan](https://github.com/leanprover/elan#installation), then open the c
 lake exe cache get
 lake build
 lake --wfail build
-lake env lean tools/QuarticMarkedPilotAudit.lean
+lake env lean tools/ReleaseAudit.lean
 ```
 
 The audit prints the theorem statements and their transitive axioms. The principal release theorems use `propext`, `Classical.choice`, and `Quot.sound`. The manuscript PDF can be rebuilt with `proof/build-pdf.sh` using Pandoc, XeLaTeX, DejaVu, and Latin Modern Math.
@@ -63,27 +70,25 @@ A fresh clone of `v1.0` reproduced this result on Linux x86-64. The cached proje
 
 ### 3. Verify the 387 rank inequalities
 
-#### Recommended: compiled Lean verifier
+Both routes have successfully verified all **387/387** inequalities. Use the Lean route to reproduce the checks covered by the soundness proof. The Python/C++ route provides a faster independent cross-check.
 
-From the repository root, with Python 3.10 or later:
+#### Recommended — Lean checkers with proofs of soundness
+
+After step 1, run this from the repository root with Python 3.10 or later.
 
 ```sh
-lake --wfail build leanMatrixReplay
-python verification/matrix/run_lean.py run --workers 4
+python tools/verify_ranks.py
 ```
 
-Look for `Compiled Lean rank coverage 387/387`. The report is saved to
-`verification/matrix/verification_state_lean/report.json`. To resume an
-interrupted run, reuse the same executable and state directory. Python binds
-the inputs to the registry and schedules the jobs. Lean constructs the
-matrices and computes rank lower bounds. Lean also proves that the separate Boolean
-`checkAllRanks cw nw = true` implies all **387** inequalities. Together with
-`checkFiniteArchiveWithQuarticPilot plans routes = true`, this suffices for
-the [classification and dimension theorems](BDdGLeanFormalization/GeneralDegree/MatrixCheckIntegration.lean).
-The fast runner uses different algorithms in some families. Its report
-does not establish this new Boolean equality. See the
-[checker soundness guide](verification/matrix/LEAN_MATRIX_REPLAY.md#complete-rank-checker-soundness)
-for the distinction and test commands.
+Python launches the eight groups sequentially and stops on the first failure. Lean performs the checks. A successful full run prints `Lean rank coverage 387/387` followed by the elapsed time. The individual group runs took approximately **16 hours 15 minutes** in total on a Windows laptop, including about 13 hours for nested and 2 hours 9 minutes for cyclic. Allow extra time for the initial build. Keep the computer awake.
+
+Use `python tools/verify_ranks.py --list` to see the commands. There is no automatic resume. To run selected groups, repeat `--group` with any of `rectangles`, `direct`, `ordinary`, `mixed`, `cones`, `seeds`, `cyclic`, `nested`. For example, to run only the last two groups:
+
+```sh
+python tools/verify_ranks.py --group cyclic --group nested
+```
+
+The [technical guide](verification/matrix/LEAN_MATRIX_REPLAY.md#complete-rank-checker-soundness) explains the individual checks and the separate experimental runner.
 
 #### Faster alternative: Python/C++ verifier
 

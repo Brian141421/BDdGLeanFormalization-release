@@ -1,7 +1,7 @@
 function Link(link)
   local path = link.target:match("^%.%./(.+)$")
   if path then
-    link.target = "https://github.com/Brian141421/BDdGLeanFormalization-release/blob/v1.0.1/" .. path
+    link.target = "https://github.com/Brian141421/BDdGLeanFormalization-release/blob/v2.0/" .. path
   end
   return link
 end

@@ -292,5 +292,31 @@ theorem projective_chart_of_checked_archives (ranks : checkAllRanks cw nw = true
       expectedRank k d r :=
   projective_chart_of_checked_final_archive K (checkAllRanks_sound ranks) replay hk hd hr t
 
+/- The release stream supplies a separate plan array for each route. -/
+variable {records : List (Array PacketData.PlanLiteral × FiniteRoute)}
+
+theorem classification_of_checked_release (ranks : checkAllRanks cw nw = true)
+    (replay : checkFinalReplay records = true)
+    (k d r : ℕ) (hk : 3 ≤ k) (hd : 3 ≤ d) :
+    fullGenericRank K (k-1) (k+d) r = expectedRank k d r :=
+  classification_of_checked_final_replay K (checkAllRanks_sound ranks) replay k d r hk hd
+
+theorem secant_cone_of_checked_release (ranks : checkAllRanks cw nw = true)
+    (replay : checkFinalReplay records = true)
+    (k d r : ℕ) (hk : 3 ≤ k) (hd : 3 ≤ d) :
+    ringKrullDim (BDD.Geometry.secantConeCoordinateRing K (k-1) (k+d) r) = expectedRank k d r :=
+  secant_cone_of_checked_final_replay K (checkAllRanks_sound ranks) replay k d r hk hd
+
+open BDD.Geometry in
+theorem projective_chart_of_checked_release (ranks : checkAllRanks cw nw = true)
+    (replay : checkFinalReplay records = true)
+    {k d r : ℕ} (hk : 3 ≤ k) (hd : 3 ≤ d) (hr : 0 < r)
+    (t : Set.powersetCard (Fin (k+d)) (k-1+1)) :
+    ringKrullDim (MvPolynomial (Set.powersetCard (Fin (k+d)) (k-1+1)) K ⧸
+      pointIdeal (projectiveChartImage
+        (projectiveClosure (projectivize (affineSecantPoints K (k-1) (k+d) r))) t)) + 1 =
+      expectedRank k d r :=
+  projective_chart_of_checked_final_replay K (checkAllRanks_sound ranks) replay hk hd hr t
+
 end
 end BDD.GeneralDegree.MatrixCheckIntegration

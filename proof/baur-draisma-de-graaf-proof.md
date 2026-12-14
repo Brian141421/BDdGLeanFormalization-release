@@ -12,9 +12,9 @@ Neither OpenAI nor Anthropic was institutionally involved in the project, and th
 
 ## Proof and verification
 
-The proof has three parts. The Lean development establishes the geometric reductions, the soundness of finite replay, and the final classification. A Lean checker accepts the released specialization routes and verifies coverage of all 71,961 ordinary finite keys. An independent verifier checks the 387 rank inequalities by exact finite-field arithmetic.
+The Lean development proves the geometric reductions and the soundness of two finite checks. The specialization check covers all 71,961 ordinary finite keys. The matrix checks establish 387 lower bounds by exact finite-field arithmetic. Both computations have succeeded.
 
-The released Lean theorem, `BDD.GeneralDegree.CubicAlternative.classification_of_checked_final_replay`, takes `ExtendedComputeOK` for the fixed rank inequalities and `checkFinalReplay records = true` for the typed archive as its two computational premises. The release runs established both computational results by execution. The Lean kernel checks their soundness and classification implications. See the [verification instructions](../README.md#verify-the-result), the [replay inputs](../data/release-replay/README.md), the [matrix verification report](../verification/matrix/report.json), and the [elaborated Lean audit](../FINAL_REPLAY_LEAN_AUDIT.txt).
+The v2.0 theorem `BDD.GeneralDegree.MatrixCheckIntegration.classification_of_checked_release` takes two computational premises, `checkAllRanks cw nw = true` and `checkFinalReplay records = true`. The Lean kernel checks the implication from those premises. Their evaluation takes place outside the kernel and relies on correct execution of the checkers. See the [verification instructions](../README.md#verify-the-result), the [replay inputs](../data/release-replay/README.md) and the [elaborated Lean audit](../FINAL_RELEASE_LEAN_AUDIT.txt).
 
 The arguments below explain the geometric constructions. The Lean release uses polynomial frame coordinates and labelled orbit models for these constructions. Its finite assembly combines typed records with rank theorems already proved for individual keys, including lifts of explicit modular witnesses. The selected routes can differ from the original arithmetic census. See §§F.16 and A.3 for the exact correspondence.
 
@@ -89,7 +89,7 @@ $$
 
 The formula for $k>n/2$, subject to $n-k\ge3$, follows by replacing $k$ with $n-k$. The separate exterior-degree-two problem is outside the theorem.
 
-The proof uses the two finite computations specified in §H. The Lean rank statement is `classification_of_checked_final_replay`. Its affine secant cone and projective chart counterparts are `secant_cone_of_checked_final_replay` and `projective_chart_of_checked_final_replay`. Lemma 2.5 gives the global projective dimension over $\mathbb C$. [Lean theorems](../BDdGLeanFormalization/GeneralDegree/CubicAlternative/QuarticMarkedPilot.lean#L1051)
+The proof uses the two finite computations specified in §H. The Lean rank statement is `classification_of_checked_release`. Its affine secant cone and projective chart counterparts are `secant_cone_of_checked_release` and `projective_chart_of_checked_release`. Lemma 2.5 gives the global projective dimension over $\mathbb C$. [Lean theorems](../BDdGLeanFormalization/GeneralDegree/MatrixCheckIntegration.lean#L298)
 
 The statement is the affine-cone version of Conjecture 4.1 in Baur–Draisma–de Graaf, *Secant dimensions of minimal orbits: computations and conjectures*, Experimental Mathematics 16 (2007), 239–250, [doi:10.1080/10586458.2007.10128997](https://doi.org/10.1080/10586458.2007.10128997).
 
@@ -3184,16 +3184,18 @@ Both ordinary critical ranks are established in each nonexceptional format. The 
 The Lean theorem `classification_of_finite_achieves` combines the finite rank bounds with the uniform and exceptional cases. The released theorem supplies the finite rank bounds via `finite_achieves_of_checked_final_replay`. Its statement follows.
 
 ```lean
-theorem classification_of_checked_final_replay
+theorem classification_of_checked_release
+    {cw : ArchivedMatrixKey → CyclicWitness}
+    {nw : ArchivedMatrixKey → NestedWitness}
     (K : Type*) [Field K] [CharZero K]
-    (compute : ExtendedComputeOK)
     {records : List (Array PacketData.PlanLiteral × FiniteRoute)}
-    (checked : checkFinalReplay records = true)
+    (ranks : checkAllRanks cw nw = true)
+    (replay : checkFinalReplay records = true)
     (k d r : ℕ) (hk : 3 ≤ k) (hd : 3 ≤ d) :
     fullGenericRank K (k-1) (k+d) r = expectedRank k d r
 ```
 
-Here `expectedRank` includes the four exceptional values of Theorem 1.1. The companion theorems `secant_cone_of_checked_final_replay` and `projective_chart_of_checked_final_replay` give the affine cone dimension and, at positive order, the dimension on normalized basic projective charts. The passage to the conventional global projective secant dimension over $\mathbb C$ is the chart argument in Lemma 2.5. The [Lean audit](../FINAL_REPLAY_LEAN_AUDIT.txt) records `propext`, `Classical.choice`, and `Quot.sound` as the axiom dependencies of the release theorems. [FinalAssembly.lean](../BDdGLeanFormalization/GeneralDegree/FinalAssembly.lean) · [Release theorems](../BDdGLeanFormalization/GeneralDegree/CubicAlternative/QuarticMarkedPilot.lean#L1051)
+Here `expectedRank` includes the four exceptional values of Theorem 1.1. The companion theorems `secant_cone_of_checked_release` and `projective_chart_of_checked_release` give the affine cone dimension and, at positive order, the dimension on normalized basic projective charts. The passage to the conventional global projective secant dimension over $\mathbb C$ is the chart argument in Lemma 2.5. The [Lean audit](../FINAL_RELEASE_LEAN_AUDIT.txt) records `propext`, `Classical.choice`, and `Quot.sound` as the axiom dependencies of the release theorems. [FinalAssembly.lean](../BDdGLeanFormalization/GeneralDegree/FinalAssembly.lean) · [Release theorems](../BDdGLeanFormalization/GeneralDegree/MatrixCheckIntegration.lean#L298)
 
 ## Finite computations and reproducibility
 
@@ -3208,7 +3210,7 @@ The structure `ExtendedComputeOK` consists of three families of rank inequalitie
 | `cubicSeeds` | 48 | The seed IDs in `finishingSeedIds`. [Seed registry](../CUBIC_SEED_MATRICES.json) |
 | Total | 387 | [All matrix manifests](../data/matrix-ranks/README.md) |
 
-The original family is detailed in §V. The archived root rank lift is `ArchivedMatrices.archivedRoot_sound`. For cubic seed plans, `ordinary_seed_node_sound` connects the specified binary rank to the actual mixed-family bound. These mathematical implications are part of Lean. The modular rank computations are performed by the external exact verifier, which reconstructs the matrices from the bundled data. Its recorded full run passed all 387 assertions. [Lean rank premise](../BDdGLeanFormalization/GeneralDegree/FiniteCompletion.lean#L37) · [Archive rank lift](../BDdGLeanFormalization/GeneralDegree/ArchivedMatrices/Registry.lean) · [Seed soundness](../BDdGLeanFormalization/GeneralDegree/CubicAlternative/SeededOrdinaryPlans.lean) · [Full rank report](../verification/matrix/report.json)
+The original family is detailed in §V. The archived root rank lift is `ArchivedMatrices.archivedRoot_sound`. For cubic seed plans, `ordinary_seed_node_sound` connects the specified binary rank to the actual mixed-family bound. These mathematical implications are part of Lean. The theorem `checkAllRanks_sound` derives `ExtendedComputeOK` from acceptance of eight groups of Lean checks. The functions `cw` and `nw` supply auxiliary cyclic and nested witness data. The checkers validate the data needed for soundness against the fixed registry. All 387 assertions passed these checks. A separate Python/C++ implementation also passed all 387. [Lean rank premise](../BDdGLeanFormalization/GeneralDegree/FiniteCompletion.lean#L31) · [Archive rank lift](../BDdGLeanFormalization/GeneralDegree/ArchivedMatrices/Registry.lean) · [Seed soundness](../BDdGLeanFormalization/GeneralDegree/CubicAlternative/SeededOrdinaryPlans.lean) · [Python/C++ report](../verification/matrix/report.json)
 
 ### H.2. Finite replay and coverage
 
@@ -3224,7 +3226,16 @@ A single run from a fresh clone of `v1.0` completed in 25 min 13 s on Linux x86-
 
 ### H.3. Recomputing the matrix inequalities
 
-Run these setup commands from the repository root with 64-bit Python 3.10 or later.
+After building the project, run the recommended Lean checks from the repository root with Python 3.10 or later.
+
+```sh
+lake env lean tools/ReleaseAudit.lean
+python tools/verify_ranks.py
+```
+
+The launcher runs the eight groups in sequence. Lean evaluates the checks, including the individual cyclic and nested entries. The successful group runs took approximately 16 hours and 15 minutes in total on a Windows laptop. The printed coverage summary is an execution record. The two Boolean equalities remain hypotheses of the theorem.
+
+For a faster independent check, the Python/C++ verifier computes the same lower bounds. Its implementation has no Lean soundness proof. Run these setup commands from the repository root with 64-bit Python 3.10 or later.
 
 ```sh
 cd verification/matrix
@@ -3397,4 +3408,4 @@ The table below is the full numerical target list in the pinned repository manif
 
 ### V.2. Manifest and completed-run correspondence
 
-The released matrix verifier uses the original 139 specifications as part of its 387-assertion registry. The source-binding check matches the manifest and witness definitions to the pinned Lean files, then checks that the bundled report covers every asserted rank. See H.3 for the commands for recomputing the ranks. [Original registry](../BDD_COMPUTATIONS.json) · [Matrix verifier guide](../verification/matrix/README.md) · [Recorded full run](../verification/matrix/report.json)
+The independent Python/C++ verifier uses the original 139 specifications as part of its 387-assertion registry. The source-binding check matches the manifest and witness definitions to the pinned Lean files, then checks that the bundled report covers every asserted rank. See H.3 for the commands for recomputing the ranks. [Original registry](../BDD_COMPUTATIONS.json) · [Matrix verifier guide](../verification/matrix/README.md) · [Recorded full run](../verification/matrix/report.json)

@@ -1,0 +1,68 @@
+def BDD.GeneralDegree.MatrixCheckIntegration.checkAllRanks : (BDD.GeneralDegree.ArchivedMatrices.ArchivedMatrixKey →
+    BDD.GeneralDegree.ArchivedMatrices.CyclicWitness) →
+  (BDD.GeneralDegree.ArchivedMatrices.ArchivedMatrixKey → BDD.GeneralDegree.ArchivedMatrices.NestedWitness) → Bool :=
+fun cw nw =>
+  checkCubicRectangles && BDD.GeneralDegree.ArchivedMatrices.checkDirectArchive &&
+              BDD.NumericalReplay.checkOrdinaryArchive &&
+            BDD.GeneralDegree.ArchivedMatrices.checkMixedArchive &&
+          BDD.GeneralDegree.ArchivedMatrices.checkConeArchive &&
+        BDD.GeneralDegree.ArchivedMatrices.checkSeedArchive &&
+      BDD.GeneralDegree.ArchivedMatrices.checkCyclicArchive cw &&
+    BDD.GeneralDegree.ArchivedMatrices.checkNestedArchive nw
+def BDD.GeneralDegree.CubicAlternative.checkFinalReplay : List
+    (Array PacketData.PlanLiteral × BDD.GeneralDegree.FiniteRoute) →
+  Bool :=
+fun records =>
+  (records.all fun x =>
+      match x with
+      | (plans, route) => BDD.GeneralDegree.FiniteRoute.check plans route) &&
+    checkFinalReplayCoverage
+      (List.map
+        (fun x =>
+          match x with
+          | (fst, route) => route.key)
+        records)
+BDD.GeneralDegree.MatrixCheckIntegration.checkAllRanks_sound
+  {cw : BDD.GeneralDegree.ArchivedMatrices.ArchivedMatrixKey → BDD.GeneralDegree.ArchivedMatrices.CyclicWitness}
+  {nw : BDD.GeneralDegree.ArchivedMatrices.ArchivedMatrixKey → BDD.GeneralDegree.ArchivedMatrices.NestedWitness}
+  (accepted : checkAllRanks cw nw = true) : BDD.GeneralDegree.ExtendedComputeOK
+'BDD.GeneralDegree.MatrixCheckIntegration.checkAllRanks_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+BDD.GeneralDegree.MatrixCheckIntegration.classification_of_checked_release.{u_1}
+  {cw : BDD.GeneralDegree.ArchivedMatrices.ArchivedMatrixKey → BDD.GeneralDegree.ArchivedMatrices.CyclicWitness}
+  {nw : BDD.GeneralDegree.ArchivedMatrices.ArchivedMatrixKey → BDD.GeneralDegree.ArchivedMatrices.NestedWitness}
+  (K : Type u_1) [Field K] [CharZero K] {records : List (Array PacketData.PlanLiteral × BDD.GeneralDegree.FiniteRoute)}
+  (ranks : checkAllRanks cw nw = true) (replay : checkFinalReplay records = true) (k d r : ℕ) (hk : 3 ≤ k)
+  (hd : 3 ≤ d) : BDD.GeneralDegree.fullGenericRank K (k - 1) (k + d) r = BDD.GeneralDegree.expectedRank k d r
+'BDD.GeneralDegree.MatrixCheckIntegration.classification_of_checked_release' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+BDD.GeneralDegree.MatrixCheckIntegration.secant_cone_of_checked_release.{u_1}
+  {cw : BDD.GeneralDegree.ArchivedMatrices.ArchivedMatrixKey → BDD.GeneralDegree.ArchivedMatrices.CyclicWitness}
+  {nw : BDD.GeneralDegree.ArchivedMatrices.ArchivedMatrixKey → BDD.GeneralDegree.ArchivedMatrices.NestedWitness}
+  (K : Type u_1) [Field K] [CharZero K] {records : List (Array PacketData.PlanLiteral × BDD.GeneralDegree.FiniteRoute)}
+  (ranks : checkAllRanks cw nw = true) (replay : checkFinalReplay records = true) (k d r : ℕ) (hk : 3 ≤ k)
+  (hd : 3 ≤ d) :
+  ringKrullDim (BDD.Geometry.secantConeCoordinateRing K (k - 1) (k + d) r) = ↑(BDD.GeneralDegree.expectedRank k d r)
+'BDD.GeneralDegree.MatrixCheckIntegration.secant_cone_of_checked_release' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+BDD.GeneralDegree.MatrixCheckIntegration.projective_chart_of_checked_release.{u_1}
+  {cw : BDD.GeneralDegree.ArchivedMatrices.ArchivedMatrixKey → BDD.GeneralDegree.ArchivedMatrices.CyclicWitness}
+  {nw : BDD.GeneralDegree.ArchivedMatrices.ArchivedMatrixKey → BDD.GeneralDegree.ArchivedMatrices.NestedWitness}
+  (K : Type u_1) [Field K] [CharZero K] {records : List (Array PacketData.PlanLiteral × BDD.GeneralDegree.FiniteRoute)}
+  (ranks : checkAllRanks cw nw = true) (replay : checkFinalReplay records = true) {k d r : ℕ} (hk : 3 ≤ k) (hd : 3 ≤ d)
+  (hr : 0 < r) (t : ↑(Set.powersetCard (Fin (k + d)) (k - 1 + 1))) :
+  ringKrullDim
+        (MvPolynomial (↑(Set.powersetCard (Fin (k + d)) (k - 1 + 1))) K ⧸
+          BDD.Geometry.pointIdeal
+            (BDD.Geometry.projectiveChartImage
+              (BDD.Geometry.projectiveClosure
+                (BDD.Geometry.projectivize (BDD.Geometry.affineSecantPoints K (k - 1) (k + d) r)))
+              t)) +
+      1 =
+    ↑(BDD.GeneralDegree.expectedRank k d r)
+'BDD.GeneralDegree.MatrixCheckIntegration.projective_chart_of_checked_release' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,15 @@
+import BDdGLeanFormalization.GeneralDegree.MatrixCheckIntegration
+
+open BDD.GeneralDegree.MatrixCheckIntegration
+open BDD.GeneralDegree.CubicAlternative
+
+#print checkAllRanks
+#print checkFinalReplay
+#check checkAllRanks_sound
+#print axioms checkAllRanks_sound
+#check classification_of_checked_release
+#print axioms classification_of_checked_release
+#check secant_cone_of_checked_release
+#print axioms secant_cone_of_checked_release
+#check projective_chart_of_checked_release
+#print axioms projective_chart_of_checked_release

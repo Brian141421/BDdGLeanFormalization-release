@@ -1,7 +1,9 @@
 # Exact matrix-rank verification
 
-This verifier recomputes all 387 finite-field rank lower bounds in
-[`ExtendedComputeOK`](../../BDdGLeanFormalization/GeneralDegree/FiniteCompletion.lean#L37).
+For the recommended Lean checks, see the [release instructions](../../README.md#verify-the-result).
+
+This independent Python/C++ verifier recomputes all 387 finite-field rank lower bounds in
+[`ExtendedComputeOK`](../../BDdGLeanFormalization/GeneralDegree/FiniteCompletion.lean#L31).
 The sources, coordinate inputs, and registry are included in this checkout.
 The finite specialization replay is a separate step in the [project verification instructions](../../README.md#verify-the-result).
 
@@ -82,12 +84,15 @@ says `ALL REQUIRED RANKS PASS: False`.
 The input checker reconstructs the literal matrix data and compares 32
 pinned Git blob identities. The release binding check additionally
 compares that data and the seven reviewed matrix and premise definitions
-with the corresponding files in this checkout. The arithmetic code and
+with the corresponding files in this checkout. In v2.0 the Lean checkers share
+lightweight modules for seed and cone data. The binding script pins the 13
+files involved in the split, reconstructs the earlier module layout in
+memory and checks all 39 original blob identities. The numerical inputs,
+rank targets and bundled report are unchanged. The arithmetic code and
 pinned input files are from the supplied verifier package.
 [Input manifests](../../data/matrix-ranks/README.md) · [Cyclic method](reference/CYCLIC_MATH.md) · [Nested sign method](reference/NESTED_SIGN_CERTIFICATES.md)
 
-The [supplied complete run report](report.json) records Sander van
-Rijnswou's independent run. A new clone starts with an empty verification
+The [supplied complete run report](report.json) records an independent run. A new clone starts with an empty verification
 state and recomputes each rank. The report stays outside that state
 directory. These exact finite-field computations provide external
 evidence for the matrix premises of the kernel-checked Lean theorem.
@@ -105,6 +110,6 @@ stubs. The bundled report covers the complete 387-rank run.
 
 ## Compiled Lean development verifier
 
-The development branch also provides an optional verifier for the same
+The repository also provides an optional verifier for the same
 387 assertions with matrix construction and finite-field arithmetic
 implemented in Lean. [Build and run instructions](LEAN_MATRIX_REPLAY.md)

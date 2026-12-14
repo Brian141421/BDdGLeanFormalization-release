@@ -1,6 +1,6 @@
 # Matrix-rank manifests
 
-The 387 explicit inequalities in `ExtendedComputeOK` are grouped as follows. [Lean statement](../../BDdGLeanFormalization/GeneralDegree/FiniteCompletion.lean#L37)
+The 387 explicit inequalities in `ExtendedComputeOK` are grouped as follows. [Lean statement](../../BDdGLeanFormalization/GeneralDegree/FiniteCompletion.lean#L31)
 
 | Family | Assertions | Manifest |
 |---|---:|---|

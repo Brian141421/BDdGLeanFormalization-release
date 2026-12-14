@@ -1,5 +1,9 @@
 # Compiled Lean verification of the 387 rank assertions
 
+For v2.0, use [the release instructions](../../README.md#verify-the-result) and `python tools/verify_ranks.py` from the repository root. See [complete rank checker soundness](#complete-rank-checker-soundness) for the corresponding Lean theorems.
+
+## Alternative experimental runner
+
 The optional development executable `leanMatrixReplay` covers the same pinned registry as `verify_bdd.py`. It reads the same archived witnesses. Python checks the binding to the release's literal Lean data, selects jobs and saves results. The executable constructs the matrix columns and performs the finite-field arithmetic in Lean. It does not use C++, FLINT, NumPy or the previous rank reports.
 
 | Family | Assertions | Computation |
@@ -447,13 +451,13 @@ cone, seed, cyclic and nested entries. They use the literal Lean registry.
 The cyclic and nested witness functions supply auxiliary data whose
 validity is checked. No assumption about the generators is needed.
 
-The three theorems `classification_of_checked_archives`,
-`secant_cone_of_checked_archives` and `projective_chart_of_checked_archives`
+The three theorems `classification_of_checked_release`,
+`secant_cone_of_checked_release` and `projective_chart_of_checked_release`
 take exactly two computational premises.
 
 ```lean
 (ranks : checkAllRanks cw nw = true)
-(replay : checkFiniteArchiveWithQuarticPilot plans routes = true)
+(replay : checkFinalReplay records = true)
 ```
 
 They apply over characteristic-zero fields for degree and codimension
@@ -486,4 +490,4 @@ respectively on the development machine, excluding startup. Omitting
 the names requests all 121 checks and may be expensive. The second
 command includes negative tests for a changed XOR label and mixed group
 sizes. The shape regression kernel-checks that all 121 requested prefixes
-end at whole orbits with nonincreasing power-of-two sizes. These pilots do not constitute a full archive run.
+end at whole orbits with nonincreasing power-of-two sizes. The subsequent Windows run accepted all 121 nested entries in 13 h 1 min 25 s. The optimized cyclic checker accepted all 59 entries in 2 h 9 min 5 s. These totals sum the individual check times.
