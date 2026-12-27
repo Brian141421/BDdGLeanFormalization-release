@@ -1,0 +1,1023 @@
+diff --git a/BDdGLeanFormalization/GeneralDegree/DegreeFive/ConeFamily.lean b/BDdGLeanFormalization/GeneralDegree/DegreeFive/ConeFamily.lean
+index df0028e..1926cf0 100644
+--- a/BDdGLeanFormalization/GeneralDegree/DegreeFive/ConeFamily.lean
++++ b/BDdGLeanFormalization/GeneralDegree/DegreeFive/ConeFamily.lean
+@@ -26,16 +26,18 @@ def baseConeMap (t : K) : (Fin 8 → K) →ₗ[K] ((Six K × K) × K) where
+ theorem baseConeMap_apply (t : K) (w : Fin 8 → K) :
+     baseConeMap K t w = ((![w 1,w 2,w 3,w 5,w 6,w 7],2*t*w 4),-w 0+2*w 4) := rfl
+ 
+-noncomputable def baseConeEquiv (t : K) (ht : t ≠ 0) [CharZero K] :
++noncomputable def baseConeEquiv (t : K) (ht : t ≠ 0) [NeZero (2 : K)] :
+     (Fin 8 → K) ≃ₗ[K] ((Six K × K) × K) :=
+   { baseConeMap K t with
+     invFun := fun w => ![-w.2+w.1.2/t,w.1.1 0,w.1.1 1,w.1.1 2,
+       w.1.2/(2*t),w.1.1 3,w.1.1 4,w.1.1 5]
+     left_inv := by
++      have htwo : (2 : K) ≠ 0 := NeZero.ne _
+       intro w
+       funext i
+       fin_cases i <;> simp [baseConeMap] <;> field_simp; ring
+     right_inv := by
++      have htwo : (2 : K) ≠ 0 := NeZero.ne _
+       rintro ⟨⟨x,g⟩,f⟩
+       ext i
+       · fin_cases i <;> rfl
+@@ -60,13 +62,13 @@ def extendConeMap (t : K) : (j : ℕ) →
+   | j+1 => (swapLast K (ConeHyperplane K j)).toLinearMap.comp
+     ((extendConeMap t j).prodMap (LinearMap.id : K →ₗ[K] K))
+ 
+-noncomputable def extendConeEquiv (t : K) (ht : t ≠ 0) [CharZero K] : (j : ℕ) →
++noncomputable def extendConeEquiv (t : K) (ht : t ≠ 0) [NeZero (2 : K)] : (j : ℕ) →
+     Coordinates K (Fin 8 → K) (0+j) ≃ₗ[K] (ConeHyperplane K j × K)
+   | 0 => baseConeEquiv K t ht
+   | j+1 => ((extendConeEquiv t ht j).prodCongr (LinearEquiv.refl K K)).trans
+     (swapLast K (ConeHyperplane K j))
+ 
+-theorem extendConeEquiv_map (t : K) (ht : t ≠ 0) [CharZero K] (j : ℕ) :
++theorem extendConeEquiv_map (t : K) (ht : t ≠ 0) [NeZero (2 : K)] (j : ℕ) :
+     (extendConeEquiv K t ht j).toLinearMap = extendConeMap K t j := by
+   induction j with
+   | zero => rfl
+@@ -80,7 +82,7 @@ def canonicalConeFrame : (j : ℕ) → Fin 3 → Fin 4 → Coordinates K (Fin 8
+   | 0 => seedFrame K
+   | j+1 => fun i r => (canonicalConeFrame j i r,0)
+ 
+-theorem canonicalConeFrame_span [CharZero K] (j : ℕ) (i : Fin 3) :
++theorem canonicalConeFrame_span (j : ℕ) (i : Fin 3) :
+     Submodule.span K (range (canonicalConeFrame K j i)) = (extendedConfiguration K 0 j).planes i := by
+   induction j with
+   | zero => rfl
+@@ -122,7 +124,7 @@ theorem coneFrameAt_affine (j : ℕ) (t : K) (i : Fin 3) (r : Fin 4) :
+   extendConeMap_affine K j t _
+ 
+ /-- At nonzero parameter all ordered frames are carried by the same equivalence. -/
+-theorem coneFamily_nonzero_orbit [CharZero K] (j : ℕ) (t : K) (ht : t ≠ 0) :
++theorem coneFamily_nonzero_orbit [NeZero (2 : K)] (j : ℕ) (t : K) (ht : t ≠ 0) :
+     OrbitRelated (p := 5) (H := ConeHyperplane K j × K) (V := ExteriorSquare.Coord K (5+(j+3)))
+       (⨆ i, wedgePiece (Submodule.span K (range (coneFrameAt K j t i))) 4)
+       (templateAt K 5 (j+3) .cone) := by
+@@ -258,7 +260,7 @@ theorem coneFrameAt_zero_tail (j : ℕ) (i r : Fin 3) :
+     rw [ih]
+     rfl
+ 
+-theorem coneFrameAt_zero_plane [CharZero K] (j : ℕ) (i : Fin 3) :
++theorem coneFrameAt_zero_plane [NeZero (2 : K)] (j : ℕ) (i : Fin 3) :
+     Submodule.span K (range (coneFrameAt K j 0 i)) = outside (limitPlanesExt K j i) 0 := by
+   apply le_antisymm
+   · apply Submodule.span_le.mpr
+@@ -277,7 +279,9 @@ theorem coneFrameAt_zero_plane [CharZero K] (j : ℕ) (i : Fin 3) :
+     · apply Submodule.span_le.mpr
+       intro x hx
+       obtain rfl := Set.mem_singleton_iff.mp hx
+-      have hn : headScale K i ≠ 0 := by fin_cases i <;> simp [headScale]
++      have hn : headScale K i ≠ 0 := by
++        have htwo : (2 : K) ≠ 0 := NeZero.ne _
++        fin_cases i <;> simp [headScale,htwo]
+       have he := Submodule.subset_span (R := K) (mem_range_self 0 :
+         coneFrameAt K j 0 i 0 ∈ range (coneFrameAt K j 0 i))
+       rw [coneFrameAt_zero_head] at he
+@@ -287,7 +291,7 @@ theorem coneFrameAt_zero_plane [CharZero K] (j : ℕ) (i : Fin 3) :
+           Submodule.smul_mem _ (headScale K i)⁻¹ he
+       exact hm
+ 
+-theorem coneFamily_zero_product [CharZero K] (j : ℕ) :
++theorem coneFamily_zero_product [NeZero (2 : K)] (j : ℕ) :
+     (⨆ i, wedgePiece (Submodule.span K (range (coneFrameAt K j 0 i))) 4) =
+       ((⊥ : Submodule K (⋀[K]^5 (ConeHyperplane K j))).prod (limitRight K j)).map
+         (join (H := ConeHyperplane K j) 4) := by
+diff --git a/BDdGLeanFormalization/GeneralDegree/DegreeFive/ConeSoundness.lean b/BDdGLeanFormalization/GeneralDegree/DegreeFive/ConeSoundness.lean
+index 0b30908..c8e0d79 100644
+--- a/BDdGLeanFormalization/GeneralDegree/DegreeFive/ConeSoundness.lean
++++ b/BDdGLeanFormalization/GeneralDegree/DegreeFive/ConeSoundness.lean
+@@ -14,7 +14,7 @@ open UnitTransfer DegreeFive
+ @[expose] public section
+ 
+ set_option maxHeartbeats 1200000 in
+-theorem InternalStep.sound_unit_five_cone {K : Type*} [Field K] [CharZero K]
++theorem InternalStep.sound_unit_five_cone {K : Type*} [Field K] [Infinite K] [NeZero (2 : K)]
+     {s child : MixedState} {step : InternalStep} {right : RightSystem}
+     (hq : s.degree = 5) (hh : 3 ≤ s.height) (ht : s.tag = .cone)
+     (hd : s.dual = false) (hu : UnitOnly s)
+@@ -42,7 +42,6 @@ theorem InternalStep.sound_unit_five_cone {K : Type*} [Field K] [CharZero K]
+   intro w
+   rw [← coneFamily_zero_product K j] at w
+   apply (unitMixedRank_iff_witness (K := K) (tag := .cone) ⟨by omega,by omega⟩).mpr
+-  have : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
+   apply lift_affine_unit_witness (coneFrameAt K j 0)
+     (fun i r => coneFrameAt K j 1 i r-coneFrameAt K j 0 i r) _ d _ w
+   intro t ht
+diff --git a/BDdGLeanFormalization/GeneralDegree/DegreeFive/Enhanced.lean b/BDdGLeanFormalization/GeneralDegree/DegreeFive/Enhanced.lean
+index 63c4512..93c6ed7 100644
+--- a/BDdGLeanFormalization/GeneralDegree/DegreeFive/Enhanced.lean
++++ b/BDdGLeanFormalization/GeneralDegree/DegreeFive/Enhanced.lean
+@@ -14,7 +14,7 @@ open UnitTransfer
+ @[expose] public section
+ 
+ universe u
+-variable {K H : Type u} [Field K] [CharZero K] [AddCommGroup H] [Module K H]
++variable {K H : Type u} [Field K] [AddCommGroup H] [Module K H]
+   [FiniteDimensional K H]
+ 
+ /-- The right piece contains the three radial lines and the transferred relation. -/
+@@ -22,12 +22,11 @@ noncomputable def motionRight {k c : ℕ} (S : Configuration K H k c) :
+     Submodule K (⋀[K]^(k+1) H) :=
+   (⨆ i, powerPiece (S.planes i) (k+1)) ⊔ K ∙ S.relation 2
+ 
+-omit [CharZero K] in
+ theorem motionRight_finrank {k c : ℕ} (S : Configuration K H k c) :
+     finrank K (motionRight S) = 4 := by
+   rw [motionRight,Submodule.finrank_sup_span_singleton S.relation_outside,S.radial]
+ 
+-omit [CharZero K] [FiniteDimensional K H] in
++omit [FiniteDimensional K H] in
+ theorem enhanced_motion_product {k c : ℕ} (S : Configuration K H k c) :
+     S.enhanced = ((⨆ i, wedgePiece (S.planes i) (k+1)).prod (motionRight S)).map (join (k+1)) := by
+   unfold Configuration.enhanced motionRight
+diff --git a/BDdGLeanFormalization/GeneralDegree/DegreeFive/Soundness.lean b/BDdGLeanFormalization/GeneralDegree/DegreeFive/Soundness.lean
+index 5ddb312..93029e1 100644
+--- a/BDdGLeanFormalization/GeneralDegree/DegreeFive/Soundness.lean
++++ b/BDdGLeanFormalization/GeneralDegree/DegreeFive/Soundness.lean
+@@ -15,7 +15,7 @@ open UnitTransfer
+ universe u
+ 
+ set_option maxHeartbeats 1600000 in
+-theorem sound_projected_five {K H : Type u} [Field K] [CharZero K]
++theorem sound_projected_five {K H : Type u} [Field K] [Infinite K]
+     [AddCommGroup H] [Module K H] [FiniteDimensional K H]
+     {h a b m α β : ℕ} {tag : GroupTag} {e el : ℤ} {child : MixedState} {right : RightSystem}
+     {P : Projection} (hh : 3 ≤ h) (facts : ProjectionFacts 5 h tag false P)
+@@ -31,7 +31,6 @@ theorem sound_projected_five {K H : Type u} [Field K] [CharZero K]
+       UnitMixedRank K 5 h a b m tag (min (capacity 5 h) (unitNominal 5 h a b m tag)))
+     (checked : (InternalStep.mk α β el).check (unitState 5 h a b m tag false e) = some (child,right))
+     (witness : UnitAchieves K child) : UnitAchieves K (unitState 5 h a b m tag false e) := by
+-  have : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
+   have F := projectedRemovalFacts facts checked
+   rw [F.child_eq] at witness
+   let PL := unitNominal 5 (h-1) α (a-α+β) (projectedUnits m P) .cone
+@@ -102,7 +101,7 @@ open UnitTransfer DegreeFive
+ 
+ set_option maxHeartbeats 900000 in
+ /-- Actual checked removal of the degree-five enhanced motion coordinate. -/
+-theorem InternalStep.sound_unit_five_enhanced {K : Type*} [Field K] [CharZero K]
++theorem InternalStep.sound_unit_five_enhanced {K : Type*} [Field K] [Infinite K]
+     {s child : MixedState} {step : InternalStep} {right : RightSystem}
+     (hq : s.degree = 5) (hh : 4 ≤ s.height) (ht : s.tag = .enhanced)
+     (hd : s.dual = false) (hu : UnitOnly s)
+diff --git a/BDdGLeanFormalization/GeneralDegree/DegreeFive/Uniform.lean b/BDdGLeanFormalization/GeneralDegree/DegreeFive/Uniform.lean
+index dadd3bd..9bd4ffa 100644
+--- a/BDdGLeanFormalization/GeneralDegree/DegreeFive/Uniform.lean
++++ b/BDdGLeanFormalization/GeneralDegree/DegreeFive/Uniform.lean
+@@ -131,6 +131,35 @@ theorem tail_entry {d r : ℕ} (hd : 200 ≤ d) (hr : (RootKey.mk 5 d r).critica
+   exact ⟨⟨C,L₁,L₂,R₁,R₂,tail_left_tangents hd F hl₂A,tail_left_reserve hd F hl₂B,hrα,
+     square_checked hd hrα (empty_balanced R₂.budgets.next) hrB'⟩⟩
+ 
++theorem tail_achieves_of_interpolation {K : Type*} [Field K] [Infinite K] [NeZero (2 : K)]
++    (hc : ∀ q h, 4 ≤ q → PureCone.Interpolates K q h) {d r : ℕ} (hd : 200 ≤ d)
++    (hr : (RootKey.mk 5 d r).critical) : AchievesRoot K ⟨5,d,r⟩ := by
++  obtain ⟨⟨C,L₁,L₂,R₁,R₂,_,hLres,_,hrSquare⟩⟩ := tail_entry hd hr
++  let step : RootStep := ⟨false,C.inside,C.outside,unitBlocks C.units,rootOffset 5 d r,0⟩
++  let AL := L₂.alpha
++  let BL := L₁.alpha-L₂.alpha+L₂.beta
++  let AR := R₂.alpha
++  let BR := R₁.alpha-R₂.alpha+R₂.beta
++  have hLb : Balanced 5 (d-1-1-1) AL BL := empty_balanced L₂.budgets.next
++  have hRb : Balanced d 2 AR BR := empty_balanced R₂.budgets.next
++  have left : UnitAchieves K (UniformMixed.state 5 (d-1-1-1) AL BL .cone false) := by
++    apply (unitAchieves_iff_ordinary K rfl (UniformMixed.valid_state (by decide) (by omega) hLb)).mpr
++    exact UniformMixed.achieves_of_interpolation hc (.inr (.inl ⟨rfl,by omega⟩)) hLb
++      hLres
++  have right : UnitAchieves K (UniformMixed.state d 2 AR BR .cone true) := by
++    apply (unitAchieves_iff_ordinary K rfl (UniformMixed.valid_state (by omega) (by decide) hRb)).mpr
++    exact (Terminal.square_fills (K := K) _ hrSquare).achieves rfl
++  have left₂ := InternalStep.sound_unit_five_cone (K := K) rfl (show 3 ≤ d-1-1 by omega)
++    rfl rfl ⟨C.units,rfl⟩ L₂.checked left
++  have left₁ := InternalStep.sound_unit_five_enhanced (K := K) rfl (show 4 ≤ d-1 by omega)
++    rfl rfl ⟨C.units,rfl⟩ L₁.checked left₂
++  have right₂ := InternalStep.sound_unit_cone (K := K) (show 6 ≤ d by omega) (show 3 ≤ 3 by decide)
++    rfl ⟨C.units,rfl⟩ R₂.checked right
++  have right₁ := InternalStep.sound_unit (K := K) (show 6 ≤ d by omega) (show 4 ≤ 4 by decide)
++    ⟨C.units,rfl⟩ R₁.checked right₂
++  exact RootStep.sound_unit (step := step) (by decide : 5 ≤ 5) (by omega : 5 ≤ d)
++    rfl C.checked left₁ right₁
++
+ theorem tail_achieves_of_computations {K : Type*} [Field K] [CharZero K]
+     (hc : BDD.Computations.ComputeOK) {d r : ℕ} (hd : 200 ≤ d)
+     (hr : (RootKey.mk 5 d r).critical) : AchievesRoot K ⟨5,d,r⟩ := by
+diff --git a/BDdGLeanFormalization/GeneralDegree/FunnelReplay.lean b/BDdGLeanFormalization/GeneralDegree/FunnelReplay.lean
+index 3ba0aa8..a52457b 100644
+--- a/BDdGLeanFormalization/GeneralDegree/FunnelReplay.lean
++++ b/BDdGLeanFormalization/GeneralDegree/FunnelReplay.lean
+@@ -8,12 +8,9 @@ namespace BDD.GeneralDegree
+ 
+ @[expose] public section
+ 
+-theorem Terminal.funnel4_achieves_of_computations {K : Type*} [Field K] [CharZero K]
+-    (hc : BDD.Computations.ComputeOK) {s : MixedState}
++theorem Terminal.funnel4_achieves_of_interpolates {K : Type*} [Field K] [Infinite K]
++    (hi : ∀ h, PureCone.Interpolates K 4 h) {s : MixedState}
+     (checked : Terminal.check s .funnel4 = true) : OrdinaryAchieves K s := by
+-  have : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
+-  have hi (h : ℕ) : PureCone.Interpolates K 4 h :=
+-    PureCone.Archived.interpolates_of_matrix_ranks (BDD.Computations.computeOK_iff.mp hc).2 4 h le_rfl
+   have hs : s.blocks=[] ∧ s.degree=4 ∧ s.offset=0 ∧ 374 ≤ s.height ∧
+       Funnel4.Balanced s.height s.tangents s.cones ∧
+       7*capacity 4 s.height ≤ 8*s.cones*(s.height+1)^2 := by
+@@ -45,6 +42,14 @@ theorem Terminal.funnel4_achieves_of_computations {K : Type*} [Field K] [CharZer
+   rw [hse]
+   exact Funnel4.funnel4_achieves_of_interpolates hi hh hbal hr
+ 
++theorem Terminal.funnel4_achieves_of_computations {K : Type*} [Field K] [CharZero K]
++    (hc : BDD.Computations.ComputeOK) {s : MixedState}
++    (checked : Terminal.check s .funnel4 = true) : OrdinaryAchieves K s := by
++  have : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
++  have hi (h : ℕ) : PureCone.Interpolates K 4 h :=
++    PureCone.Archived.interpolates_of_matrix_ranks (BDD.Computations.computeOK_iff.mp hc).2 4 h le_rfl
++  exact Terminal.funnel4_achieves_of_interpolates hi checked
++
+ def MixedPath.ordinaryFunnelClosed : MixedPath → Bool
+   | .terminal s .cone | .terminal s .square | .terminal s (.paired ..) | .terminal s .funnel4 =>
+     s.blocks.isEmpty
+diff --git a/BDdGLeanFormalization/GeneralDegree/PositiveCharacteristic.lean b/BDdGLeanFormalization/GeneralDegree/PositiveCharacteristic.lean
+new file mode 100644
+index 0000000..204f81f
+--- /dev/null
++++ b/BDdGLeanFormalization/GeneralDegree/PositiveCharacteristic.lean
+@@ -0,0 +1,109 @@
++module
++
++public import BDdGLeanFormalization.GeneralDegree.QuarticUniform.Uniform
++public import BDdGLeanFormalization.GeneralDegree.DegreeFive.Uniform
++public import BDdGLeanFormalization.PureConeHyperplane
++public import BDdGLeanFormalization.Trivector.Classification
++import Mathlib.Tactic
++
++/-! # Reduction to a field-independent finite list of rank assertions
++
++The number-theoretic transfer of these inputs and the secant-dimension argument
++belong to the companion paper. This module targets the tangent-rank reduction.
++-/
++
++namespace BDD.GeneralDegree.PositiveCharacteristic
++
++@[expose] public section
++
++def bound (k : ℕ) : ℕ := if k = 4 then 5000 else if k = 5 then 200 else 260
++
++structure FiniteInputs (K : Type*) [Field K] : Prop where
++  rect : ∀ j, 4 ≤ j → j ≤ 7 → Trivector.Rect K j
++  b54 : Trivector.B K 54
++  mixed : ∀ n, 31 ≤ n → n ≤ 57 → ∀ e, Trivector.F K n e
++  ordinary : ∀ n, 6 ≤ n → n ≤ 43 → Trivector.OrdinaryCheckpoints K n
++  ex7 : Trivector.fullGenericRank K 7 3 = 34
++  ex9 : Trivector.fullGenericRank K 9 4 = 74
++  aux : ∀ q h, (q,h) ∈ PureCone.witnessStates → PureCone.AuxiliaryIndependent K q h
++  q2 : fullGenericRank K 3 8 2 = 34
++  q3 : fullGenericRank K 3 8 3 = 50
++  q4 : fullGenericRank K 3 8 4 = 64
++  q5 : fullGenericRank K 3 8 5 = 70
++  band : ∀ k d t, 4 ≤ k → k ≤ d → (k,d) ≠ (4,4) → d < bound k →
++    (RootKey.mk k d t).critical → AchievesRoot K ⟨k,d,t⟩
++
++private theorem quartic_of_inputs {K : Type*} [Field K] (F : FiniteInputs K) (r : ℕ) :
++    fullGenericRank K 3 8 r = expectedRank 4 4 r := by
++  have hu (r : ℕ) : fullGenericRank K 3 8 r ≤ min (r*17) 70 :=
++    rank_profile_upper (p := 3) (by decide : 3+1 ≤ 8) r
++  by_cases hle : r ≤ 2
++  · have h := rank_profile_growth (K := K) (p := 3) (by decide : 3+1 ≤ 8) hle
++    rw [F.q2] at h
++    change 34 ≤ fullGenericRank K 3 8 r+(2-r)*17 at h
++    have he : expectedRank 4 4 r = r*17 := by
++      norm_num [expectedRank, show r ≠ 3 by omega, show r ≠ 4 by omega, capacity, tangentSize, Nat.choose]
++      omega
++    rw [he]
++    exact (le_antisymm ((hu r).trans (min_le_left _ _)) (by omega))
++  by_cases hr3 : r = 3
++  · subst r
++    exact F.q3
++  by_cases hr4 : r = 4
++  · subst r
++    exact F.q4
++  have h := rank_profile_monotone (K := K) 3 8 (show 5 ≤ r by omega)
++  rw [F.q5] at h
++  have he : expectedRank 4 4 r = 70 := by
++    norm_num [expectedRank, hr3, hr4, capacity, tangentSize, Nat.choose]
++    omega
++  rw [he]
++  exact le_antisymm ((hu r).trans (min_le_right _ _)) h
++
++/-- Reduction in every infinite field where the original degree-five slope 2 is nonzero. -/
++theorem classification_of_finite_inputs (K : Type*) [Field K] [Infinite K] [NeZero (2 : K)]
++    (F : FiniteInputs K) (k d r : ℕ) (hk : 3 ≤ k) (hd : 3 ≤ d) :
++    fullGenericRank K (k-1) (k+d) r = expectedRank k d r := by
++  have cones := PureCone.interpolates_of_finite_auxiliary (K := K) F.aux
++  have normalized (k d : ℕ) (hk : 3 ≤ k) (hd : k ≤ d) :
++      fullGenericRank K (k-1) (k+d) r = expectedRank k d r := by
++    by_cases h3 : k=3
++    · subst k
++      simpa [rank_degreeThree, expectedRank, min_eq_left hd] using
++        Trivector.classification_of_rectangular_extension F.rect F.b54 F.mixed F.ordinary
++          F.ex7 F.ex9
++          (3+d) r (by omega)
++    by_cases he : (k,d) = (4,4)
++    · obtain ⟨rfl,rfl⟩ := Prod.mk.inj he
++      exact quartic_of_inputs F r
++    have h4 : 4 ≤ k := by omega
++    have hcritical (t : ℕ) (ht : (⟨k,d,t⟩ : RootKey).critical) : AchievesRoot K ⟨k,d,t⟩ := by
++      by_cases small : d < bound k
++      · exact F.band k d t h4 hd he small ht
++      by_cases c4 : k = 4
++      · subst k
++        have h : 5000 ≤ d := by simpa [bound] using Nat.le_of_not_gt small
++        exact QuarticUniform.critical_achieves_of_interpolation (fun j => cones 4 j le_rfl) h ht
++      by_cases c5 : k = 5
++      · subst k
++        have h : 200 ≤ d := by simpa [bound] using Nat.le_of_not_gt small
++        exact DegreeFive.tail_achieves_of_interpolation cones h ht
++      have h6 : 6 ≤ k := by omega
++      have hh : 260 ≤ d := by simpa [bound, c4, c5] using Nat.le_of_not_gt small
++      exact UniformRoot.achieves_of_interpolation (key := ⟨k,d,t⟩) cones h6
++        ((UniformRoot.uniform_range_iff (key := ⟨k,d,t⟩) h6).mpr ⟨hd,hh,ht⟩)
++    have hexpected : expectedRank k d r = min (r*tangentSize k d) (capacity k d) := by
++      unfold expectedRank
++      rw [min_eq_left hd]
++      have hh : ¬ (k = 4 ∧ d = 4) := fun h => he (Prod.ext h.1 h.2)
++      simp [h3, ← and_assoc, hh]
++    rw [hexpected]
++    exact ordinary_profile_of_checkpoints K (by omega) (hcritical _ (Or.inl rfl))
++      (hcritical _ (Or.inr rfl)) r
++  rcases le_total k d with h | h
++  · exact normalized k d hk h
++  · rw [rank_profile_dual (l := d-1) (by omega), add_comm k d]
++    exact (normalized d k hd h).trans (expectedRank_swap d k r)
++
++end
++end BDD.GeneralDegree.PositiveCharacteristic
+diff --git a/BDdGLeanFormalization/GeneralDegree/QuarticUniform/Uniform.lean b/BDdGLeanFormalization/GeneralDegree/QuarticUniform/Uniform.lean
+index 223fd03..9e516fa 100644
+--- a/BDdGLeanFormalization/GeneralDegree/QuarticUniform/Uniform.lean
++++ b/BDdGLeanFormalization/GeneralDegree/QuarticUniform/Uniform.lean
+@@ -26,6 +26,24 @@ theorem root_entry {d r : ℕ} (hd : 5000 ≤ d) (hr : (RootKey.mk 4 d r).critic
+   obtain ⟨t⟩ := right_entry C hd
+   exact ⟨⟨C,root_checked C hd hr,l,t⟩⟩
+ 
++theorem critical_achieves_of_interpolation {K : Type*} [Field K] [Infinite K]
++    (hc : ∀ h, PureCone.Interpolates K 4 h) {d r : ℕ} (hd : 5000 ≤ d)
++    (hr : (RootKey.mk 4 d r).critical) : AchievesRoot K ⟨4,d,r⟩ := by
++  obtain ⟨⟨C,root,l,t⟩⟩ := root_entry hd hr
++  have l₂ := (smallAchieves_iff_ordinary K l.leaf_blocks l.leaf_valid).mpr
++    (Terminal.funnel4_achieves_of_interpolates hc l.funnel)
++  have l₁ := l.second.sound_small_quartic_cone l.middle_degree
++    (show 5 ≤ l.middle.height by rw [l.middle_height]; omega)
++    l.middle_tag l.middle_dual l.middle_blocks l.second_check l₂
++  have l₀ := l.first.sound_small_quartic_enhanced rfl (show 6 ≤ d-1 by omega)
++    rfl rfl (show (leftRoot C).blocks = blocks C.u C.v from rfl) l.first_check l₁
++  have t₁ := Terminal.groupedSquare_five_two_achieves (K := K)
++    (show 8 ≤ t.leaf.degree by rw [t.leaf_degree]; omega) t.leaf_blocks t.terminal
++  have t₀ := t.step.sound_small_quartic_dual_tangent (show 8 ≤ d by omega) rfl
++    rfl rfl (show (rightRoot C).blocks = blocks C.u C.v from rfl) t.checked t₁
++  exact (rootStep C).sound_small_quartic (show 8 ≤ d by omega)
++    rfl (show (rootStep C).blocks = blocks C.u C.v from rfl) root l₀ t₀
++
+ theorem critical_achieves_of_computations {K : Type*} [Field K] [CharZero K]
+     (hc : BDD.Computations.ComputeOK) {d r : ℕ} (hd : 5000 ≤ d)
+     (hr : (RootKey.mk 4 d r).critical) : AchievesRoot K ⟨4,d,r⟩ := by
+diff --git a/BDdGLeanFormalization/GeneralDegree/QuarticWitness.lean b/BDdGLeanFormalization/GeneralDegree/QuarticWitness.lean
+index 0eef8df..c40d1e8 100644
+--- a/BDdGLeanFormalization/GeneralDegree/QuarticWitness.lean
++++ b/BDdGLeanFormalization/GeneralDegree/QuarticWitness.lean
+@@ -189,17 +189,19 @@ set_option maxRecDepth 20000 in
+ set_option maxHeartbeats 0 in
+ private theorem checked3 : ∀ i j, validEntry3 i j := by decide +kernel
+ 
+-private def nonzero3 (i : Fin 50) : Prop := diagonal3 i ≠ 0
+-private instance (i : Fin 50) : Decidable (nonzero3 i) := inferInstanceAs (Decidable (_ ≠ _))
++private theorem unitDiag3 : ∀ i, diagonal3 i = 1 := by decide +kernel
+ 
+-private theorem nonzeroDiag3 : ∀ i, nonzero3 i := by decide +kernel
+-
+-/-- Concrete lower bound at the two coordinate planes and the identity graph. -/
+-theorem quartic_normal_three_lower (K : Type*) [Field K] [CharZero K] :
+-    50 ≤ (frameMatrix (fun i j k => (quarticFrame (Fin.castLE (by decide : 3 ≤ 5) i) j k : K))).rank :=
+-  prefix_rank (r := 3) (m := 50) (by decide) chosen3 inverse3 diagonal3 nonzeroDiag3 checked3 K
++/-- The selected 50 columns have an integral left inverse, valid in every field. -/
++theorem quartic_normal_three_lower (K : Type*) [Field K] :
++    50 ≤ (frameMatrix (fun i j k => (quarticFrame (Fin.castLE (by decide : 3 ≤ 5) i) j k : K))).rank := by
++  let v := quarticFrame ∘ Fin.castLE (by decide : 3 ≤ 5)
++  have h := Trivector.rank_ge_of_sparse_diagonal (checkMatrix v)
++    (Int.castRingHom K) chosen3 inverse3 diagonal3
++    (fun p => by rw [unitDiag3 p, map_one]; exact one_ne_zero) checked3
++  rw [Fintype.card_fin, checkMatrix_eq, ← Matrix.submatrix_map, frameMatrix_map] at h
++  exact h.trans (Matrix.rank_submatrix_le _ _ _)
+ 
+-theorem quartic_witness_3 (K : Type*) [Field K] [CharZero K] :
++theorem quartic_witness_3 (K : Type*) [Field K] :
+     50 ≤ fullGenericRank K 3 8 3 :=
+   (quartic_normal_three_lower K).trans (rank_le_fullGenericRank _)
+ 
+diff --git a/BDdGLeanFormalization/GeneralDegree/SmallBlocks/ConeSoundness.lean b/BDdGLeanFormalization/GeneralDegree/SmallBlocks/ConeSoundness.lean
+index a248fd4..6edf761 100644
+--- a/BDdGLeanFormalization/GeneralDegree/SmallBlocks/ConeSoundness.lean
++++ b/BDdGLeanFormalization/GeneralDegree/SmallBlocks/ConeSoundness.lean
+@@ -137,12 +137,11 @@ open SmallBlocks UnitTransfer
+ @[expose] public section
+ 
+ set_option maxHeartbeats 1600000 in
+-theorem InternalStep.sound_small_quartic_cone {K : Type*} [Field K] [CharZero K]
++theorem InternalStep.sound_small_quartic_cone {K : Type*} [Field K] [Infinite K]
+     {s child : MixedState} {step : InternalStep} {right : RightSystem} {u v : ℕ}
+     (hq : s.degree = 4) (hh : 5 ≤ s.height) (ht : s.tag = .cone) (hd : s.dual = false)
+     (hb : s.blocks = blocks u v) (checked : step.check s = some (child,right))
+     (hw : SmallAchieves K child) : SmallAchieves K s := by
+-  have : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
+   obtain ⟨q,h,a,b,groups,tag,dual,e⟩ := s
+   obtain ⟨α,β,el⟩ := step
+   change q = 4 at hq
+diff --git a/BDdGLeanFormalization/GeneralDegree/SmallBlocks/DualTangentSoundness.lean b/BDdGLeanFormalization/GeneralDegree/SmallBlocks/DualTangentSoundness.lean
+index 32a6c5f..49bc1e7 100644
+--- a/BDdGLeanFormalization/GeneralDegree/SmallBlocks/DualTangentSoundness.lean
++++ b/BDdGLeanFormalization/GeneralDegree/SmallBlocks/DualTangentSoundness.lean
+@@ -116,12 +116,11 @@ open SmallBlocks UnitTransfer
+ @[expose] public section
+ 
+ set_option maxHeartbeats 1600000 in
+-theorem InternalStep.sound_small_quartic_dual_tangent {K : Type*} [Field K] [CharZero K]
++theorem InternalStep.sound_small_quartic_dual_tangent {K : Type*} [Field K] [Infinite K]
+     {s child : MixedState} {step : InternalStep} {right : RightSystem} {u v : ℕ}
+     (hq : 8 ≤ s.degree) (hh : s.height = 3) (ht : s.tag = .tangent) (hd : s.dual = true)
+     (hb : s.blocks = blocks u v) (checked : step.check s = some (child,right))
+     (hw : SmallAchieves K child) : SmallAchieves K s := by
+-  have : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
+   obtain ⟨q,h,a,b,groups,tag,dual,e⟩ := s
+   obtain ⟨α,β,el⟩ := step
+   change 8 ≤ q at hq
+diff --git a/BDdGLeanFormalization/GeneralDegree/SmallBlocks/EnhancedSoundness.lean b/BDdGLeanFormalization/GeneralDegree/SmallBlocks/EnhancedSoundness.lean
+index 3a71db9..f03035a 100644
+--- a/BDdGLeanFormalization/GeneralDegree/SmallBlocks/EnhancedSoundness.lean
++++ b/BDdGLeanFormalization/GeneralDegree/SmallBlocks/EnhancedSoundness.lean
+@@ -91,12 +91,11 @@ open SmallBlocks UnitTransfer
+ @[expose] public section
+ 
+ set_option maxHeartbeats 1200000 in
+-theorem InternalStep.sound_small_quartic_enhanced {K : Type*} [Field K] [CharZero K]
++theorem InternalStep.sound_small_quartic_enhanced {K : Type*} [Field K] [Infinite K]
+     {s child : MixedState} {step : InternalStep} {right : RightSystem} {u v : ℕ}
+     (hq : s.degree = 4) (hh : 6 ≤ s.height) (ht : s.tag = .enhanced) (hd : s.dual = false)
+     (hb : s.blocks = blocks u v) (checked : step.check s = some (child,right))
+     (hw : SmallAchieves K child) : SmallAchieves K s := by
+-  have : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
+   obtain ⟨q,h,a,b,groups,tag,dual,e⟩ := s
+   obtain ⟨α,β,el⟩ := step
+   change q = 4 at hq
+diff --git a/BDdGLeanFormalization/GeneralDegree/SmallBlocks/QuarticRootSoundness.lean b/BDdGLeanFormalization/GeneralDegree/SmallBlocks/QuarticRootSoundness.lean
+index 5fe7f48..1cdf7a8 100644
+--- a/BDdGLeanFormalization/GeneralDegree/SmallBlocks/QuarticRootSoundness.lean
++++ b/BDdGLeanFormalization/GeneralDegree/SmallBlocks/QuarticRootSoundness.lean
+@@ -15,12 +15,11 @@ open SmallBlocks UnitTransfer
+ @[expose] public section
+ 
+ set_option maxHeartbeats 2500000 in
+-theorem RootStep.sound_small_quartic {K : Type*} [Field K] [CharZero K]
++theorem RootStep.sound_small_quartic {K : Type*} [Field K] [Infinite K]
+     {d r u v : ℕ} {step : RootStep} {left right : MixedState}
+     (hd : 8 ≤ d) (hs : step.swap = false) (hb : step.blocks = SmallBlocks.blocks u v)
+     (checked : step.check ⟨4,d,r⟩ = some (left,right))
+     (hl : SmallAchieves K left) (hr : SmallAchieves K right) : AchievesRoot K ⟨4,d,r⟩ := by
+-  have : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
+   let a := step.inside
+   let b := step.outside-(3*u+4*v)
+   have F := rootFacts hs hb checked
+diff --git a/BDdGLeanFormalization/GeneralDegree/SmallBlocks/SquareTerminal.lean b/BDdGLeanFormalization/GeneralDegree/SmallBlocks/SquareTerminal.lean
+index 02ebd5e..f894472 100644
+--- a/BDdGLeanFormalization/GeneralDegree/SmallBlocks/SquareTerminal.lean
++++ b/BDdGLeanFormalization/GeneralDegree/SmallBlocks/SquareTerminal.lean
+@@ -149,13 +149,12 @@ open SmallBlocks
+ 
+ /-- An accepted two-layer FIVE/TWO terminal has a full exterior filling
+ in the actual dual cone templates, with no numerical rank input. -/
+-public theorem Terminal.groupedSquare_five_two_fills {K : Type*} [Field K] [CharZero K]
++public theorem Terminal.groupedSquare_five_two_fills {K : Type*} [Field K] [Infinite K]
+     {s : MixedState} {allocation : List ℕ} {u v : ℕ}
+     (hq : 8 ≤ s.degree) (hb : s.blocks = blocks u v)
+     (hc : Terminal.check s (.groupedSquare allocation) = true) :
+     DualConeFills (s.degree-1) s.tangents s.cones u v
+       (includeCoordinates K 7 (s.degree+2)) (includeCoordinates K 9 (s.degree+2)) := by
+-  let : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
+   exact coord_grouped_square hq hb hc
+ 
+ end BDD.GeneralDegree
+diff --git a/BDdGLeanFormalization/GeneralDegree/SmallBlocks/Witness.lean b/BDdGLeanFormalization/GeneralDegree/SmallBlocks/Witness.lean
+index 1883f48..fc8cf0d 100644
+--- a/BDdGLeanFormalization/GeneralDegree/SmallBlocks/Witness.lean
++++ b/BDdGLeanFormalization/GeneralDegree/SmallBlocks/Witness.lean
+@@ -165,7 +165,7 @@ open Module exteriorPower ExteriorSquare SmallBlocks
+ 
+ /-- Accepted FIVE/TWO grouped-square terminals satisfy the same concrete
+ rank predicate as the supported mixed specialization states. -/
+-public theorem Terminal.groupedSquare_five_two_achieves {K : Type*} [Field K] [CharZero K]
++public theorem Terminal.groupedSquare_five_two_achieves {K : Type*} [Field K] [Infinite K]
+     {s : MixedState} {allocation : List ℕ} {u v : ℕ}
+     (hq : 8 ≤ s.degree) (hb : s.blocks = blocks u v)
+     (hc : Terminal.check s (.groupedSquare allocation) = true) : SmallAchieves K s := by
+diff --git a/BDdGLeanFormalization/GeneralDegree/UniformMixed.lean b/BDdGLeanFormalization/GeneralDegree/UniformMixed.lean
+index d5a1dcc..000dd08 100644
+--- a/BDdGLeanFormalization/GeneralDegree/UniformMixed.lean
++++ b/BDdGLeanFormalization/GeneralDegree/UniformMixed.lean
+@@ -16,6 +16,17 @@ def Admissible (q h a : ℕ) : Prop :=
+   (6 ≤ q ∧ q ≤ 259 ∧ 88 ≤ h) ∨
+   (260 ≤ q ∧ 3 ≤ h ∧ 2*h^2 ≤ a)
+ 
++theorem achieves_of_interpolation {K : Type*} [Field K] [Infinite K]
++    (hi : ∀ q h, 4 ≤ q → PureCone.Interpolates K q h) {q h a b : ℕ} {tag : GroupTag} {dual : Bool}
++    (hadm : Admissible q h a) (hbal : Balanced q h a b) (hreserve : Reserve q h b) :
++    OrdinaryAchieves K (state q h a b tag dual) := by
++  rcases hadm with ⟨rfl,hh⟩ | h5 | hm | ⟨hq,hh,ha⟩
++  · exact Funnel4.funnel4_achieves_of_interpolates (fun j => hi 4 j le_rfl) hh
++      (signed_balance hbal) hreserve
++  · exact moderate_achieves_of_interpolates (fun j => hi q j (by have := h5.1; omega)) (.inl h5) hbal hreserve
++  · exact moderate_achieves_of_interpolates (fun j => hi q j (by have := hm.1; omega)) (.inr hm) hbal hreserve
++  · exact large_achieves hq h a b tag dual hh hbal ha hreserve
++
+ /-- Full ordinary rank under the existing finite rank premises, in the
+ four proved balanced continuation ranges. -/
+ theorem achieves_of_computations {K : Type*} [Field K] [CharZero K]
+diff --git a/BDdGLeanFormalization/GeneralDegree/UniformRoot.lean b/BDdGLeanFormalization/GeneralDegree/UniformRoot.lean
+index 5128370..26e5042 100644
+--- a/BDdGLeanFormalization/GeneralDegree/UniformRoot.lean
++++ b/BDdGLeanFormalization/GeneralDegree/UniformRoot.lean
+@@ -26,6 +26,26 @@ theorem root_entry {k d r : ℕ} (hk : 6 ≤ k) (hkd : k ≤ d) (hd : 260 ≤ d)
+     · exact sharp_margins6 hd
+     · exact sharp_margins7 hd
+ 
++theorem achieves_of_interpolation {K : Type*} [Field K] [Infinite K]
++    (hc : ∀ q h, 4 ≤ q → PureCone.Interpolates K q h) {key : RootKey} (hk : 6 ≤ key.degree)
++    (hu : InUniformRange key) : AchievesRoot K key := by
++  obtain ⟨k,d,r⟩ := key
++  change 6 ≤ k at hk
++  obtain ⟨hkd,hd,hr⟩ := (uniform_range_iff hk).mp hu
++  change k ≤ d at hkd
++  change 260 ≤ d at hd
++  obtain ⟨F⟩ := root_entry hk hkd hd hr
++  apply rank_of_root_entry hk hkd F
++  intro q h a b dual hkey hbal hreserve htan
++  refine UniformMixed.achieves_of_interpolation hc ?_ hbal hreserve
++  rcases hkey with ⟨eq,hq⟩ | ⟨eq,hq⟩
++  · subst q h
++    by_cases hi : k ≤ 259
++    · exact .inr (.inr (.inl ⟨by omega,hi,by omega⟩))
++    · exact .inr (.inr (.inr ⟨by omega,by omega,htan⟩))
++  · subst q h
++    exact .inr (.inr (.inr ⟨hd,by omega,htan⟩))
++
+ theorem achieves_of_computations {K : Type*} [Field K] [CharZero K]
+     (hc : BDD.Computations.ComputeOK) {key : RootKey} (hk : 6 ≤ key.degree)
+     (hu : InUniformRange key) : AchievesRoot K key := by
+@@ -46,13 +66,12 @@ theorem achieves_of_computations {K : Type*} [Field K] [CharZero K]
+   · subst q h
+     exact .inr (.inr (.inr ⟨hd,by omega,htan⟩))
+ 
+-theorem large_achieves {K : Type*} [Field K] [CharZero K]
++theorem large_achieves {K : Type*} [Field K] [Infinite K]
+     {key : RootKey} (hk : 260 ≤ key.degree) (hkd : key.degree ≤ key.height)
+     (hr : key.critical) : AchievesRoot K key := by
+   obtain ⟨k,d,r⟩ := key
+   change 260 ≤ k at hk
+   change k ≤ d at hkd
+-  have : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
+   obtain ⟨F⟩ := coarse_root_entry (show 8 ≤ k by omega) hkd (show 260 ≤ d by omega) hr
+   apply rank_of_root_entry (by omega) hkd F
+   intro q h a b dual hkey hbal hreserve htan
+@@ -70,7 +89,7 @@ theorem profile_of_computations {K : Type*} [Field K] [CharZero K]
+   · apply achieves_of_computations hc hk
+     exact (uniform_range_iff (show 6 ≤ k by omega)).mpr ⟨hkd,hd,Or.inr rfl⟩
+ 
+-theorem large_profile {K : Type*} [Field K] [CharZero K]
++theorem large_profile {K : Type*} [Field K] [Infinite K]
+     {k d : ℕ} (hk : 260 ≤ k) (hkd : k ≤ d) (r : ℕ) :
+     fullGenericRank K (k-1) (k+d) r = min (r*tangentSize k d) (capacity k d) :=
+   ordinary_profile_of_checkpoints K (k := k) (d := d) (by omega)
+diff --git a/BDdGLeanFormalization/GeneralDegree/UniformRootEntry.lean b/BDdGLeanFormalization/GeneralDegree/UniformRootEntry.lean
+index a469d7a..b970acb 100644
+--- a/BDdGLeanFormalization/GeneralDegree/UniformRootEntry.lean
++++ b/BDdGLeanFormalization/GeneralDegree/UniformRootEntry.lean
+@@ -61,7 +61,7 @@ theorem coarse_root_entry {k d r : ℕ} (hk : 8 ≤ k) (hkd : k ≤ d) (hd : 260
+   obtain ⟨last,hrt,hrc,_⟩ := coarse_removal (dual := true) (by omega) (by omega) hinput (hH.symm ▸ g₂.1) (hH.symm ▸ g₂.2)
+   exact ⟨⟨C.counts,left,right,last,hlt,hlc,hrt,hrc⟩⟩
+ 
+-theorem rank_of_root_entry {K : Type*} [Field K] [CharZero K] {k d r : ℕ}
++theorem rank_of_root_entry {K : Type*} [Field K] [Infinite K] {k d r : ℕ}
+     (hk : 6 ≤ k) (hkd : k ≤ d) (F : RootEntry k d r)
+     (finish : ∀ q h a b dual, (q = k ∧ h = d-2 ∨ q = d ∧ h = k-3) →
+       UniformMixed.Balanced q h a b → UniformMixed.Reserve q h b → 2*h^2 ≤ a →
+diff --git a/BDdGLeanFormalization/GeneralDegree/UnitConfiguration.lean b/BDdGLeanFormalization/GeneralDegree/UnitConfiguration.lean
+index 8e747cc..c546286 100644
+--- a/BDdGLeanFormalization/GeneralDegree/UnitConfiguration.lean
++++ b/BDdGLeanFormalization/GeneralDegree/UnitConfiguration.lean
+@@ -30,7 +30,7 @@ structure Configuration (K H : Type*) [Field K] [AddCommGroup H] [Module K H]
+   relation_sum : ∑ i, relation i = 0
+   relation_outside : relation 2 ∉ ⨆ i, powerPiece (planes i) (k+1)
+ 
+-noncomputable def seedConfiguration (K : Type*) [Field K] [CharZero K] :
++noncomputable def seedConfiguration (K : Type*) [Field K] :
+     Configuration K (Fin 8 → K) 3 4 where
+   planes := seedPlane K
+   degree := seedPlane_finrank K
+@@ -128,7 +128,7 @@ instance {K H : Type u} [Field K] [AddCommGroup H] [Module K H]
+ 
+ /-- Construct the unit configuration for every plane dimension `l+4` and
+ codimension `j+4`. All ranks are obtained by two-grade decompositions. -/
+-noncomputable def extendedConfiguration (K : Type*) [Field K] [CharZero K] (l : ℕ) :
++noncomputable def extendedConfiguration (K : Type*) [Field K] (l : ℕ) :
+     (j : ℕ) → Configuration K (Coordinates K (Fin 8 → K) (l+j)) (l+3) (j+4)
+   | 0 => common l
+   | j+1 => (extendedConfiguration K l j).addComplement
+diff --git a/BDdGLeanFormalization/GeneralDegree/UnitExtendedDual.lean b/BDdGLeanFormalization/GeneralDegree/UnitExtendedDual.lean
+index a8c3e4a..26a1838 100644
+--- a/BDdGLeanFormalization/GeneralDegree/UnitExtendedDual.lean
++++ b/BDdGLeanFormalization/GeneralDegree/UnitExtendedDual.lean
+@@ -79,7 +79,7 @@ theorem dualExtend_complement (e : V ≃ₗ[K] Dual K H) (W : Submodule K H) (U
+   · intro h
+     exact hmem.mpr fun w hw => by simpa using h (w,0) ⟨hw,rfl⟩
+ 
+-variable (K) [CharZero K]
++variable (K)
+ 
+ noncomputable def dualCommon :
+     (l : ℕ) → Coordinates K (Fin 8 → K) (0+l) ≃ₗ[K] Dual K (Coordinates K (Fin 8 → K) l)
+diff --git a/BDdGLeanFormalization/GeneralDegree/UnitInternalSoundness.lean b/BDdGLeanFormalization/GeneralDegree/UnitInternalSoundness.lean
+index 92d1575..2274f22 100644
+--- a/BDdGLeanFormalization/GeneralDegree/UnitInternalSoundness.lean
++++ b/BDdGLeanFormalization/GeneralDegree/UnitInternalSoundness.lean
+@@ -13,11 +13,10 @@ namespace BDD.GeneralDegree.UnitTransfer
+ @[expose] public section
+ 
+ universe u
+-variable {K H : Type u} [Field K] [CharZero K] [AddCommGroup H] [Module K H]
++variable {K H : Type u} [Field K] [AddCommGroup H] [Module K H]
+   [FiniteDimensional K H]
+ 
+ set_option maxHeartbeats 1600000 in
+-omit [CharZero K] in
+ theorem internal_parent_of_slots {V : Type u} [AddCommGroup V] [Module K V]
+     {k a b m α β r : ℕ}
+     (L : Submodule K (⋀[K]^(k+2) H)) (R : Submodule K (⋀[K]^(k+1) H)) (X Y Z : Submodule K H)
+@@ -124,14 +123,13 @@ open UnitTransfer
+ @[expose] public section
+ 
+ set_option maxHeartbeats 1600000 in
+-private theorem sound_unit_state_of_height {K : Type*} [Field K] [CharZero K]
++private theorem sound_unit_state_of_height {K : Type*} [Field K] [Infinite K]
+     {q h a b m α β : ℕ} {tag : GroupTag} {dual : Bool} {e el : ℤ}
+     {child : MixedState} {right : RightSystem}
+     (hq : 6 ≤ q) (hh : 3 ≤ h) (ht : tag = .cone ∨ 4 ≤ h)
+     (checked : (InternalStep.mk α β el).check (unitState q h a b m tag dual e) = some (child,right))
+     (witness : UnitAchieves K child) :
+     UnitAchieves K (unitState q h a b m tag dual e) := by
+-  have : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
+   have F := removalFacts_of_height hq hh ht checked
+   rw [F.child_eq] at witness
+   let PL := unitNominal q (h-1) α (a-α+β) (continuingUnits m tag) .cone
+@@ -204,7 +202,7 @@ private theorem sound_unit_state_of_height {K : Type*} [Field K] [CharZero K]
+   rw [finrank_join_prod_iSup, ← htotal, ← hcap, ← target_split hbgt]
+   exact Nat.add_le_add hgL hR'
+ 
+-theorem sound_unit_state {K : Type*} [Field K] [CharZero K]
++theorem sound_unit_state {K : Type*} [Field K] [Infinite K]
+     {q h a b m α β : ℕ} {tag : GroupTag} {dual : Bool} {e el : ℤ}
+     {child : MixedState} {right : RightSystem}
+     (hq : 6 ≤ q) (hh : 4 ≤ h)
+@@ -213,7 +211,7 @@ theorem sound_unit_state {K : Type*} [Field K] [CharZero K]
+     UnitAchieves K (unitState q h a b m tag dual e) :=
+   sound_unit_state_of_height hq (by omega) (Or.inr hh) checked witness
+ 
+-theorem InternalStep.sound_unit {K : Type*} [Field K] [CharZero K]
++theorem InternalStep.sound_unit {K : Type*} [Field K] [Infinite K]
+     {s child : MixedState} {step : InternalStep} {right : RightSystem}
+     (hq : 6 ≤ s.degree) (hh : 4 ≤ s.height) (hu : UnitOnly s)
+     (checked : step.check s = some (child,right)) (witness : UnitAchieves K child) :
+@@ -224,7 +222,7 @@ theorem InternalStep.sound_unit {K : Type*} [Field K] [CharZero K]
+   exact sound_unit_state hq hh checked witness
+ 
+ /-- Unenhanced cone removal includes height three and its block-free height-two child. -/
+-theorem InternalStep.sound_unit_cone {K : Type*} [Field K] [CharZero K]
++theorem InternalStep.sound_unit_cone {K : Type*} [Field K] [Infinite K]
+     {s child : MixedState} {step : InternalStep} {right : RightSystem}
+     (hq : 6 ≤ s.degree) (hh : 3 ≤ s.height) (ht : s.tag = .cone) (hu : UnitOnly s)
+     (checked : step.check s = some (child,right)) (witness : UnitAchieves K child) :
+diff --git a/BDdGLeanFormalization/GeneralDegree/UnitMixedRank.lean b/BDdGLeanFormalization/GeneralDegree/UnitMixedRank.lean
+index 0dc77bf..2f2d57a 100644
+--- a/BDdGLeanFormalization/GeneralDegree/UnitMixedRank.lean
++++ b/BDdGLeanFormalization/GeneralDegree/UnitMixedRank.lean
+@@ -39,7 +39,7 @@ theorem place_finrank {K H : Type*} [Field K] [AddCommGroup H] [Module K H]
+ 
+ /-- A fixed plane configuration determines one exterior subspace of the
+ checked dimension. The choice of ambient coordinates is absorbed by its orbit. -/
+-noncomputable def template (K : Type*) [Field K] [CharZero K]
++noncomputable def template (K : Type*) [Field K]
+     {q h : ℕ} {tag : GroupTag} (ha : Available q h tag) :
+     {Q : Submodule K (⋀[K]^q (ExteriorSquare.Coord K (q+h))) //
+       finrank K Q = (removalProjection q h tag).nominal} := by
+@@ -89,11 +89,11 @@ noncomputable def template (K : Type*) [Field K] [CharZero K]
+ 
+ /-- The actual exterior seed on the coordinate space. A nonempty unit
+ configuration requires `Available`, so the default value has no geometric use. -/
+-noncomputable def templateAt (K : Type*) [Field K] [CharZero K] (q h : ℕ) (tag : GroupTag) :
++noncomputable def templateAt (K : Type*) [Field K] (q h : ℕ) (tag : GroupTag) :
+     Submodule K (⋀[K]^q (ExteriorSquare.Coord K (q+h))) :=
+   if ha : Available q h tag then (template K ha).val else ⊥
+ 
+-theorem templateAt_finrank (K : Type*) [Field K] [CharZero K]
++theorem templateAt_finrank (K : Type*) [Field K]
+     {q h : ℕ} {tag : GroupTag} (ha : Available q h tag) :
+     finrank K (templateAt K q h tag) = (removalProjection q h tag).nominal := by
+   unfold templateAt
+@@ -102,7 +102,7 @@ theorem templateAt_finrank (K : Type*) [Field K] [CharZero K]
+ 
+ /-- The three planes of a unit slot move by a single ambient automorphism.
+ The ordinary tangent and cone slots remain freely variable. -/
+-def UnitMixedRank (K : Type*) [Field K] [CharZero K] (q h a b m : ℕ)
++def UnitMixedRank (K : Type*) [Field K] (q h a b m : ℕ)
+     (tag : GroupTag) (target : ℕ) : Prop :=
+   (m = 0 ∨ Available q h tag) ∧
+   ∃ (T : Fin a → Submodule K (ExteriorSquare.Coord K (q+h)))
+@@ -112,7 +112,7 @@ def UnitMixedRank (K : Type*) [Field K] [CharZero K] (q h a b m : ℕ)
+       target ≤ finrank K ↥(((⨆ i, PureCone.cone q (T i)) ⊔ ⨆ j, PureCone.cone q (C j)) ⊔
+         ExteriorOrbit.orbitSum (fun _ => templateAt K q h tag) g)
+ 
+-def UnitAchieves (K : Type*) [Field K] [CharZero K] (s : MixedState) : Prop :=
++def UnitAchieves (K : Type*) [Field K] (s : MixedState) : Prop :=
+   ∃ (m : ℕ) (ps : List (BlockMultiplicity × Projection)), s.blocks = unitBlocks m ∧
+     s.projections = some ps ∧ s.validBudget ps = true ∧
+     UnitMixedRank K s.degree s.height s.tangents s.cones m s.tag
+@@ -120,7 +120,7 @@ def UnitAchieves (K : Type*) [Field K] [CharZero K] (s : MixedState) : Prop :=
+         (s.tangents*tangentSize s.degree s.height+s.cones*(s.height+1)+
+           m*(removalProjection s.degree s.height s.tag).nominal))
+ 
+-theorem unitMixedRank_zero_iff (K : Type*) [Field K] [CharZero K] {q h a b R : ℕ}
++theorem unitMixedRank_zero_iff (K : Type*) [Field K] {q h a b R : ℕ}
+     {tag : GroupTag} :
+     UnitMixedRank K q h a b 0 tag R ↔ OrdinaryMixedRank K (ExteriorSquare.Coord K (q+h)) q a b R := by
+   have ho (g : Fin 0 → ExteriorSquare.Coord K (q+h) ≃ₗ[K] ExteriorSquare.Coord K (q+h)) :
+@@ -137,7 +137,7 @@ theorem unitMixedRank_zero_iff (K : Type*) [Field K] [CharZero K] {q h a b R : 
+     rwa [ho, sup_bot_eq]
+ 
+ /-- On a checked block-free state the new and existing rank semantics agree. -/
+-theorem unitAchieves_iff_ordinary (K : Type*) [Field K] [CharZero K]
++theorem unitAchieves_iff_ordinary (K : Type*) [Field K]
+     {s : MixedState} (hb : s.blocks = []) (hv : s.validBudget [] = true) :
+     UnitAchieves K s ↔ OrdinaryAchieves K s := by
+   have hp : s.projections = some [] := by simp [MixedState.projections,hb]
+diff --git a/BDdGLeanFormalization/GeneralDegree/UnitOrbitTransport.lean b/BDdGLeanFormalization/GeneralDegree/UnitOrbitTransport.lean
+index 39a2c3e..7cdb98a 100644
+--- a/BDdGLeanFormalization/GeneralDegree/UnitOrbitTransport.lean
++++ b/BDdGLeanFormalization/GeneralDegree/UnitOrbitTransport.lean
+@@ -104,8 +104,6 @@ theorem join_map_subspace (e : H ≃ₗ[K] V) (k : ℕ)
+   intro x
+   exact join_mapProd e k x.1 x.2
+ 
+-variable [CharZero K]
+-
+ /-- Move the common coordinate immediately past the complement coordinates. -/
+ def orderCommonLine (l : ℕ) :
+     (j : ℕ) → (Coordinates K (Fin 8 → K) (l+j) × K) ≃ₗ[K]
+diff --git a/BDdGLeanFormalization/GeneralDegree/UnitRootGeometry.lean b/BDdGLeanFormalization/GeneralDegree/UnitRootGeometry.lean
+index 8a8396c..2c37616 100644
+--- a/BDdGLeanFormalization/GeneralDegree/UnitRootGeometry.lean
++++ b/BDdGLeanFormalization/GeneralDegree/UnitRootGeometry.lean
+@@ -14,7 +14,7 @@ namespace BDD.GeneralDegree.UnitTransfer
+ @[expose] public section
+ 
+ universe u
+-variable {K H : Type u} [Field K] [CharZero K] [AddCommGroup H] [Module K H]
++variable {K H : Type u} [Field K] [AddCommGroup H] [Module K H]
+   [FiniteDimensional K H]
+ 
+ abbrev RootSlots (a b m : ℕ) := Fin a ⊕ Fin b ⊕ Fin m
+@@ -25,7 +25,7 @@ def rootSlots {V : Type*} {a b m : ℕ} (it : Fin a → V) (ot : Fin b → V)
+   | .inr (.inl i) => ot i
+   | .inr (.inr i) => u i
+ 
+-omit [CharZero K] [FiniteDimensional K H] in
++omit [FiniteDimensional K H] in
+ theorem orbitSum_rootSlots {p a b m : ℕ} (X Y U : Submodule K (⋀[K]^p H))
+     (g : RootSlots a b m → H ≃ₗ[K] H) :
+     orbitSum (rootSlots (fun _ => X) (fun _ => Y) (fun _ => U)) g =
+@@ -33,7 +33,6 @@ theorem orbitSum_rootSlots {p a b m : ℕ} (X Y U : Submodule K (⋀[K]^p H))
+         ⨆ i, moved U (g (.inr (.inr i))) := by
+   simp only [orbitSum, iSup_sum, rootSlots, sup_assoc]
+ 
+-omit [CharZero K] in
+ theorem rootLeftOrbit {k a b m r : ℕ} (X Y : Submodule K H)
+     (hX : finrank K X = k+2) (hY : finrank K Y = k+1)
+     (U : Submodule K (⋀[K]^(k+2) H)) (w : Witness (k+1) a b m r U) :
+@@ -54,7 +53,6 @@ theorem rootLeftOrbit {k a b m r : ℕ} (X Y : Submodule K H)
+   rw [iSup_congr hT, iSup_congr hC]
+   exact hr
+ 
+-omit [CharZero K] in
+ theorem rootRightOrbit {k l a b m r : ℕ}
+     (vol : (⋀[K]^(finrank K H) H) ≃ₗ[K] K) (hd : (k+1)+(l+1) = finrank K H)
+     (X Y : Submodule K H) (hX : finrank K X = k+2) (hY : finrank K Y = k+1)
+@@ -110,7 +108,6 @@ theorem rootRightOrbit {k l a b m r : ℕ}
+     rw [sup_comm (⨆ i, wedgePiece (C i) l)]
+   rwa [he]
+ 
+-omit [CharZero K] in
+ /-- Move the actual trace and image of a tilted or ordinary block together. -/
+ theorem leftTrace_prodMap {A B : Type u} [AddCommGroup A] [Module K A]
+     [AddCommGroup B] [Module K B] (S : Submodule K (A×B))
+@@ -121,7 +118,6 @@ theorem leftTrace_prodMap {A B : Type u} [AddCommGroup A] [Module K A]
+   simp only [PureCone.leftTrace, Submodule.mem_comap, Submodule.mem_map_equiv,
+     LinearMap.inl_apply, LinearEquiv.prodCongr_symm, LinearEquiv.prodCongr_apply, map_zero]
+ 
+-omit [CharZero K] in
+ theorem rightTrace_prodMap {A B : Type u} [AddCommGroup A] [Module K A]
+     [AddCommGroup B] [Module K B] (S : Submodule K (A×B))
+     (e : A ≃ₗ[K] A) (f : B ≃ₗ[K] B) :
+@@ -131,7 +127,7 @@ theorem rightTrace_prodMap {A B : Type u} [AddCommGroup A] [Module K A]
+   rw [← Submodule.map_comp, ← Submodule.map_comp]
+   rfl
+ 
+-omit [CharZero K] [FiniteDimensional K H] in
++omit [FiniteDimensional K H] in
+ theorem moved_join_iSup {k : ℕ} {I : Type*}
+     (P : I → Submodule K ((⋀[K]^(k+1) H) × (⋀[K]^k H)))
+     (g : I → H ≃ₗ[K] H) :
+diff --git a/BDdGLeanFormalization/GeneralDegree/UnitRootSoundness.lean b/BDdGLeanFormalization/GeneralDegree/UnitRootSoundness.lean
+index ba28407..a01ba9d 100644
+--- a/BDdGLeanFormalization/GeneralDegree/UnitRootSoundness.lean
++++ b/BDdGLeanFormalization/GeneralDegree/UnitRootSoundness.lean
+@@ -14,10 +14,10 @@ namespace BDD.GeneralDegree.UnitTransfer
+ @[expose] public section
+ 
+ universe u
+-variable {K H : Type u} [Field K] [CharZero K] [AddCommGroup H] [Module K H]
++variable {K H : Type u} [Field K] [Infinite K] [AddCommGroup H] [Module K H]
+   [FiniteDimensional K H]
+ 
+-omit [CharZero K] [FiniteDimensional K H] in
++omit [Infinite K] [FiniteDimensional K H] in
+ private theorem moved_wedge_iSup {I : Type*} (p : ℕ) (W : I → Submodule K H) (f : H ≃ₗ[K] H) :
+     moved (⨆ i, wedgePiece (W i) p) f =
+       ⨆ i, wedgePiece ((W i).map f.toLinearMap) p := by
+@@ -35,7 +35,6 @@ theorem tilted_root_rank {k c a b m L R pL pR : ℕ} (S : Configuration K H (k+1
+         (fun _ => PureCone.rightTrace S.tilted)) g))
+     (hc : Compatible ((pL : ℤ)+pR-L-R) ((pL : ℤ)-L) ((pR : ℤ)-R)) :
+     OrdinaryMixedRank K ((H×K)×K) (k+3) (a+b+3*m) 0 (min (L+R) (pL+pR)) := by
+-  have : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
+   let I := RootSlots a b m
+   let A : I → Submodule K (⋀[K]^(k+3) (H×K)) :=
+     rootSlots (fun _ => wedgePiece X (k+2)) (fun _ => wedgePiece Y (k+2)) (fun _ => S.enhanced)
+@@ -204,12 +203,11 @@ open UnitTransfer
+ @[expose] public section
+ 
+ set_option maxHeartbeats 1200000 in
+-theorem RootStep.sound_unit {K : Type*} [Field K] [CharZero K] {key : RootKey} {step : RootStep}
++theorem RootStep.sound_unit {K : Type*} [Field K] [Infinite K] {key : RootKey} {step : RootStep}
+     {left right : MixedState} {m : ℕ}
+     (hq : 5 ≤ step.orientedDegree key) (hh : 5 ≤ step.orientedHeight key)
+     (hb : step.blocks = unitBlocks m) (checked : step.check key = some (left,right))
+     (hl : UnitAchieves K left) (hr : UnitAchieves K right) : AchievesRoot K key := by
+-  have : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
+   let q := step.orientedDegree key
+   let h := step.orientedHeight key
+   let a := step.inside
+diff --git a/BDdGLeanFormalization/GeneralDegree/UnitSeed.lean b/BDdGLeanFormalization/GeneralDegree/UnitSeed.lean
+index 6bfaf5e..acd4cbf 100644
+--- a/BDdGLeanFormalization/GeneralDegree/UnitSeed.lean
++++ b/BDdGLeanFormalization/GeneralDegree/UnitSeed.lean
+@@ -37,7 +37,7 @@ private theorem seedFrame_eq_quartic :
+ 
+ /-- Exact tangent rank at the actual unit frames, using the previously
+ certified quartic rank bounds. -/
+-theorem seed_tangent_rank [CharZero K] :
++theorem seed_tangent_rank :
+     finrank K ↥(⨆ i, wedgePiece (seedPlane K i) 3) = 50 := by
+   change finrank K (tangentSpan (seedFrame K)) = 50
+   rw [← rank_frameMatrix, seedFrame_eq_quartic]
+diff --git a/BDdGLeanFormalization/GeneralDegree/UnitSlots.lean b/BDdGLeanFormalization/GeneralDegree/UnitSlots.lean
+index 1bfb288..09edfcf 100644
+--- a/BDdGLeanFormalization/GeneralDegree/UnitSlots.lean
++++ b/BDdGLeanFormalization/GeneralDegree/UnitSlots.lean
+@@ -16,10 +16,9 @@ namespace BDD.GeneralDegree.UnitTransfer
+ @[expose] public section
+ 
+ universe u
+-variable {K H : Type u} [Field K] [CharZero K] [AddCommGroup H] [Module K H]
++variable {K H : Type u} [Field K] [AddCommGroup H] [Module K H]
+   [FiniteDimensional K H]
+ 
+-omit [CharZero K] in
+ /-- A fixed reference plane of any available dimension. -/
+ theorem plane_of_dimension (d : ℕ) (hd : d ≤ finrank K H) :
+     ∃ W : Submodule K H, finrank K W = d := by
+@@ -41,7 +40,7 @@ def internalSlots {V : Type*} {a b m α β : ℕ}
+   | .inr (.inr (.inr (.inl i))) => oc i
+   | .inr (.inr (.inr (.inr i))) => u i
+ 
+-omit [CharZero K] [FiniteDimensional K H] in
++omit [FiniteDimensional K H] in
+ theorem orbitSum_internalSlots {p a b m α β : ℕ}
+     (it ot ic oc u : Submodule K (⋀[K]^p H))
+     (g : InternalSlots a b m α β → H ≃ₗ[K] H) :
+@@ -55,7 +54,6 @@ theorem orbitSum_internalSlots {p a b m α β : ℕ}
+   simp only [orbitSum, iSup_sum, internalSlots]
+   ac_rfl
+ 
+-omit [CharZero K] in
+ theorem orbitSum_internalLeft_of_slots {k a b m m' α β l : ℕ}
+     (U : Submodule K (⋀[K]^(k+2) H))
+     (hu : m' = m ∨ m' = 0 ∧ U = ⊥)
+@@ -136,6 +134,8 @@ def unitRightFor (q h a b m α β p : ℕ) (e : ℤ) : RightSystem :=
+   ⟨replayCapacity (q-1) h,[(a-α,tangentSize (q-1) h),(α,q),(b-β,h+1)] ++
+     (if m = 0 then [] else [(m,p)]),β,e⟩
+ 
++variable [Infinite K]
++
+ set_option maxHeartbeats 1200000 in
+ theorem orbitSum_internalRight_of_slots {k h a b m α β p : ℕ} {er : ℤ}
+     (hd : finrank K H = k+1+h) (U : Submodule K (⋀[K]^(k+1) H)) (hU : finrank K U = p)
+@@ -147,7 +147,6 @@ theorem orbitSum_internalRight_of_slots {k h a b m α β p : ℕ} {er : ℤ}
+         finrank K ↥(orbitSum (internalSlots (fun _ => powerPiece X (k+1))
+           (fun _ => wedgePiece Y k) (fun _ => powerPiece Y (k+1)) (fun _ => wedgePiece Z k)
+           (fun _ => U)) g) := by
+-  have : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective
+   let Q : RectLabel → Submodule K (⋀[K]^(k+1) H)
+     | .ot => wedgePiece Y k
+     | .it => powerPiece X (k+1)
+diff --git a/BDdGLeanFormalization/GeneralDegree/UnitSoundnessChecks.lean b/BDdGLeanFormalization/GeneralDegree/UnitSoundnessChecks.lean
+index ef93329..8c4a939 100644
+--- a/BDdGLeanFormalization/GeneralDegree/UnitSoundnessChecks.lean
++++ b/BDdGLeanFormalization/GeneralDegree/UnitSoundnessChecks.lean
+@@ -34,7 +34,7 @@ theorem unitValid_iff {q h a b m : ℕ} {tag : GroupTag} {dual : Bool} {e : ℤ}
+     simp [MixedState.validBudget, unitState, blocksValid_unitBlocks,
+       unitProjections, unitNominal, replayCapacity_eq, hm, hp]
+ 
+-theorem unitAchieves_rank {K : Type*} [Field K] [CharZero K] {q h a b m : ℕ}
++theorem unitAchieves_rank {K : Type*} [Field K] {q h a b m : ℕ}
+     {tag : GroupTag} {dual : Bool} {e : ℤ}
+     (H : UnitAchieves K (unitState q h a b m tag dual e)) :
+     UnitMixedRank K q h a b m tag (min (capacity q h) (unitNominal q h a b m tag)) := by
+@@ -43,7 +43,7 @@ theorem unitAchieves_rank {K : Type*} [Field K] [CharZero K] {q h a b m : ℕ}
+   subst n
+   exact hr
+ 
+-theorem unitAchieves_of_rank {K : Type*} [Field K] [CharZero K] {q h a b m : ℕ}
++theorem unitAchieves_of_rank {K : Type*} [Field K] {q h a b m : ℕ}
+     {tag : GroupTag} {dual : Bool} {e : ℤ} {P : Projection}
+     (hp : localProjection q h tag dual .unit = some P)
+     (hv : (unitState q h a b m tag dual e).validBudget (unitProjections m P) = true)
+diff --git a/BDdGLeanFormalization/GeneralDegree/UnitSplitModel.lean b/BDdGLeanFormalization/GeneralDegree/UnitSplitModel.lean
+index f7a6646..13397cf 100644
+--- a/BDdGLeanFormalization/GeneralDegree/UnitSplitModel.lean
++++ b/BDdGLeanFormalization/GeneralDegree/UnitSplitModel.lean
+@@ -12,10 +12,9 @@ namespace BDD.GeneralDegree.UnitTransfer
+ @[expose] public section
+ 
+ universe u
+-variable {K H : Type u} [Field K] [CharZero K] [AddCommGroup H] [Module K H]
++variable {K H : Type u} [Field K] [AddCommGroup H] [Module K H]
+   [FiniteDimensional K H]
+ 
+-omit [CharZero K] in
+ theorem orbitRelated_place {q h : ℕ} (hd : finrank K H = q+h)
+     (Q : Submodule K (⋀[K]^q H)) : OrbitRelated Q (place hd Q) :=
+   ⟨_,rfl⟩
+@@ -61,7 +60,7 @@ variable {K}
+ 
+ set_option maxHeartbeats 2200000
+ 
+-omit [CharZero K] [FiniteDimensional K H] in
++omit [FiniteDimensional K H] in
+ theorem join_product_transport {V : Type u} [AddCommGroup V] [Module K V]
+     (e : H ≃ₗ[K] V) (k : ℕ) (L : Submodule K (⋀[K]^(k+1) H)) (R : Submodule K (⋀[K]^k H)) :
+     ((L.prod R).map (join k)).map
+@@ -78,7 +77,7 @@ theorem join_product_transport {V : Type u} [AddCommGroup V] [Module K V]
+   rw [Submodule.mem_map_equiv, Submodule.mem_map_equiv]
+ 
+ /-- The actual left and right exterior pieces of one unit slot. -/
+-structure UnitSplitModel (K H : Type u) [Field K] [CharZero K] [AddCommGroup H] [Module K H]
++structure UnitSplitModel (K H : Type u) [Field K] [AddCommGroup H] [Module K H]
+     (k h : ℕ) (tag : GroupTag) where
+   left : Submodule K (⋀[K]^(k+2) H)
+   right : Submodule K (⋀[K]^(k+1) H)
+diff --git a/BDdGLeanFormalization/GeneralDegree/UnitWitness.lean b/BDdGLeanFormalization/GeneralDegree/UnitWitness.lean
+index 41ab637..26c1459 100644
+--- a/BDdGLeanFormalization/GeneralDegree/UnitWitness.lean
++++ b/BDdGLeanFormalization/GeneralDegree/UnitWitness.lean
+@@ -75,8 +75,6 @@ theorem Witness.replace_empty {p a b m r : ℕ}
+   refine ⟨T,C,g,ht,hc,?_⟩
+   rwa [ho W, sup_bot_eq]
+ 
+-variable [CharZero K]
+-
+ theorem unitMixedRank_iff_witness_of_available {p h a b m r : ℕ} {tag : GroupTag}
+     (ha : m = 0 ∨ Available (p+1) h tag) :
+     UnitMixedRank K (p+1) h a b m tag r ↔ Witness p a b m r (templateAt K (p+1) h tag) := by
+@@ -102,7 +100,6 @@ theorem unitMixedRank_iff_witness {p h a b m r : ℕ} {tag : GroupTag}
+     UnitMixedRank K (p+1) h a b m tag r ↔ Witness p a b m r (templateAt K (p+1) h tag) :=
+   unitMixedRank_iff_witness_of_available (.inr ha)
+ 
+-omit [CharZero K] in
+ /-- Renumber a sum of tangent and cone families with literal finite counts. -/
+ theorem witness_of_families {I J : Type*} [Fintype I] [Fintype J]
+     {p a b m r : ℕ} {U : Submodule K (⋀[K]^(p+1) H)}
